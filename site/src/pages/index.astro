@@ -15,80 +15,126 @@ const glossaryEntries = await getCollection("glossary");
 const mediaStats = loadMediaStats();
 
 const publishedCount = topics.filter((t) => t.data.status === "published").length;
-const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)));
+
+const VOLUME_META: Record<number, { label: string; title: string; subtitle: string }> = {
+  1: {
+    label: "VOL. 01",
+    title: "卷一 · 飞学总论：百变人设与底色",
+    subtitle: "先认清研究对象：人设为什么永远自相矛盾，关系为什么总被排成「我强你弱」",
+  },
+  2: {
+    label: "VOL. 02",
+    title: "卷二 · 核心技法：高频实战招式拆解",
+    subtitle: "可复用的三大核心套路：向上社交、悬崖四连闪身步、厚颜反言与选择性哮喘",
+  },
+  3: {
+    label: "VOL. 03",
+    title: "卷三 · 经典大案：二十年同一套剧本",
+    subtitle: "把招式放回真实时间线：2008/2011 两次告密考据与 2020→2026 话术跨年复刻",
+  },
+  4: {
+    label: "VOL. 04",
+    title: "卷四 · 场外生态：做局、反噬与防飞指南",
+    subtitle: "节目组剪辑魔术、短视脂粉团队引发的退款潮，以及普通人自保防飞自测表",
+  },
+};
+
+const volumeNumbers = Array.from(new Set(topics.map((t) => t.data.volume))).sort(
+  (a, b) => a - b
+);
 ---
 
 <BaseLayout title="《飞学王道》完全手册" activeNav="home">
   <section style="margin-bottom: 36px;">
     <div class="eyebrow">
-      FEIOLOGY HANDBOOK · 已开课 {publishedCount} 门 · {corpusEntries.length} 篇防炸案卷 · {mediaStats.totalCount} 份原图证据
+      FEIOLOGY HANDBOOK · 全 {volumeNumbers.length} 卷 {publishedCount} 课 · {corpusEntries.length} 篇防炸案卷 · {mediaStats.totalCount} 份原图证据
     </div>
     <h1 class="page-title">《飞学王道》完全手册</h1>
     <p class="page-lead" style="margin-bottom: 0;">
-      一本正经拆解「飞学」核心知识点：向上社交怎么踩熟人、悬崖小屋怎么四连闪身、法庭上怎么触发「禁止反言」、脱口而出又怎么自爆七年旧账。每条心法底下，都钉着可逐条查验的防炸原帖与生效文书。
+      基于 {corpusEntries.length} 篇一线防炸精华帖编纂的「飞学」导论与防坑教材：先拆人设底色，再学实战招式，再复盘二十年大案，最后收束场外做局与自保清单。每条心法底下，都钉着可逐条查验的节目原片、贴吧旧帖与生效裁判文书。
     </p>
   </section>
 
   <section>
     <div class="section-head">
-      <h2>必修课目录</h2>
+      <h2>全书目录</h2>
       <span class="section-link" style="font-family: var(--font-mono);">
-        共 {topics.length} 门课程
+        共 {volumeNumbers.length} 卷 · {topics.length} 课
       </span>
     </div>
 
-    <div class="filter-bar" role="group" aria-label="按学科模块筛选课程">
-      <button class="filter-pill is-active" type="button" data-dim="all">
-        全部课程 ({topics.length})
+    <div class="filter-bar" role="group" aria-label="按卷次筛选课程">
+      <button class="filter-pill is-active" type="button" data-vol="all">
+        全部四卷 ({topics.length} 课)
       </button>
       {
-        dimensionsPresent.map((dim) => (
-          <button class="filter-pill" type="button" data-dim={dim}>
-            {TOPIC_DIMENSION_LABELS[dim] || dim} (
-            {topics.filter((t) => t.data.dimension === dim).length})
+        volumeNumbers.map((vol) => (
+          <button class="filter-pill" type="button" data-vol={String(vol)}>
+            卷{["", "一", "二", "三", "四"][vol] || vol} (
+            {topics.filter((t) => t.data.volume === vol).length})
           </button>
         ))
       }
     </div>
 
-    <div id="topics-hub" class="topics-grid">
+    <div id="volumes-hub">
       {
-        topics.map((topic) => {
-          const num = String(topic.data.order).padStart(2, "0");
-          const isCollecting = topic.data.status === "collecting";
+        volumeNumbers.map((vol) => {
+          const meta = VOLUME_META[vol] || {
+            label: `VOL. 0${vol}`,
+            title: `卷 ${vol}`,
+            subtitle: "",
+          };
+          const volTopics = topics.filter((t) => t.data.volume === vol);
           return (
-            <a
-              class={`topic-card${isCollecting ? " is-collecting" : ""}`}
-              href={withBase(`/topics/${topic.data.id}`)}
-              data-dim={topic.data.dimension}
-            >
-              <div class="meta-line" style="margin-bottom: 8px;">
-                <span>第 {num} 课</span>
-                <span class="meta-dot">
-                  {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension}
-                </span>
-                <span class="meta-dot">
-                  {isCollecting
-                    ? "教案采集中"
-                    : `${topic.data.evidence_docs.length} 篇案卷引证`}
-                </span>
+            <div class="volume-block" data-vol-section={String(vol)}>
+              <div class="volume-head">
+                <div class="volume-kicker">{meta.label}</div>
+                <h3 class="volume-title">{meta.title}</h3>
+                {meta.subtitle && <p class="volume-sub">{meta.subtitle}</p>}
               </div>
 
-              <h3 class="topic-card-title">{topic.data.title}</h3>
-              <p class="topic-card-thesis">{topic.data.thesis}</p>
+              <div class="topics-grid">
+                {volTopics.map((topic) => {
+                  const num = String(topic.data.order).padStart(2, "0");
+                  const isCollecting = topic.data.status === "collecting";
+                  return (
+                    <a
+                      class={`topic-card${isCollecting ? " is-collecting" : ""}`}
+                      href={withBase(`/topics/${topic.data.id}`)}
+                    >
+                      <div class="meta-line" style="margin-bottom: 8px;">
+                        <span>第 {num} 课</span>
+                        <span class="meta-dot">
+                          {TOPIC_DIMENSION_LABELS[topic.data.dimension] ||
+                            topic.data.dimension}
+                        </span>
+                        <span class="meta-dot">
+                          {isCollecting
+                            ? "教案采集中"
+                            : `${topic.data.evidence_docs.length} 篇案卷引证`}
+                        </span>
+                      </div>
 
-              {topic.data.key_beats.length > 0 && (
-                <div class="topic-beats-preview">
-                  {topic.data.key_beats.map((b) => (
-                    <span class="beat-chip">{b.label}</span>
-                  ))}
-                </div>
-              )}
+                      <h4 class="topic-card-title">{topic.data.title}</h4>
+                      <p class="topic-card-thesis">{topic.data.thesis}</p>
 
-              <div class="topic-card-cta">
-                {isCollecting ? "查看课程大纲 →" : "进入本课学习 →"}
+                      {topic.data.key_beats.length > 0 && (
+                        <div class="topic-beats-preview">
+                          {topic.data.key_beats.map((b) => (
+                            <span class="beat-chip">{b.label}</span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div class="topic-card-cta">
+                        {isCollecting ? "查看课程大纲 →" : "进入本课学习 →"}
+                      </div>
+                    </a>
+                  );
+                })}
               </div>
-            </a>
+            </div>
           );
         })
       }
@@ -98,12 +144,14 @@ const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)
   <section class="section-block">
     <div class="section-head">
       <h2>飞学黑话与高频词典</h2>
-      <a class="section-link" href={withBase("/glossary")}>全部词条 →</a>
+      <a class="section-link" href={withBase("/glossary")}>
+        全部 {glossaryEntries.length} 条词条 →
+      </a>
     </div>
 
     <div class="glossary-list">
       {
-        glossaryEntries.map((term) => (
+        glossaryEntries.slice(0, 8).map((term) => (
           <a class="glossary-card" href={withBase(`/glossary/${term.data.id}`)}>
             <h3 class="glossary-term">{term.data.term}</h3>
             <p class="glossary-def">{term.data.short_def}</p>
@@ -115,15 +163,15 @@ const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)
 
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-dim]"));
-      const cards = Array.from(document.querySelectorAll("#topics-hub .topic-card"));
+      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-vol]"));
+      const sections = Array.from(document.querySelectorAll(".volume-block[data-vol-section]"));
       for (const btn of buttons) {
         btn.addEventListener("click", () => {
-          const dim = btn.getAttribute("data-dim") || "all";
+          const vol = btn.getAttribute("data-vol") || "all";
           for (const b of buttons) b.classList.toggle("is-active", b === btn);
-          for (const card of cards) {
-            const d = card.getAttribute("data-dim") || "";
-            card.style.display = dim === "all" || d === dim ? "" : "none";
+          for (const sec of sections) {
+            const v = sec.getAttribute("data-vol-section") || "";
+            sec.style.display = vol === "all" || v === vol ? "" : "none";
           }
         });
       }

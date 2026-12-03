@@ -9,6 +9,8 @@ const topics = defineCollection({
   schema: z.object({
     id: z.string(),
     order: z.number().default(99),
+    volume: z.number().default(1),
+    volume_title: z.string().optional(),
     dimension: z.enum(["history", "rhetoric", "pr_watch", "fact_check"]),
     status: z.enum(["published", "collecting"]).default("published"),
     title: z.string(),

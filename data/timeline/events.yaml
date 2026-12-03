@@ -77,18 +77,30 @@ events:
       - "二专先行曲"
 
   - id: "evt-2011-07-second-leak-and-breakup"
-    date: "2011-07"
-    date_precision: "month"
+    date: "2011-08-28"
+    date_precision: "day"
     track: "history"
-    title: "私活报价外泄引发全公司排查，厉娜彻底雪藏并取关"
-    summary: "2011 年 5 月成人礼晚会成为天娱给厉娜的最后一个通告；随后私活报价再被捅到高层，引发律师函与全公司排查，7 月彻底雪藏，8 月厉娜取关许飞。"
+    title: "私活报价外泄引发排查，8 月 28 日厉娜取关、许飞当日反手取关"
+    summary: "2011 年 5 月成人礼晚会成为天娱给厉娜的最后一个通告；随后私活报价再被捅到高层，引发律师函与全公司排查，7 月彻底雪藏。8 月 28 日厉娜取关许飞，许飞当天即反手取关并数日后发文「让那些盼我们死的人绝望地活着」，直接击穿「在部队不知情」说辞。"
     evidence_docs:
       - "DOC-DB-507198374"
-      - "DOC-DB-507514799"
-      - "DOC-DB-507509346"
+      - "DOC-DB-506831193"
+      - "DOC-DB-507218101"
     tags:
       - "11年告密门"
-      - "取关决裂"
+      - "当日反手取关"
+
+  - id: "evt-2012-arbitration-lawyer-attempt"
+    date: "2012"
+    date_precision: "year"
+    track: "history"
+    title: "天娱解约仲裁输后暗找知名律师想翻案"
+    summary: "嘴上称「嫌程序麻烦认了 300 万」并暗嘲尚雯婕爱打官司，实际仲裁败诉后曾找帮尚雯婕解约的知名律师咨询翻案，因翻不了才作罢。"
+    evidence_docs:
+      - "DOC-DB-506933536"
+    tags:
+      - "选择性哮喘"
+      - "春秋笔法"
 
   - id: "evt-2017-06-three-debt-lawsuits-lost"
     date: "2017-06-05"
@@ -103,6 +115,19 @@ events:
       - "裁判文书"
       - "禁止反言"
 
+  - id: "evt-2020-04-wangpai-and-photoshop"
+    date: "2020-04"
+    date_precision: "month"
+    track: "history"
+    title: "《王牌对王牌》当众审判尚雯婕与「换头照」风波"
+    summary: "在节目组瞒着尚雯婕安排的重聚现场，许飞使出「私信不回→情感通胀→为什么把我们弄丢」三板斧；同年婚变敏感期再次发出 P 掉 Angelababy 换上自己头的婚纱照，事后只向黄晓明道歉、拒不向女方道歉。"
+    evidence_docs:
+      - "DOC-DB-507127991"
+      - "DOC-DB-507200169"
+    tags:
+      - "王牌对王牌"
+      - "话术复刻"
+
   - id: "evt-2022-batch-portrait-lawsuits"
     date: "2022"
     date_precision: "year"
@@ -116,6 +141,21 @@ events:
     tags:
       - "飞法学"
       - "批量诉讼"
+
+  - id: "evt-2026-11-hhyq-backlash-and-refunds"
+    date: "2026-11-27"
+    date_precision: "day"
+    track: "hhyq"
+    title: "中场发卖 CP 粉引发 158 元实体专辑退款潮，全网开启大考古"
+    summary: "《后会友期》播至中段，许飞方急于提纯发卖 CPF，同时场外针对厉娜冒出「假哭」「带走氧气瓶」等 54 个黑热搜。网友逐帧机位打假、发掘 29 份裁判文书，CP 粉集体三步走退掉 158 元实体专辑，算命大师发现三个生日连夜跑路。"
+    evidence_docs:
+      - "DOC-DB-506765049"
+      - "DOC-DB-506975530"
+      - "DOC-DB-507063760"
+      - "DOC-DB-507481844"
+    tags:
+      - "发卖CPF"
+      - "专辑退款潮"
 
   - id: "evt-2026-11-hhyq-and-rurizhongtian"
     date: "2026-12-02"

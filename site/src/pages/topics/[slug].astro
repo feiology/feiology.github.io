@@ -9,16 +9,24 @@ import {
 } from "../../lib/archive";
 
 export async function getStaticPaths() {
-  const topics = await getCollection("topics");
+  const topics = (await getCollection("topics")).sort(
+    (a, b) => a.data.order - b.data.order
+  );
   const corpus = await getCollection("corpus");
   const glossary = await getCollection("glossary");
-  return topics.map((topic) => ({
+  return topics.map((topic, idx) => ({
     params: { slug: topic.data.id },
-    props: { topic, corpus, glossary },
+    props: {
+      topic,
+      prevTopic: idx > 0 ? topics[idx - 1] : null,
+      nextTopic: idx < topics.length - 1 ? topics[idx + 1] : null,
+      corpus,
+      glossary,
+    },
   }));
 }
 
-const { topic, corpus, glossary } = Astro.props;
+const { topic, prevTopic, nextTopic, corpus, glossary } = Astro.props;
 const { Content } = await render(topic);
 
 const corpusByCode = new Map(corpus.map((c) => [c.data.doc_code, c]));
@@ -32,14 +40,15 @@ const termItems = topic.data.related_terms
   .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const num = String(topic.data.order).padStart(2, "0");
+const volCn = ["", "一", "二", "三", "四"][topic.data.volume] || String(topic.data.volume);
 ---
 
 <BaseLayout title={topic.data.title} activeNav="home">
-  <a class="back-link" href={withBase("/")}>← 返回《飞学王道》目录</a>
+  <a class="back-link" href={withBase("/")}>← 返回《飞学王道》全书目录</a>
 
   <header class="article-header">
     <div class="eyebrow">
-      第 {num} 课 · {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension} ·{" "}
+      卷{volCn} · 第 {num} 课 · {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension} ·{" "}
       {topic.data.status === "collecting"
         ? "教案采集中"
         : `${evidenceItems.length} 篇一手案卷引证 · 更新于 ${topic.data.updated_at}`}
@@ -147,6 +156,36 @@ const num = String(topic.data.order).padStart(2, "0");
           ))}
         </div>
       </section>
+    )
+  }
+
+  {
+    (prevTopic || nextTopic) && (
+      <nav class="lesson-pager" aria-label="课程连续阅读导航">
+        {prevTopic ? (
+          <a class="lesson-pager-link" href={withBase(`/topics/${prevTopic.data.id}`)}>
+            <span class="lesson-pager-kicker">
+              ← 上一课 · 第 {String(prevTopic.data.order).padStart(2, "0")} 课
+            </span>
+            <span class="lesson-pager-title">{prevTopic.data.title}</span>
+          </a>
+        ) : (
+          <div />
+        )}
+        {nextTopic ? (
+          <a
+            class="lesson-pager-link is-next"
+            href={withBase(`/topics/${nextTopic.data.id}`)}
+          >
+            <span class="lesson-pager-kicker">
+              下一课 · 第 {String(nextTopic.data.order).padStart(2, "0")} 课 →
+            </span>
+            <span class="lesson-pager-title">{nextTopic.data.title}</span>
+          </a>
+        ) : (
+          <div />
+        )}
+      </nav>
     )
   }
 </BaseLayout>

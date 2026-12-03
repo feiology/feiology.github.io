@@ -1,7 +1,847 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03T14:37:23+08:00",
+  "updated_at": "2026-12-03T15:32:07+08:00",
   "items": {
+    "douban_topic_506524439": {
+      "doc_code": "DOC-DB-506524439",
+      "file": "data/corpus/douban/2026-11/db-506524439.md",
+      "source_url": "https://www.douban.com/group/topic/506524439/",
+      "title": "为啥今天开始爆发",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:21:05+08:00",
+      "last_archived_at": "2026-12-03T15:21:05+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506561830": {
+      "doc_code": "DOC-DB-506561830",
+      "file": "data/corpus/douban/2026-11/db-506561830.md",
+      "source_url": "https://www.douban.com/group/topic/506561830/",
+      "title": "omg这个话术……",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:32:06+08:00",
+      "last_archived_at": "2026-12-03T15:32:06+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506563247": {
+      "doc_code": "DOC-DB-506563247",
+      "file": "data/corpus/douban/2026-11/db-506563247.md",
+      "source_url": "https://www.douban.com/group/topic/506563247/",
+      "title": "老雪把前排dw的小作文看完还能翻出一条评论回复",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:31:57+08:00",
+      "last_archived_at": "2026-12-03T15:31:57+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506573337": {
+      "doc_code": "DOC-DB-506573337",
+      "file": "data/corpus/douban/2026-11/db-506573337.md",
+      "source_url": "https://www.douban.com/group/topic/506573337/",
+      "title": "细数一下被gb骗的🐢🍬",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:30:53+08:00",
+      "last_archived_at": "2026-12-03T15:30:53+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506607787": {
+      "doc_code": "DOC-DB-506607787",
+      "file": "data/corpus/douban/2026-11/db-506607787.md",
+      "source_url": "https://www.douban.com/group/topic/506607787/",
+      "title": "其实我觉得最幽默的是老兵提到的所有关于仓央嘉措的诗均非仓央嘉措本人所写",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:21:36+08:00",
+      "last_archived_at": "2026-12-03T15:21:36+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506623313": {
+      "doc_code": "DOC-DB-506623313",
+      "file": "data/corpus/douban/2026-11/db-506623313.md",
+      "source_url": "https://www.douban.com/group/topic/506623313/",
+      "title": "她们最破防的是这个哈哈哈哈哈哈哈",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:31:47+08:00",
+      "last_archived_at": "2026-12-03T15:31:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506634222": {
+      "doc_code": "DOC-DB-506634222",
+      "file": "data/corpus/douban/2026-11/db-506634222.md",
+      "source_url": "https://www.douban.com/group/topic/506634222/",
+      "title": "事到如今 回顾",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:30:26+08:00",
+      "last_archived_at": "2026-12-03T15:30:26+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506640343": {
+      "doc_code": "DOC-DB-506640343",
+      "file": "data/corpus/douban/2026-11/db-506640343.md",
+      "source_url": "https://www.douban.com/group/topic/506640343/",
+      "title": "不得不看｜组内还有一胎吗？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:31:39+08:00",
+      "last_archived_at": "2026-12-03T15:31:39+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506653694": {
+      "doc_code": "DOC-DB-506653694",
+      "file": "data/corpus/douban/2026-11/db-506653694.md",
+      "source_url": "https://www.douban.com/group/topic/506653694/",
+      "title": "飞雪中心医院就诊repo",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:31:28+08:00",
+      "last_archived_at": "2026-12-03T15:31:28+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506686035": {
+      "doc_code": "DOC-DB-506686035",
+      "file": "data/corpus/douban/2026-11/db-506686035.md",
+      "source_url": "https://www.douban.com/group/topic/506686035/",
+      "title": "李桃老兵的女性意识",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:31:15+08:00",
+      "last_archived_at": "2026-12-03T15:31:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506693624": {
+      "doc_code": "DOC-DB-506693624",
+      "file": "data/corpus/douban/2026-11/db-506693624.md",
+      "source_url": "https://www.douban.com/group/topic/506693624/",
+      "title": "有人在老飞粉丝群吗，公开开骂了已经",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:30:45+08:00",
+      "last_archived_at": "2026-12-03T15:30:45+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506700865": {
+      "doc_code": "DOC-DB-506700865",
+      "file": "data/corpus/douban/2026-11/db-506700865.md",
+      "source_url": "https://www.douban.com/group/topic/506700865/",
+      "title": "不得不看｜我组等飞飞等到大结果了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:30:35+08:00",
+      "last_archived_at": "2026-12-03T15:30:35+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506709104": {
+      "doc_code": "DOC-DB-506709104",
+      "file": "data/corpus/douban/2026-11/db-506709104.md",
+      "source_url": "https://www.douban.com/group/topic/506709104/",
+      "title": "谁来品品这是感情浓度高还是低",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:19:37+08:00",
+      "last_archived_at": "2026-12-03T15:19:37+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506710353": {
+      "doc_code": "DOC-DB-506710353",
+      "file": "data/corpus/douban/2026-11/db-506710353.md",
+      "source_url": "https://www.douban.com/group/topic/506710353/",
+      "title": "新进组的记得先退出隔壁的组，要不然会被隔壁踢，账号会有违禁记录的",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:31:03+08:00",
+      "last_archived_at": "2026-12-03T15:31:03+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506744363": {
+      "doc_code": "DOC-DB-506744363",
+      "file": "data/corpus/douban/2026-11/db-506744363.md",
+      "source_url": "https://www.douban.com/group/topic/506744363/",
+      "title": "我刚刚去B站又看到新课件",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:29:24+08:00",
+      "last_archived_at": "2026-12-03T15:29:24+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506753845": {
+      "doc_code": "DOC-DB-506753845",
+      "file": "data/corpus/douban/2026-11/db-506753845.md",
+      "source_url": "https://www.douban.com/group/topic/506753845/",
+      "title": "《你的发卖轻似一阵风》",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:30:14+08:00",
+      "last_archived_at": "2026-12-03T15:30:14+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506755874": {
+      "doc_code": "DOC-DB-506755874",
+      "file": "data/corpus/douban/2026-11/db-506755874.md",
+      "source_url": "https://www.douban.com/group/topic/506755874/",
+      "title": "不得不看｜房树人报纸打假",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:25:48+08:00",
+      "last_archived_at": "2026-12-03T15:25:48+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506765049": {
+      "doc_code": "DOC-DB-506765049",
+      "file": "data/corpus/douban/2026-11/db-506765049.md",
+      "source_url": "https://www.douban.com/group/topic/506765049/",
+      "title": "不得不看｜飞飞发卖cpf大合集",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:29:37+08:00",
+      "last_archived_at": "2026-12-03T15:29:37+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506767700": {
+      "doc_code": "DOC-DB-506767700",
+      "file": "data/corpus/douban/2026-11/db-506767700.md",
+      "source_url": "https://www.douban.com/group/topic/506767700/",
+      "title": "咱们组能继续禁忤女词，禁用男词来形容女人，禁dfxr，禁污名化“大姐”吗",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:29:52+08:00",
+      "last_archived_at": "2026-12-03T15:29:52+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506771900": {
+      "doc_code": "DOC-DB-506771900",
+      "file": "data/corpus/douban/2026-11/db-506771900.md",
+      "source_url": "https://www.douban.com/group/topic/506771900/",
+      "title": "我组明天一定要有直播贴啊！😭",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:30:04+08:00",
+      "last_archived_at": "2026-12-03T15:30:04+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506775107": {
+      "doc_code": "DOC-DB-506775107",
+      "file": "data/corpus/douban/2026-11/db-506775107.md",
+      "source_url": "https://www.douban.com/group/topic/506775107/",
+      "title": "吾腹腹",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:29:11+08:00",
+      "last_archived_at": "2026-12-03T15:29:11+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506779401": {
+      "doc_code": "DOC-DB-506779401",
+      "file": "data/corpus/douban/2026-11/db-506779401.md",
+      "source_url": "https://www.douban.com/group/topic/506779401/",
+      "title": "不得不看｜许老师我们都错怪你了，你只是想让我们多读书(合订版)",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:28:58+08:00",
+      "last_archived_at": "2026-12-03T15:28:58+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506782220": {
+      "doc_code": "DOC-DB-506782220",
+      "file": "data/corpus/douban/2026-11/db-506782220.md",
+      "source_url": "https://www.douban.com/group/topic/506782220/",
+      "title": "牛肉面和榴莲一样神。。感觉给你选，实则没得选。。。",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:18:11+08:00",
+      "last_archived_at": "2026-12-03T15:18:11+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506801639": {
+      "doc_code": "DOC-DB-506801639",
+      "file": "data/corpus/douban/2026-11/db-506801639.md",
+      "source_url": "https://www.douban.com/group/topic/506801639/",
+      "title": "隔壁又骗我",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:28:48+08:00",
+      "last_archived_at": "2026-12-03T15:28:48+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506803121": {
+      "doc_code": "DOC-DB-506803121",
+      "file": "data/corpus/douban/2026-11/db-506803121.md",
+      "source_url": "https://www.douban.com/group/topic/506803121/",
+      "title": "❄️组星光太盛🔥",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:28:35+08:00",
+      "last_archived_at": "2026-12-03T15:28:35+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506812947": {
+      "doc_code": "DOC-DB-506812947",
+      "file": "data/corpus/douban/2026-11/db-506812947.md",
+      "source_url": "https://www.douban.com/group/topic/506812947/",
+      "title": "不得不看｜飞飞回应swj事件视频🈶",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:28:10+08:00",
+      "last_archived_at": "2026-12-03T15:28:10+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506812999": {
+      "doc_code": "DOC-DB-506812999",
+      "file": "data/corpus/douban/2026-11/db-506812999.md",
+      "source_url": "https://www.douban.com/group/topic/506812999/",
+      "title": "不得不看｜上联 他要是男生我就嫁给他了  下联 我要是你老公我就打你了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:28:22+08:00",
+      "last_archived_at": "2026-12-03T15:28:22+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506814173": {
+      "doc_code": "DOC-DB-506814173",
+      "file": "data/corpus/douban/2026-11/db-506814173.md",
+      "source_url": "https://www.douban.com/group/topic/506814173/",
+      "title": "可以串你飞的通用语录，待补充",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:28:00+08:00",
+      "last_archived_at": "2026-12-03T15:28:00+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506831193": {
+      "doc_code": "DOC-DB-506831193",
+      "file": "data/corpus/douban/2026-11/db-506831193.md",
+      "source_url": "https://www.douban.com/group/topic/506831193/",
+      "title": "不得不看｜厉娜取关当天老飞就反手取关了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:16:37+08:00",
+      "last_archived_at": "2026-12-03T15:16:37+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506850735": {
+      "doc_code": "DOC-DB-506850735",
+      "file": "data/corpus/douban/2026-11/db-506850735.md",
+      "source_url": "https://www.douban.com/group/topic/506850735/",
+      "title": "严肃澄清恶劣的造谣，她们当儿戏…",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:27:52+08:00",
+      "last_archived_at": "2026-12-03T15:27:52+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506851395": {
+      "doc_code": "DOC-DB-506851395",
+      "file": "data/corpus/douban/2026-11/db-506851395.md",
+      "source_url": "https://www.douban.com/group/topic/506851395/",
+      "title": "不得不看｜悬崖小屋谎言打假（更新谎言四）",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:27:42+08:00",
+      "last_archived_at": "2026-12-03T15:27:42+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506860330": {
+      "doc_code": "DOC-DB-506860330",
+      "file": "data/corpus/douban/2026-11/db-506860330.md",
+      "source_url": "https://www.douban.com/group/topic/506860330/",
+      "title": "家人们，答应我就算节目结束之后大家各奔东西",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:27:14+08:00",
+      "last_archived_at": "2026-12-03T15:27:14+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506874630": {
+      "doc_code": "DOC-DB-506874630",
+      "file": "data/corpus/douban/2026-11/db-506874630.md",
+      "source_url": "https://www.douban.com/group/topic/506874630/",
+      "title": "请军方介入",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:27:31+08:00",
+      "last_archived_at": "2026-12-03T15:27:31+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506879496": {
+      "doc_code": "DOC-DB-506879496",
+      "file": "data/corpus/douban/2026-11/db-506879496.md",
+      "source_url": "https://www.douban.com/group/topic/506879496/",
+      "title": "来点你飞新串词",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:27:24+08:00",
+      "last_archived_at": "2026-12-03T15:27:24+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506902346": {
+      "doc_code": "DOC-DB-506902346",
+      "file": "data/corpus/douban/2026-11/db-506902346.md",
+      "source_url": "https://www.douban.com/group/topic/506902346/",
+      "title": "你们是什么时候发觉不对劲的？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:21:14+08:00",
+      "last_archived_at": "2026-12-03T15:21:14+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506908917": {
+      "doc_code": "DOC-DB-506908917",
+      "file": "data/corpus/douban/2026-11/db-506908917.md",
+      "source_url": "https://www.douban.com/group/topic/506908917/",
+      "title": "飞飞要你们回来",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:18:37+08:00",
+      "last_archived_at": "2026-12-03T15:18:37+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506911235": {
+      "doc_code": "DOC-DB-506911235",
+      "file": "data/corpus/douban/2026-11/db-506911235.md",
+      "source_url": "https://www.douban.com/group/topic/506911235/",
+      "title": "不得不看｜飞学第一弹",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:27:06+08:00",
+      "last_archived_at": "2026-12-03T15:27:06+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506913640": {
+      "doc_code": "DOC-DB-506913640",
+      "file": "data/corpus/douban/2026-11/db-506913640.md",
+      "source_url": "https://www.douban.com/group/topic/506913640/",
+      "title": "飞学王道｜薛定谔的爹妈",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:26:54+08:00",
+      "last_archived_at": "2026-12-03T15:26:54+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506914484": {
+      "doc_code": "DOC-DB-506914484",
+      "file": "data/corpus/douban/2026-11/db-506914484.md",
+      "source_url": "https://www.douban.com/group/topic/506914484/",
+      "title": "二十年前飞碟就说要送手套让老雪继续洗衣服",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:26:24+08:00",
+      "last_archived_at": "2026-12-03T15:26:24+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506920429": {
+      "doc_code": "DOC-DB-506920429",
+      "file": "data/corpus/douban/2026-11/db-506920429.md",
+      "source_url": "https://www.douban.com/group/topic/506920429/",
+      "title": "07年被叫停了这是回旋镖的不道德吗",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:26:44+08:00",
+      "last_archived_at": "2026-12-03T15:26:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506920557": {
+      "doc_code": "DOC-DB-506920557",
+      "file": "data/corpus/douban/2026-11/db-506920557.md",
+      "source_url": "https://www.douban.com/group/topic/506920557/",
+      "title": "飞飞你的🏃🥇也是假的吗…",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:26:33+08:00",
+      "last_archived_at": "2026-12-03T15:26:33+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506923441": {
+      "doc_code": "DOC-DB-506923441",
+      "file": "data/corpus/douban/2026-11/db-506923441.md",
+      "source_url": "https://www.douban.com/group/topic/506923441/",
+      "title": "不得不看｜必备搜索技能--验证狒狒的15年网暴",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:09+08:00",
+      "last_archived_at": "2026-12-03T14:58:09+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506923611": {
+      "doc_code": "DOC-DB-506923611",
+      "file": "data/corpus/douban/2026-11/db-506923611.md",
+      "source_url": "https://www.douban.com/group/topic/506923611/",
+      "title": "不得不看｜所有新来的建议必看这个帖",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:26:11+08:00",
+      "last_archived_at": "2026-12-03T15:26:11+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506924405": {
+      "doc_code": "DOC-DB-506924405",
+      "file": "data/corpus/douban/2026-11/db-506924405.md",
+      "source_url": "https://www.douban.com/group/topic/506924405/",
+      "title": "飞学给我的最大感悟，是我发现了女性其实并不是爱男",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:26:00+08:00",
+      "last_archived_at": "2026-12-03T15:26:00+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506927723": {
+      "doc_code": "DOC-DB-506927723",
+      "file": "data/corpus/douban/2026-11/db-506927723.md",
+      "source_url": "https://www.douban.com/group/topic/506927723/",
+      "title": "现在看这个瓜主",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:21:23+08:00",
+      "last_archived_at": "2026-12-03T15:21:23+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506933536": {
+      "doc_code": "DOC-DB-506933536",
+      "file": "data/corpus/douban/2026-11/db-506933536.md",
+      "source_url": "https://www.douban.com/group/topic/506933536/",
+      "title": "不得不看｜许飞在跟天娱的仲裁输了后还找了律师想翻案",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:21:47+08:00",
+      "last_archived_at": "2026-12-03T15:21:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506940858": {
+      "doc_code": "DOC-DB-506940858",
+      "file": "data/corpus/douban/2026-11/db-506940858.md",
+      "source_url": "https://www.douban.com/group/topic/506940858/",
+      "title": "当我们在讨论飞飞类男的时候，我们在讨论什么？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:20:54+08:00",
+      "last_archived_at": "2026-12-03T15:20:54+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506941450": {
+      "doc_code": "DOC-DB-506941450",
+      "file": "data/corpus/douban/2026-11/db-506941450.md",
+      "source_url": "https://www.douban.com/group/topic/506941450/",
+      "title": "原来跑马拉松找人全程跟拍照片也不给全款",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:20:43+08:00",
+      "last_archived_at": "2026-12-03T15:20:43+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506941925": {
+      "doc_code": "DOC-DB-506941925",
+      "file": "data/corpus/douban/2026-11/db-506941925.md",
+      "source_url": "https://www.douban.com/group/topic/506941925/",
+      "title": "「厉娜导致许飞被网暴15年」，究竟存在哪些叙事问题？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:19:58+08:00",
+      "last_archived_at": "2026-12-03T15:19:58+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506945989": {
+      "doc_code": "DOC-DB-506945989",
+      "file": "data/corpus/douban/2026-11/db-506945989.md",
+      "source_url": "https://www.douban.com/group/topic/506945989/",
+      "title": "在隔壁飒飒飒了，飞飞别打我",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:20:30+08:00",
+      "last_archived_at": "2026-12-03T15:20:30+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506946017": {
+      "doc_code": "DOC-DB-506946017",
+      "file": "data/corpus/douban/2026-11/db-506946017.md",
+      "source_url": "https://www.douban.com/group/topic/506946017/",
+      "title": "不得不看｜飞飞跑个马拉松就有两个欠钱不给败诉傍身（跟天娱300w、水军费事件不是一个哦",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:20:12+08:00",
+      "last_archived_at": "2026-12-03T15:20:12+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506946132": {
+      "doc_code": "DOC-DB-506946132",
+      "file": "data/corpus/douban/2026-11/db-506946132.md",
+      "source_url": "https://www.douban.com/group/topic/506946132/",
+      "title": "这个老娜笑死我了呀 大咆哮完发现兜里有一百块钱",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:20:20+08:00",
+      "last_archived_at": "2026-12-03T15:20:20+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506955569": {
+      "doc_code": "DOC-DB-506955569",
+      "file": "data/corpus/douban/2026-11/db-506955569.md",
+      "source_url": "https://www.douban.com/group/topic/506955569/",
+      "title": "🍐🍑 ‖ 飞飞是怎么做到在7000米坐过车?",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:19:50+08:00",
+      "last_archived_at": "2026-12-03T15:19:50+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506966308": {
+      "doc_code": "DOC-DB-506966308",
+      "file": "data/corpus/douban/2026-11/db-506966308.md",
+      "source_url": "https://www.douban.com/group/topic/506966308/",
+      "title": "这个老师在组里吗",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:19:28+08:00",
+      "last_archived_at": "2026-12-03T15:19:28+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506968608": {
+      "doc_code": "DOC-DB-506968608",
+      "file": "data/corpus/douban/2026-11/db-506968608.md",
+      "source_url": "https://www.douban.com/group/topic/506968608/",
+      "title": "我现在坚信肯定会反转了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:19:17+08:00",
+      "last_archived_at": "2026-12-03T15:19:17+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506968708": {
+      "doc_code": "DOC-DB-506968708",
+      "file": "data/corpus/douban/2026-11/db-506968708.md",
+      "source_url": "https://www.douban.com/group/topic/506968708/",
+      "title": "天啊，看到个🦟料，磕到了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:19:09+08:00",
+      "last_archived_at": "2026-12-03T15:19:09+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506974701": {
+      "doc_code": "DOC-DB-506974701",
+      "file": "data/corpus/douban/2026-11/db-506974701.md",
+      "source_url": "https://www.douban.com/group/topic/506974701/",
+      "title": "老雪没有带走氧气瓶，并留下了一根登山杖",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:18:58+08:00",
+      "last_archived_at": "2026-12-03T15:18:58+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506975530": {
+      "doc_code": "DOC-DB-506975530",
+      "file": "data/corpus/douban/2026-11/db-506975530.md",
+      "source_url": "https://www.douban.com/group/topic/506975530/",
+      "title": "实体专辑退款成功参考分享",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:00:59+08:00",
+      "last_archived_at": "2026-12-03T15:00:59+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507003502": {
+      "doc_code": "DOC-DB-507003502",
+      "file": "data/corpus/douban/2026-11/db-507003502.md",
+      "source_url": "https://www.douban.com/group/topic/507003502/",
+      "title": "捡到了一个iPhone18pro",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:18:47+08:00",
+      "last_archived_at": "2026-12-03T15:18:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507025434": {
+      "doc_code": "DOC-DB-507025434",
+      "file": "data/corpus/douban/2026-11/db-507025434.md",
+      "source_url": "https://www.douban.com/group/topic/507025434/",
+      "title": "我靠。。醍醐灌顶。。。",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:18:23+08:00",
+      "last_archived_at": "2026-12-03T15:18:23+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507027593": {
+      "doc_code": "DOC-DB-507027593",
+      "file": "data/corpus/douban/2026-11/db-507027593.md",
+      "source_url": "https://www.douban.com/group/topic/507027593/",
+      "title": "不得不看｜分享一篇比较早看透的微博",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:01:39+08:00",
+      "last_archived_at": "2026-12-03T15:01:39+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507036985": {
+      "doc_code": "DOC-DB-507036985",
+      "file": "data/corpus/douban/2026-11/db-507036985.md",
+      "source_url": "https://www.douban.com/group/topic/507036985/",
+      "title": "飞飞的集中辟谣贴（新增一点飞飞的超女人气）",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:18:00+08:00",
+      "last_archived_at": "2026-12-03T15:18:00+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507038075": {
+      "doc_code": "DOC-DB-507038075",
+      "file": "data/corpus/douban/2026-11/db-507038075.md",
+      "source_url": "https://www.douban.com/group/topic/507038075/",
+      "title": "大家鉴别一下是不是抄袭",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:17:50+08:00",
+      "last_archived_at": "2026-12-03T15:17:50+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507039221": {
+      "doc_code": "DOC-DB-507039221",
+      "file": "data/corpus/douban/2026-11/db-507039221.md",
+      "source_url": "https://www.douban.com/group/topic/507039221/",
+      "title": "不得不看｜重新复盘老雪说的话",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:16:58+08:00",
+      "last_archived_at": "2026-12-03T15:16:58+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507040957": {
+      "doc_code": "DOC-DB-507040957",
+      "file": "data/corpus/douban/2026-11/db-507040957.md",
+      "source_url": "https://www.douban.com/group/topic/507040957/",
+      "title": "不得不看｜春秋笔法+1",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:17:40+08:00",
+      "last_archived_at": "2026-12-03T15:17:40+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507060421": {
+      "doc_code": "DOC-DB-507060421",
+      "file": "data/corpus/douban/2026-11/db-507060421.md",
+      "source_url": "https://www.douban.com/group/topic/507060421/",
+      "title": "小雪，辟谣黄征完整采访",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:01:10+08:00",
+      "last_archived_at": "2026-12-03T15:01:10+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507063760": {
+      "doc_code": "DOC-DB-507063760",
+      "file": "data/corpus/douban/2026-11/db-507063760.md",
+      "source_url": "https://www.douban.com/group/topic/507063760/",
+      "title": "不得不看｜受不了一直说老雪假哭的狒粉",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:17:29+08:00",
+      "last_archived_at": "2026-12-03T15:17:29+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507068398": {
+      "doc_code": "DOC-DB-507068398",
+      "file": "data/corpus/douban/2026-11/db-507068398.md",
+      "source_url": "https://www.douban.com/group/topic/507068398/",
+      "title": "你飞又发卖飞雪坤，能不能不要贴脸飞飞了！熏疼飞飞！",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:17:08+08:00",
+      "last_archived_at": "2026-12-03T15:17:08+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507085786": {
+      "doc_code": "DOC-DB-507085786",
+      "file": "data/corpus/douban/2026-11/db-507085786.md",
+      "source_url": "https://www.douban.com/group/topic/507085786/",
+      "title": "怪不得今年晚学撤销博士点了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:16:46+08:00",
+      "last_archived_at": "2026-12-03T15:16:46+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507088561": {
+      "doc_code": "DOC-DB-507088561",
+      "file": "data/corpus/douban/2026-11/db-507088561.md",
+      "source_url": "https://www.douban.com/group/topic/507088561/",
+      "title": "何洁今天演唱会送了一首《她》给厉娜",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:16:29+08:00",
+      "last_archived_at": "2026-12-03T15:16:29+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507108606": {
+      "doc_code": "DOC-DB-507108606",
+      "file": "data/corpus/douban/2026-11/db-507108606.md",
+      "source_url": "https://www.douban.com/group/topic/507108606/",
+      "title": "飞学王道｜飞飞团队模糊时间线打法，对打图大家存一下",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:16:20+08:00",
+      "last_archived_at": "2026-12-03T15:16:20+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507109462": {
+      "doc_code": "DOC-DB-507109462",
+      "file": "data/corpus/douban/2026-11/db-507109462.md",
+      "source_url": "https://www.douban.com/group/topic/507109462/",
+      "title": "飞学王道｜💦帖被下了重新发一个",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:16:07+08:00",
+      "last_archived_at": "2026-12-03T15:16:07+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507113913": {
+      "doc_code": "DOC-DB-507113913",
+      "file": "data/corpus/douban/2026-11/db-507113913.md",
+      "source_url": "https://www.douban.com/group/topic/507113913/",
+      "title": "大家看这句话🤕🤮",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:15:55+08:00",
+      "last_archived_at": "2026-12-03T15:15:55+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507117622": {
+      "doc_code": "DOC-DB-507117622",
+      "file": "data/corpus/douban/2026-11/db-507117622.md",
+      "source_url": "https://www.douban.com/group/topic/507117622/",
+      "title": "不得不看｜飞飞超女后资源大赏",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:15:46+08:00",
+      "last_archived_at": "2026-12-03T15:15:46+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507121614": {
+      "doc_code": "DOC-DB-507121614",
+      "file": "data/corpus/douban/2026-11/db-507121614.md",
+      "source_url": "https://www.douban.com/group/topic/507121614/",
+      "title": "不得不看｜飞飞的利己主义",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:15:22+08:00",
+      "last_archived_at": "2026-12-03T15:15:22+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507127991": {
+      "doc_code": "DOC-DB-507127991",
+      "file": "data/corpus/douban/2026-11/db-507127991.md",
+      "source_url": "https://www.douban.com/group/topic/507127991/",
+      "title": "飞学王道｜许飞完全复刻当年对尚雯婕的话术",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:15:35+08:00",
+      "last_archived_at": "2026-12-03T15:15:35+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507136467": {
+      "doc_code": "DOC-DB-507136467",
+      "file": "data/corpus/douban/2026-11/db-507136467.md",
+      "source_url": "https://www.douban.com/group/topic/507136467/",
+      "title": "何洁昨天给雪唱了首歌，今天就上黑热搜了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:15:13+08:00",
+      "last_archived_at": "2026-12-03T15:15:13+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507153890": {
+      "doc_code": "DOC-DB-507153890",
+      "file": "data/corpus/douban/2026-11/db-507153890.md",
+      "source_url": "https://www.douban.com/group/topic/507153890/",
+      "title": "不得不看｜飞飞的CP粉 算命大师已跑路（已更新",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:59:34+08:00",
+      "last_archived_at": "2026-12-03T14:59:34+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507163920": {
+      "doc_code": "DOC-DB-507163920",
+      "file": "data/corpus/douban/2026-11/db-507163920.md",
+      "source_url": "https://www.douban.com/group/topic/507163920/",
+      "title": "各平台注意一下，观感很不好的点",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:15:03+08:00",
+      "last_archived_at": "2026-12-03T15:15:03+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507166154": {
+      "doc_code": "DOC-DB-507166154",
+      "file": "data/corpus/douban/2026-11/db-507166154.md",
+      "source_url": "https://www.douban.com/group/topic/507166154/",
+      "title": "大🍉",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:14:52+08:00",
+      "last_archived_at": "2026-12-03T15:14:52+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507167726": {
+      "doc_code": "DOC-DB-507167726",
+      "file": "data/corpus/douban/2026-11/db-507167726.md",
+      "source_url": "https://www.douban.com/group/topic/507167726/",
+      "title": "飞学王道｜其实飞飞在镜头前也背刺过芒果工作人员",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:00:38+08:00",
+      "last_archived_at": "2026-12-03T15:00:38+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507170873": {
+      "doc_code": "DOC-DB-507170873",
+      "file": "data/corpus/douban/2026-11/db-507170873.md",
+      "source_url": "https://www.douban.com/group/topic/507170873/",
+      "title": "雪梨专组，下雪组可直通",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:14:41+08:00",
+      "last_archived_at": "2026-12-03T15:14:41+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507175444": {
+      "doc_code": "DOC-DB-507175444",
+      "file": "data/corpus/douban/2026-11/db-507175444.md",
+      "source_url": "https://www.douban.com/group/topic/507175444/",
+      "title": "不得不看｜新课件？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:14:28+08:00",
+      "last_archived_at": "2026-12-03T15:14:28+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507183040": {
+      "doc_code": "DOC-DB-507183040",
+      "file": "data/corpus/douban/2026-11/db-507183040.md",
+      "source_url": "https://www.douban.com/group/topic/507183040/",
+      "title": "不得不看｜老飞大学室友采访视频：她住我上铺真是倒了八辈子霉",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:14:20+08:00",
+      "last_archived_at": "2026-12-03T15:14:20+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507183761": {
       "doc_code": "DOC-DB-507183761",
       "file": "data/corpus/douban/2026-11/db-507183761.md",
@@ -12,6 +852,26 @@
       "last_archived_at": "2026-12-03T14:37:22+08:00",
       "capture_count": 1
     },
+    "douban_topic_507194979": {
+      "doc_code": "DOC-DB-507194979",
+      "file": "data/corpus/douban/2026-11/db-507194979.md",
+      "source_url": "https://www.douban.com/group/topic/507194979/",
+      "title": "碟言碟语｜对线时让同担瞬间闭嘴的几个实用一句流",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:01:47+08:00",
+      "last_archived_at": "2026-12-03T15:01:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507195157": {
+      "doc_code": "DOC-DB-507195157",
+      "file": "data/corpus/douban/2026-11/db-507195157.md",
+      "source_url": "https://www.douban.com/group/topic/507195157/",
+      "title": "飞学王道｜飞飞抠门一如既往",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:01:31+08:00",
+      "last_archived_at": "2026-12-03T15:01:31+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507198374": {
       "doc_code": "DOC-DB-507198374",
       "file": "data/corpus/douban/2026-11/db-507198374.md",
@@ -20,6 +880,36 @@
       "status": "active",
       "first_archived_at": "2026-12-03T10:03:27+08:00",
       "last_archived_at": "2026-12-03T10:03:27+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507200169": {
+      "doc_code": "DOC-DB-507200169",
+      "file": "data/corpus/douban/2026-11/db-507200169.md",
+      "source_url": "https://www.douban.com/group/topic/507200169/",
+      "title": "不得不看｜前鼻粉表示：我的记忆被篡改了吗？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:57:47+08:00",
+      "last_archived_at": "2026-12-03T14:57:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507210605": {
+      "doc_code": "DOC-DB-507210605",
+      "file": "data/corpus/douban/2026-11/db-507210605.md",
+      "source_url": "https://www.douban.com/group/topic/507210605/",
+      "title": "飞学王道｜打油诗一首",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:59:18+08:00",
+      "last_archived_at": "2026-12-03T14:59:18+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507212262": {
+      "doc_code": "DOC-DB-507212262",
+      "file": "data/corpus/douban/2026-11/db-507212262.md",
+      "source_url": "https://www.douban.com/group/topic/507212262/",
+      "title": "不得不看｜扒到了猎姐2.0？？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:01:19+08:00",
+      "last_archived_at": "2026-12-03T15:01:19+08:00",
       "capture_count": 1
     },
     "douban_topic_507217914": {
@@ -42,6 +932,46 @@
       "last_archived_at": "2026-12-03T14:37:14+08:00",
       "capture_count": 1
     },
+    "douban_topic_507227133": {
+      "doc_code": "DOC-DB-507227133",
+      "file": "data/corpus/douban/2026-11/db-507227133.md",
+      "source_url": "https://www.douban.com/group/topic/507227133/",
+      "title": "我组重点 新入组必看    快闪楼  4天后结束",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:00:50+08:00",
+      "last_archived_at": "2026-12-03T15:00:50+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507236891": {
+      "doc_code": "DOC-DB-507236891",
+      "file": "data/corpus/douban/2026-11/db-507236891.md",
+      "source_url": "https://www.douban.com/group/topic/507236891/",
+      "title": "飞学王道｜法王登基",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:00:25+08:00",
+      "last_archived_at": "2026-12-03T15:00:25+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507238340": {
+      "doc_code": "DOC-DB-507238340",
+      "file": "data/corpus/douban/2026-11/db-507238340.md",
+      "source_url": "https://www.douban.com/group/topic/507238340/",
+      "title": "军方已介入",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:00:14+08:00",
+      "last_archived_at": "2026-12-03T15:00:14+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507242238": {
+      "doc_code": "DOC-DB-507242238",
+      "file": "data/corpus/douban/2026-11/db-507242238.md",
+      "source_url": "https://www.douban.com/group/topic/507242238/",
+      "title": "碟言碟语｜各位飞学家",
+      "status": "active",
+      "first_archived_at": "2026-12-03T15:00:03+08:00",
+      "last_archived_at": "2026-12-03T15:00:03+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507242292": {
       "doc_code": "DOC-DB-507242292",
       "file": "data/corpus/douban/2026-11/db-507242292.md",
@@ -62,6 +992,76 @@
       "last_archived_at": "2026-12-03T14:18:03+08:00",
       "capture_count": 1
     },
+    "douban_topic_507248690": {
+      "doc_code": "DOC-DB-507248690",
+      "file": "data/corpus/douban/2026-11/db-507248690.md",
+      "source_url": "https://www.douban.com/group/topic/507248690/",
+      "title": "老雪和雪梨都是好人。专注自家。辣菜对面。",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:59:54+08:00",
+      "last_archived_at": "2026-12-03T14:59:54+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507250995": {
+      "doc_code": "DOC-DB-507250995",
+      "file": "data/corpus/douban/2026-11/db-507250995.md",
+      "source_url": "https://www.douban.com/group/topic/507250995/",
+      "title": "飞学王道｜飞学是什么呢？",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:59:44+08:00",
+      "last_archived_at": "2026-12-03T14:59:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507252249": {
+      "doc_code": "DOC-DB-507252249",
+      "file": "data/corpus/douban/2026-11/db-507252249.md",
+      "source_url": "https://www.douban.com/group/topic/507252249/",
+      "title": "飞学王道｜飞飞年龄造假",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:59:25+08:00",
+      "last_archived_at": "2026-12-03T14:59:25+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507267001": {
+      "doc_code": "DOC-DB-507267001",
+      "file": "data/corpus/douban/2026-11/db-507267001.md",
+      "source_url": "https://www.douban.com/group/topic/507267001/",
+      "title": "飞学王道｜一套睡衣，两条裤子，三对父母，四个生日，五五身材，六星奖牌，七千海拔开车，八零前追九零后",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:59:07+08:00",
+      "last_archived_at": "2026-12-03T14:59:07+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507281585": {
+      "doc_code": "DOC-DB-507281585",
+      "file": "data/corpus/douban/2026-11/db-507281585.md",
+      "source_url": "https://www.douban.com/group/topic/507281585/",
+      "title": "老雪之前签的双人合照有后续了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:57+08:00",
+      "last_archived_at": "2026-12-03T14:58:57+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507296884": {
+      "doc_code": "DOC-DB-507296884",
+      "file": "data/corpus/douban/2026-11/db-507296884.md",
+      "source_url": "https://www.douban.com/group/topic/507296884/",
+      "title": "见识生物多样性，不退永拒",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:48+08:00",
+      "last_archived_at": "2026-12-03T14:58:48+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507305266": {
+      "doc_code": "DOC-DB-507305266",
+      "file": "data/corpus/douban/2026-12/db-507305266.md",
+      "source_url": "https://www.douban.com/group/topic/507305266/",
+      "title": "不得不看｜事到如今，第一代cpf也看不下去了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:37+08:00",
+      "last_archived_at": "2026-12-03T14:58:37+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507308324": {
       "doc_code": "DOC-DB-507308324",
       "file": "data/corpus/douban/2026-12/db-507308324.md",
@@ -70,6 +1070,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:36:57+08:00",
       "last_archived_at": "2026-12-03T14:36:57+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507310175": {
+      "doc_code": "DOC-DB-507310175",
+      "file": "data/corpus/douban/2026-12/db-507310175.md",
+      "source_url": "https://www.douban.com/group/topic/507310175/",
+      "title": "飞学王道｜八个生日（plq补充阴历阳历区别）",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:28+08:00",
+      "last_archived_at": "2026-12-03T14:58:28+08:00",
       "capture_count": 1
     },
     "douban_topic_507394659": {
@@ -92,6 +1102,26 @@
       "last_archived_at": "2026-12-03T14:17:54+08:00",
       "capture_count": 1
     },
+    "douban_topic_507424530": {
+      "doc_code": "DOC-DB-507424530",
+      "file": "data/corpus/douban/2026-12/db-507424530.md",
+      "source_url": "https://www.douban.com/group/topic/507424530/",
+      "title": "不得不看｜【打假】商演价格",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:17+08:00",
+      "last_archived_at": "2026-12-03T14:58:17+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507450745": {
+      "doc_code": "DOC-DB-507450745",
+      "file": "data/corpus/douban/2026-12/db-507450745.md",
+      "source_url": "https://www.douban.com/group/topic/507450745/",
+      "title": "飞学王道｜离人很远了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:58:01+08:00",
+      "last_archived_at": "2026-12-03T14:58:01+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507464478": {
       "doc_code": "DOC-DB-507464478",
       "file": "data/corpus/douban/2026-12/db-507464478.md",
@@ -110,6 +1140,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:17:42+08:00",
       "last_archived_at": "2026-12-03T14:17:42+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507481844": {
+      "doc_code": "DOC-DB-507481844",
+      "file": "data/corpus/douban/2026-12/db-507481844.md",
+      "source_url": "https://www.douban.com/group/topic/507481844/",
+      "title": "不得不看｜我组有个精华贴我刚才看完就没了 我全部复制了 重新发出来吧 贪小便宜埋大雷",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:57:39+08:00",
+      "last_archived_at": "2026-12-03T14:57:39+08:00",
       "capture_count": 1
     },
     "douban_topic_507508163": {
@@ -200,6 +1240,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:17:22+08:00",
       "last_archived_at": "2026-12-03T14:17:22+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507566798": {
+      "doc_code": "DOC-DB-507566798",
+      "file": "data/corpus/douban/2026-12/db-507566798.md",
+      "source_url": "https://www.douban.com/group/topic/507566798/",
+      "title": "看了一下还是先专注飞飞吧，其他素人的质疑归质疑，我们继续把所有的心力都浇筑给飞学王道这棵大树好吗",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:57:31+08:00",
+      "last_archived_at": "2026-12-03T14:57:31+08:00",
       "capture_count": 1
     }
   }
