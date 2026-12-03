@@ -1,0 +1,49 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { corpusHrefFromDocCode, withBase } from "../../lib/archive";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("essays");
+  return entries.map((entry) => ({
+    params: { slug: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={entry.data.title} activeNav="home">
+  <a class="back-link" href={withBase("/")}>← 返回专题首页</a>
+
+  <header class="article-header">
+    <div class="eyebrow">
+      ESSAY · {entry.data.published_at} · {entry.data.author}
+    </div>
+    <h1 class="page-title">{entry.data.title}</h1>
+    {
+      entry.data.subtitle && (
+        <p class="page-lead" style="margin-bottom: 14px;">
+          {entry.data.subtitle}
+        </p>
+      )
+    }
+    {
+      entry.data.cited_docs.length > 0 && (
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px;">
+          {entry.data.cited_docs.map((code) => (
+            <a class="ref-link" href={corpusHrefFromDocCode(code)}>
+              {code}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>

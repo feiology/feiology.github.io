@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { GLOSSARY_KIND_LABELS, withBase } from "../../lib/archive";
+
+const entries = await getCollection("glossary");
+---
+
+<BaseLayout title="飞学词典" activeNav="glossary">
+  <div class="eyebrow">GLOSSARY · {entries.length} ENTRIES</div>
+  <h1 class="page-title">飞学词典</h1>
+  <p class="page-lead">
+    核心概念、话术范式与豆瓣小组常见代称释义，便于新读者顺畅阅读原始归档语料。
+  </p>
+
+  <div class="editorial-list">
+    {
+      entries.map((entry) => (
+        <a class="editorial-item" href={withBase(`/glossary/${entry.data.id}`)}>
+          <h2 class="editorial-item-title">{entry.data.term}</h2>
+          <p class="editorial-item-desc">{entry.data.short_def}</p>
+          <div class="meta-line">
+            <span>{GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}</span>
+            {entry.data.aliases.length > 0 && (
+              <span class="meta-dot">别名：{entry.data.aliases.join(" / ")}</span>
+            )}
+            {entry.data.related_docs.length > 0 && (
+              <span class="meta-dot">{entry.data.related_docs.length} 篇关联档案</span>
+            )}
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

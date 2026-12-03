@@ -1,0 +1,114 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { CATEGORY_LABELS, corpusSlugFromId, withBase } from "../../lib/archive";
+
+const entries = (await getCollection("corpus")).sort((a, b) =>
+  b.data.published_at.localeCompare(a.data.published_at)
+);
+const topics = (await getCollection("topics"))
+  .filter((t) => t.data.evidence_docs.length > 0)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const docToTopics = new Map<string, string[]>();
+for (const t of topics) {
+  for (const code of t.data.evidence_docs) {
+    const arr = docToTopics.get(code) || [];
+    arr.push(t.data.id);
+    docToTopics.set(code, arr);
+  }
+}
+---
+
+<BaseLayout title="证据档案库" activeNav="corpus">
+  <div class="eyebrow">ARCHIVE · {entries.length} DOCUMENTS</div>
+  <h1 class="page-title">证据档案库</h1>
+  <p class="page-lead">
+    经 A 级强脱敏清洗与本地原图防炸留存的一手讨论归档。可按所属专题筛选，或按关键词检索编号与标题。
+  </p>
+
+  <div class="filter-bar" role="group" aria-label="按所属专题筛选">
+    <button class="filter-pill is-active" type="button" data-topic="all">
+      全部档案 ({entries.length})
+    </button>
+    {
+      topics.map((t) => (
+        <button class="filter-pill" type="button" data-topic={t.data.id}>
+          专题 {String(t.data.order).padStart(2, "0")}：{t.data.id === "rurizhongtian" ? "如日中天" : t.data.title.slice(0, 10)} (
+          {t.data.evidence_docs.length})
+        </button>
+      ))
+    }
+  </div>
+
+  <div style="margin-bottom: 18px;">
+    <input
+      id="corpus-filter-input"
+      class="clean-input"
+      type="search"
+      placeholder="筛选标题或档案编号（如 如日中天、507464478）..."
+      aria-label="筛选档案"
+    />
+  </div>
+
+  <div id="corpus-list" class="editorial-list">
+    {
+      entries.map((entry) => {
+        const slug = corpusSlugFromId(entry.id);
+        const linkedTopicIds = (docToTopics.get(entry.data.doc_code) || []).join(",");
+        return (
+          <a
+            class="editorial-item"
+            href={withBase(`/corpus/${slug}`)}
+            data-topics={linkedTopicIds}
+            data-search={`${entry.data.doc_code} ${entry.data.title} ${entry.data.tags.join(" ")}`.toLowerCase()}
+          >
+            <h2 class="editorial-item-title">{entry.data.title}</h2>
+            <div class="meta-line">
+              <span>{entry.data.doc_code}</span>
+              <span class="meta-dot">
+                {CATEGORY_LABELS[entry.data.category] || entry.data.category}
+              </span>
+              <span class="meta-dot">{entry.data.published_at.slice(0, 10)}</span>
+              <span class="meta-dot">
+                {entry.data.media_hashes.length} 图 · {entry.data.metrics.archived_comments} 评
+              </span>
+              {entry.data.metrics.like_count !== undefined && (
+                <span class="meta-dot">{entry.data.metrics.like_count} 赞</span>
+              )}
+            </div>
+          </a>
+        );
+      })
+    }
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-topic]"));
+      const input = document.getElementById("corpus-filter-input");
+      const rows = Array.from(document.querySelectorAll("#corpus-list .editorial-item"));
+      let activeTopic = "all";
+
+      function applyFilter() {
+        const q = (input?.value || "").trim().toLowerCase();
+        for (const row of rows) {
+          const topicList = (row.getAttribute("data-topics") || "").split(",").filter(Boolean);
+          const hay = row.getAttribute("data-search") || "";
+          const matchTopic = activeTopic === "all" || topicList.includes(activeTopic);
+          const matchQ = !q || hay.includes(q);
+          row.style.display = matchTopic && matchQ ? "" : "none";
+        }
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          activeTopic = btn.getAttribute("data-topic") || "all";
+          for (const b of buttons) b.classList.toggle("is-active", b === btn);
+          applyFilter();
+        });
+      }
+      input?.addEventListener("input", applyFilter);
+    })();
+  </script>
+</BaseLayout>

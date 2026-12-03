@@ -1,0 +1,212 @@
+---
+import "../styles/global.css";
+import { withBase } from "../lib/archive";
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: "home" | "timeline" | "corpus" | "glossary" | "search";
+}
+
+const {
+  title,
+  description = "feiology（飞学）— 开放语料库、数字档案馆与话术拆解研究站",
+  activeNav,
+} = Astro.props;
+
+const navItems = [
+  { key: "home", label: "专题", href: withBase("/") },
+  { key: "timeline", label: "时间线", href: withBase("/timeline") },
+  { key: "corpus", label: "档案", href: withBase("/corpus") },
+  { key: "glossary", label: "词典", href: withBase("/glossary") },
+] as const;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} · feiology</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href={withBase("/")}>feiology</a>
+        <nav class="nav" aria-label="主导航">
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                class={activeNav === item.key ? "active" : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            href={withBase("/search")}
+            class={`nav-search-btn${activeNav === "search" ? " active" : ""}`}
+            aria-label="站内检索"
+            title="站内检索"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>feiology 飞学数字档案馆 · 公共讨论研究存档 · A 级强脱敏</div>
+        <div>本地预览 · 防炸图床就绪</div>
+      </div>
+    </footer>
+
+    <div
+      id="feiology-lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="原图预览"
+    >
+      <div class="lightbox-header">
+        <span id="lb-counter" class="lightbox-counter">1 / 1</span>
+        <div class="lightbox-actions">
+          <button id="lb-prev" class="lightbox-btn" type="button">上一张</button>
+          <button id="lb-next" class="lightbox-btn" type="button">下一张</button>
+          <button id="lb-close" class="lightbox-btn" type="button">关闭</button>
+        </div>
+      </div>
+      <div id="lb-stage" class="lightbox-stage">
+        <img id="lb-img" class="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const root = document.getElementById("feiology-lightbox");
+        const stage = document.getElementById("lb-stage");
+        const imgEl = document.getElementById("lb-img");
+        const counterEl = document.getElementById("lb-counter");
+        const prevBtn = document.getElementById("lb-prev");
+        const nextBtn = document.getElementById("lb-next");
+        const closeBtn = document.getElementById("lb-close");
+        if (!root || !stage || !imgEl || !counterEl || !prevBtn || !nextBtn || !closeBtn) return;
+
+        let list = [];
+        let index = 0;
+        let touchStartX = 0;
+
+        function renderCurrent() {
+          if (list.length === 0) return;
+          const item = list[index];
+          imgEl.src = item.src;
+          imgEl.alt = item.alt;
+          const label = item.alt && item.alt !== "原帖配图" && item.alt !== "归档原图" ? ` · ${item.alt}` : "";
+          counterEl.textContent = `${index + 1} / ${list.length}${label}`;
+          prevBtn.disabled = index <= 0;
+          nextBtn.disabled = index >= list.length - 1;
+          stage.scrollTop = 0;
+        }
+
+        function openAt(clickedImg) {
+          const scope = clickedImg.closest(".tab-panel") || clickedImg.closest(".prose") || document;
+          const allImgs = Array.from(scope.querySelectorAll("img"));
+          list = allImgs.map((el) => ({
+            src: el.currentSrc || el.src,
+            alt: el.alt || "归档原图",
+          }));
+          index = Math.max(0, allImgs.indexOf(clickedImg));
+          renderCurrent();
+          root.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        }
+
+        function close() {
+          root.classList.remove("is-open");
+          imgEl.src = "";
+          document.body.style.overflow = "";
+        }
+
+        document.addEventListener("click", (e) => {
+          const t = e.target;
+          if (t instanceof HTMLImageElement && t.closest(".prose")) {
+            openAt(t);
+          }
+        });
+
+        prevBtn.addEventListener("click", () => {
+          if (index > 0) {
+            index -= 1;
+            renderCurrent();
+          }
+        });
+        nextBtn.addEventListener("click", () => {
+          if (index < list.length - 1) {
+            index += 1;
+            renderCurrent();
+          }
+        });
+        closeBtn.addEventListener("click", close);
+        stage.addEventListener("click", (e) => {
+          if (e.target === stage) close();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (!root.classList.contains("is-open")) return;
+          if (e.key === "Escape") close();
+          if (e.key === "ArrowLeft" && index > 0) {
+            index -= 1;
+            renderCurrent();
+          }
+          if (e.key === "ArrowRight" && index < list.length - 1) {
+            index += 1;
+            renderCurrent();
+          }
+        });
+
+        stage.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.changedTouches[0]?.clientX ?? 0;
+          },
+          { passive: true }
+        );
+        stage.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
+            if (Math.abs(dx) < 55) return;
+            if (dx > 0 && index > 0) {
+              index -= 1;
+              renderCurrent();
+            } else if (dx < 0 && index < list.length - 1) {
+              index += 1;
+              renderCurrent();
+            }
+          },
+          { passive: true }
+        );
+      })();
+    </script>
+  </body>
+</html>

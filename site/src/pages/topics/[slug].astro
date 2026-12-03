@@ -1,0 +1,152 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  TOPIC_DIMENSION_LABELS,
+  corpusHrefFromDocCode,
+  corpusSlugFromId,
+  withBase,
+} from "../../lib/archive";
+
+export async function getStaticPaths() {
+  const topics = await getCollection("topics");
+  const corpus = await getCollection("corpus");
+  const glossary = await getCollection("glossary");
+  return topics.map((topic) => ({
+    params: { slug: topic.data.id },
+    props: { topic, corpus, glossary },
+  }));
+}
+
+const { topic, corpus, glossary } = Astro.props;
+const { Content } = await render(topic);
+
+const corpusByCode = new Map(corpus.map((c) => [c.data.doc_code, c]));
+const evidenceItems = topic.data.evidence_docs
+  .map((code) => corpusByCode.get(code))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const glossaryById = new Map(glossary.map((g) => [g.data.id, g]));
+const termItems = topic.data.related_terms
+  .map((id) => glossaryById.get(id))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const num = String(topic.data.order).padStart(2, "0");
+---
+
+<BaseLayout title={topic.data.title} activeNav="home">
+  <a class="back-link" href={withBase("/")}>← 返回全部专题</a>
+
+  <header class="article-header">
+    <div class="eyebrow">
+      专题 {num} · {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension} ·{" "}
+      {topic.data.status === "collecting"
+        ? "语料采集中"
+        : `${evidenceItems.length} 篇防炸存档引证 · 更新于 ${topic.data.updated_at}`}
+    </div>
+    <h1 class="page-title">{topic.data.title}</h1>
+    {
+      topic.data.subtitle && (
+        <p class="page-lead" style="margin-bottom: 0;">
+          {topic.data.subtitle}
+        </p>
+      )
+    }
+  </header>
+
+  {
+    topic.data.story_timeline.length > 0 && (
+      <section class="story-timeline-box" aria-label="专题时间轴导览">
+        <div class="eyebrow" style="margin-bottom: 18px;">
+          TIMELINE · 关键时间轴
+        </div>
+        <ol class="v-timeline">
+          {topic.data.story_timeline.map((step, idx) => (
+            <li class="v-tl-row">
+              <div class="v-tl-date-col">
+                <span class={`v-tl-date-pill${idx === 1 || idx === 2 || idx === topic.data.story_timeline.length - 1 ? " is-key" : ""}`}>
+                  {step.date}
+                </span>
+              </div>
+              <div class="v-tl-axis" aria-hidden="true">
+                <span class={`v-tl-dot${idx === 1 || idx === 2 || idx === topic.data.story_timeline.length - 1 ? " is-key" : ""}`} />
+              </div>
+              <div class="v-tl-card">
+                <div class="v-tl-card-head">
+                  <span class="v-tl-title">{step.title}</span>
+                  {step.doc && (
+                    <a
+                      class="v-tl-doc"
+                      href={corpusHrefFromDocCode(step.doc)}
+                    >
+                      {step.doc}
+                    </a>
+                  )}
+                </div>
+                <p class="v-tl-note">{step.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  <article class="prose topic-prose">
+    <Content />
+  </article>
+
+  {
+    evidenceItems.length > 0 && (
+      <section class="section-block" id="references">
+        <div class="section-head">
+          <h2>References · 防炸一手原始档案</h2>
+          <span class="section-link" style="font-family: var(--font-mono);">
+            共 {evidenceItems.length} 篇离线留存
+          </span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--muted); margin: 0 0 14px;">
+          为防止原讨论小组删帖或词条失效，以下原始豆瓣帖正文、高赞评论、楼主回应及全部原图均已完成本地防炸归档与 A 级脱敏，点击任意条目可查验完整一手记录：
+        </p>
+        <ol class="ref-list">
+          {evidenceItems.map((entry, idx) => (
+            <li class="ref-item">
+              <span class="ref-num">[{idx + 1}]</span>
+              <div class="ref-body">
+                <a class="ref-title" href={withBase(`/corpus/${corpusSlugFromId(entry.id)}`)}>
+                  {entry.data.title}
+                </a>
+                <div class="meta-line" style="margin-top: 3px;">
+                  <span>{entry.data.doc_code}</span>
+                  <span class="meta-dot">{entry.data.published_at.slice(0, 10)}</span>
+                  <span class="meta-dot">
+                    {entry.data.media_hashes.length} 图 · {entry.data.metrics.archived_comments} 评
+                  </span>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  {
+    termItems.length > 0 && (
+      <section class="section-block">
+        <div class="section-head">
+          <h2>相关词典词条</h2>
+          <a class="section-link" href={withBase("/glossary")}>全部词条 →</a>
+        </div>
+        <div class="glossary-list">
+          {termItems.map((term) => (
+            <a class="glossary-card" href={withBase(`/glossary/${term.data.id}`)}>
+              <h3 class="glossary-term">{term.data.term}</h3>
+              <p class="glossary-def">{term.data.short_def}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

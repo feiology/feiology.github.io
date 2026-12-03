@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../lib/archive";
+
+const essays = (await getCollection("essays")).sort((a, b) =>
+  b.data.published_at.localeCompare(a.data.published_at)
+);
+---
+
+<BaseLayout title="专题与深度拆解" activeNav="home">
+  <div class="eyebrow">ESSAYS · {essays.length} ARTICLES</div>
+  <h1 class="page-title">专题与深度拆解</h1>
+  <p class="page-lead">
+    基于归档语料库整理的长文导读、时间线重构与话术细读。
+  </p>
+
+  <div class="editorial-list">
+    {
+      essays.map((essay) => (
+        <a class="editorial-item" href={withBase(`/essays/${essay.data.id}`)}>
+          <h2 class="editorial-item-title">{essay.data.title}</h2>
+          <p class="editorial-item-desc">{essay.data.summary}</p>
+          <div class="meta-line">
+            <span>{essay.data.published_at}</span>
+            <span class="meta-dot">{essay.data.author}</span>
+            <span class="meta-dot">引证 {essay.data.cited_docs.length} 篇档案</span>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

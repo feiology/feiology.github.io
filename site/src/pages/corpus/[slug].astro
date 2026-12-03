@@ -1,0 +1,103 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  CATEGORY_LABELS,
+  corpusSlugFromId,
+  formatIsoDateShort,
+  withBase,
+} from "../../lib/archive";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("corpus");
+  return entries.map((entry) => ({
+    params: { slug: corpusSlugFromId(entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const mediaCount = entry.data.media_hashes.length;
+const commentCount = entry.data.metrics.archived_comments;
+---
+
+<BaseLayout title={`${entry.data.title}`} activeNav="corpus">
+  <a class="back-link" href={withBase("/corpus")}>← 返回档案库</a>
+
+  <header class="article-header">
+    <div class="eyebrow">
+      {entry.data.doc_code} · {CATEGORY_LABELS[entry.data.category] || entry.data.category} · A 级强脱敏
+    </div>
+    <h1 class="page-title" style="font-size: clamp(1.4rem, 4vw, 1.9rem); margin-bottom: 10px;">
+      {entry.data.title}
+    </h1>
+    <div class="article-meta-bar">
+      <span>豆瓣 · {entry.data.source_group.name}</span>
+      <span>发布于 {formatIsoDateShort(entry.data.published_at)}</span>
+      {entry.data.ip_location && <span>{entry.data.ip_location}</span>}
+      {entry.data.metrics.like_count !== undefined && (
+        <span>{entry.data.metrics.like_count} 赞</span>
+      )}
+      <a href={entry.data.source_url} target="_blank" rel="noopener noreferrer">
+        原帖溯源 ↗
+      </a>
+    </div>
+  </header>
+
+  <div class="tabs-bar" role="tablist" aria-label="档案阅读分区">
+    <button
+      class="tab-btn is-active"
+      type="button"
+      role="tab"
+      aria-selected="true"
+      data-tab-target="body"
+    >
+      正文与证据
+      {mediaCount > 0 && <span class="tab-count">{mediaCount} 图</span>}
+    </button>
+    <button
+      class="tab-btn"
+      type="button"
+      role="tab"
+      aria-selected="false"
+      data-tab-target="comments"
+    >
+      精选评论
+      <span class="tab-count">{commentCount}</span>
+    </button>
+  </div>
+
+  <article class="prose" id="corpus-prose">
+    <Content />
+  </article>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".tab-btn[data-tab-target]"));
+      const panels = Array.from(document.querySelectorAll("#corpus-prose .tab-panel[data-tab-panel]"));
+      if (buttons.length === 0 || panels.length === 0) return;
+
+      function activate(name) {
+        for (const btn of buttons) {
+          const isMatch = btn.getAttribute("data-tab-target") === name;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        }
+        for (const panel of panels) {
+          panel.classList.toggle(
+            "is-active",
+            panel.getAttribute("data-tab-panel") === name
+          );
+        }
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab-target");
+          if (target) activate(target);
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,17 @@
+{
+  "name": "@feiology/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "feiology（飞学）静态数字档案馆与话术研究站（Astro）",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321 --force",
+    "build": "astro build --force",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "yaml": "^2.7.0"
+  }
+}

@@ -1,0 +1,50 @@
+name: CI & Data Integrity
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Guard against accidentally committed raw/ or local-media/
+        run: |
+          LEAKED=$(git ls-files raw/ local-media/)
+          if [ -n "$LEAKED" ]; then
+            echo "ERROR: raw/ or local-media/ must NEVER be committed to Git:"
+            echo "$LEAKED"
+            exit 1
+          fi
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Pipeline TypeScript check
+        run: pnpm --filter @feiology/pipeline run typecheck
+
+      - name: Validate corpus schema, media manifest & Grade-A privacy
+        run: pnpm validate
+
+      - name: Run pipeline unit & E2E tests
+        run: pnpm --filter @feiology/pipeline run test
+
+      - name: Build Astro static site
+        env:
+          MEDIA_BASE_URL: https://media.feiology.org
+        run: pnpm site:build

@@ -1,0 +1,104 @@
+events:
+  - id: "evt-2006-post-show-interview"
+    date: "2006-11"
+    date_precision: "month"
+    track: "history"
+    title: "赛后双人采访首次出现「发展方向不同」表态"
+    summary: "2006 年下半年双人采访中，许飞已流露出拆荧幕捆绑意愿；多年后在综艺中，相关疏远原因被归咎于对方经纪团队拒绝双人活动。"
+    evidence_docs:
+      - "DOC-DB-507198374"
+    tags:
+      - "06超女"
+      - "采访对照"
+
+  - id: "evt-2007-03-flight-log-and-debut"
+    date: "2007-09-20"
+    date_precision: "day"
+    track: "history"
+    title: "《飞行日志》上线与厉娜首张个人专辑大卖"
+    summary: "2007 年 3–9 月许飞拍摄并上线微电影《飞行日志》（含反派角色 Lisa）及发行 EP；9 月 20 日厉娜发行首张个人专辑大卖。10 月 4 日论坛旧帖提及厉娜不依附权势、资源屡被抢走。"
+    evidence_docs:
+      - "DOC-DB-507198374"
+      - "DOC-DB-507511361"
+    tags:
+      - "首专发行"
+      - "07年爆料"
+
+  - id: "evt-2008-01-celebration-and-album2-plan"
+    date: "2008-01-16"
+    date_precision: "day"
+    track: "history"
+    title: "600 万销量庆功会与天娱原定二专筹备"
+    summary: "2008 年 1 月 16 日厉娜办完首专 600 万销售额庆功会；1 月 20 日贴吧精华帖证实天娱正计划筹备她的第二张专辑，广告和商演都是商家主动找上门。"
+    evidence_docs:
+      - "DOC-DB-507464478"
+      - "DOC-DB-507517183"
+    tags:
+      - "如日中天"
+      - "二专考古"
+
+  - id: "evt-2008-02-first-leak-and-resource-shift"
+    date: "2008-02"
+    date_precision: "month"
+    track: "history"
+    title: "厉娜资源断崖停摆，许飞 3–5 月资源密集加码"
+    summary: "2008 年 2 月起厉娜原定二专、巡演及独立代言全部停掉；3–5 月许飞代言、专辑、北展专场接连落地并接手新歌《木偶》。多份 2015/2020 旧帖与圈内记录指向「计划解约」提前外泄。"
+    evidence_docs:
+      - "DOC-DB-507464478"
+      - "DOC-DB-507198374"
+      - "DOC-DB-507509346"
+      - "DOC-DB-507514799"
+    tags:
+      - "08第一次告密门"
+      - "木偶"
+
+  - id: "evt-2008-12-beijing-welcomes-you"
+    date: "2008-12-31"
+    date_precision: "day"
+    track: "history"
+    title: "2008–2009 湖南卫视跨年《北京欢迎你》舞台"
+    summary: "天娱群星跨年合唱《北京欢迎你》，原片 22–23 秒处出现前句未落、下句抢进来的声音重叠，导播切镜规律也推翻了「没镜头才是被雪藏」的说法。"
+    evidence_docs:
+      - "DOC-DB-507514075"
+      - "DOC-DB-507514799"
+    tags:
+      - "跨年舞台"
+
+  - id: "evt-2009-2010-concert-and-brief-thaw"
+    date: "2010-02"
+    date_precision: "month"
+    track: "history"
+    title: "演唱会临门叫停后，2010 年初发先行曲短暂缓和"
+    summary: "2009 年厉娜已预热的个人演唱会临官宣前叫停；2010 年 2 月她发行二专先行曲《忘》尝试重启，2010 与 2011 年生日会仍邀请了许飞。"
+    evidence_docs:
+      - "DOC-DB-507198374"
+      - "DOC-DB-507514799"
+    tags:
+      - "二专先行曲"
+
+  - id: "evt-2011-07-second-leak-and-breakup"
+    date: "2011-07"
+    date_precision: "month"
+    track: "history"
+    title: "私活报价外泄引发全公司排查，厉娜彻底雪藏并取关"
+    summary: "2011 年 5 月成人礼晚会成为天娱给厉娜的最后一个通告；随后私活报价再被捅到高层，引发律师函与全公司排查，7 月彻底雪藏，8 月厉娜取关许飞。"
+    evidence_docs:
+      - "DOC-DB-507198374"
+      - "DOC-DB-507514799"
+      - "DOC-DB-507509346"
+    tags:
+      - "11年告密门"
+      - "取关决裂"
+
+  - id: "evt-2026-11-hhyq-and-rurizhongtian"
+    date: "2026-12-02"
+    date_precision: "day"
+    track: "hhyq"
+    title: "《后会友期》「如日中天」原话引爆 2008 时间线重估"
+    summary: "许飞在雪山路上脱口说出「在她事业如日中天的时候被好友告密」，豆瓣「一直下小雪」小组顺藤摸瓜翻出跨越十余年的旧帖，汇总发布《如日中天合集贴》。"
+    evidence_docs:
+      - "DOC-DB-507519715"
+      - "DOC-DB-507464478"
+    tags:
+      - "后会友期"
+      - "如日中天"

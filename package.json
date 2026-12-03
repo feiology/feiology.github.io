@@ -1,0 +1,19 @@
+{
+  "name": "feiology",
+  "version": "0.1.0",
+  "private": true,
+  "description": "feiology（飞学）— 开放语料库、数字档案馆与话术拆解研究站",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "receiver": "pnpm --filter @feiology/pipeline run receiver",
+    "clean": "pnpm --filter @feiology/pipeline run clean",
+    "validate": "pnpm --filter @feiology/pipeline run validate",
+    "media:sync": "pnpm --filter @feiology/pipeline run media:sync",
+    "site:dev": "pnpm --filter @feiology/site dev",
+    "site:build": "pnpm --filter @feiology/site build"
+  }
+}

@@ -1,0 +1,70 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  TRACK_LABELS,
+  corpusHrefFromDocCode,
+  loadTimelineEvents,
+} from "../lib/archive";
+
+const events = loadTimelineEvents();
+---
+
+<BaseLayout title="事件时间线" activeNav="timeline">
+  <div class="eyebrow">CHRONOLOGY · {events.length} MILESTONES</div>
+  <h1 class="page-title">事件时间线</h1>
+  <p class="page-lead">
+    2006–2011 过往考据线与 2026《后会友期》舆情线对照。空心节点为历史考据，实心节点为近期舆情进展。
+  </p>
+
+  <div class="filter-bar" role="group" aria-label="按线索筛选">
+    <button class="filter-pill is-active" type="button" data-track="all">
+      全部 ({events.length})
+    </button>
+    <button class="filter-pill" type="button" data-track="history">
+      {TRACK_LABELS.history} ({events.filter((e) => e.track === "history").length})
+    </button>
+    <button class="filter-pill" type="button" data-track="hhyq">
+      {TRACK_LABELS.hhyq} ({events.filter((e) => e.track === "hhyq").length})
+    </button>
+  </div>
+
+  <div id="timeline-list" class="timeline" style="margin-top: 24px;">
+    {
+      events.map((evt) => (
+        <article class="timeline-node" data-track={evt.track}>
+          <div class="timeline-date">
+            {evt.date} · {evt.track === "history" ? "历史考据" : "后会友期舆情"}
+          </div>
+          <h2 class="timeline-title">{evt.title}</h2>
+          <p class="timeline-summary">{evt.summary}</p>
+          {evt.evidence_docs.length > 0 && (
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              {evt.evidence_docs.map((code) => (
+                <a class="ref-link" href={corpusHrefFromDocCode(code)}>
+                  {code}
+                </a>
+              ))}
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-track]"));
+      const items = Array.from(document.querySelectorAll("#timeline-list .timeline-node"));
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          const track = btn.getAttribute("data-track") || "all";
+          for (const b of buttons) b.classList.toggle("is-active", b === btn);
+          for (const item of items) {
+            const t = item.getAttribute("data-track") || "";
+            item.style.display = track === "all" || t === track ? "" : "none";
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

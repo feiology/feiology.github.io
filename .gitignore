@@ -1,0 +1,32 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies & Caches
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+
+# Local Raw Snapshots (NEVER commit un-anonymized raw scrapes to public repo)
+raw/
+
+# Local Media Staging & Converted Cache (Synced to Cloudflare R2 instead of Git)
+local-media/
+
+# Build Outputs
+dist/
+site/dist/
+site/.astro/
+pipeline/dist/
+coverage/
+*.log

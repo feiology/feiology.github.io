@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-03T10:03:46+08:00",
+  "items": {
+    "douban_topic_507198374": {
+      "doc_code": "DOC-DB-507198374",
+      "file": "data/corpus/douban/2026-11/db-507198374.md",
+      "source_url": "https://www.douban.com/group/topic/507198374/",
+      "title": "不得不看｜老飞06-11背刺门时间线粗梳理",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:03:27+08:00",
+      "last_archived_at": "2026-12-03T10:03:27+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507464478": {
+      "doc_code": "DOC-DB-507464478",
+      "file": "data/corpus/douban/2026-12/db-507464478.md",
+      "source_url": "https://www.douban.com/group/topic/507464478/",
+      "title": "不得不看｜补充了一下08疑似老飞第一次告密门的分析",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:03:21+08:00",
+      "last_archived_at": "2026-12-03T10:03:21+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507509346": {
+      "doc_code": "DOC-DB-507509346",
+      "file": "data/corpus/douban/2026-12/db-507509346.md",
+      "source_url": "https://www.douban.com/group/topic/507509346/",
+      "title": "飞学王道｜如日中天的推测跟之前的料又对上了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:03:37+08:00",
+      "last_archived_at": "2026-12-03T10:03:37+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507511361": {
+      "doc_code": "DOC-DB-507511361",
+      "file": "data/corpus/douban/2026-12/db-507511361.md",
+      "source_url": "https://www.douban.com/group/topic/507511361/",
+      "title": "碟言碟语｜如日中天和07年的爆料算对应上了吗",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:02:38+08:00",
+      "last_archived_at": "2026-12-03T10:02:38+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507514075": {
+      "doc_code": "DOC-DB-507514075",
+      "file": "data/corpus/douban/2026-12/db-507514075.md",
+      "source_url": "https://www.douban.com/group/topic/507514075/",
+      "title": "08年北京欢迎你大合唱舞台",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:03:46+08:00",
+      "last_archived_at": "2026-12-03T10:03:46+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507514799": {
+      "doc_code": "DOC-DB-507514799",
+      "file": "data/corpus/douban/2026-12/db-507514799.md",
+      "source_url": "https://www.douban.com/group/topic/507514799/",
+      "title": "刚在🍠评论区看到这个总结，如日中天那年写的好详细，不知道谁写的",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:02:51+08:00",
+      "last_archived_at": "2026-12-03T10:02:51+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507517183": {
+      "doc_code": "DOC-DB-507517183",
+      "file": "data/corpus/douban/2026-12/db-507517183.md",
+      "source_url": "https://www.douban.com/group/topic/507517183/",
+      "title": "贴吧考古。。天鱼08年就计划给小雪出二专",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:03:04+08:00",
+      "last_archived_at": "2026-12-03T10:03:04+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507519715": {
+      "doc_code": "DOC-DB-507519715",
+      "file": "data/corpus/douban/2026-12/db-507519715.md",
+      "source_url": "https://www.douban.com/group/topic/507519715/",
+      "title": "不得不看｜如日中天合集贴",
+      "status": "active",
+      "first_archived_at": "2026-12-03T10:02:08+08:00",
+      "last_archived_at": "2026-12-03T10:02:08+08:00",
+      "capture_count": 1
+    }
+  }
+}

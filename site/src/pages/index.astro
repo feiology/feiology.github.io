@@ -1,0 +1,132 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+  TOPIC_DIMENSION_LABELS,
+  loadMediaStats,
+  withBase,
+} from "../lib/archive";
+
+const topics = (await getCollection("topics")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const corpusEntries = await getCollection("corpus");
+const glossaryEntries = await getCollection("glossary");
+const mediaStats = loadMediaStats();
+
+const publishedCount = topics.filter((t) => t.data.status === "published").length;
+const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)));
+---
+
+<BaseLayout title="专题" activeNav="home">
+  <section style="margin-bottom: 36px;">
+    <div class="eyebrow">
+      FEIOLOGY ARCHIVE · {publishedCount} 个专题已成文 · {corpusEntries.length} 篇证据档案 · {mediaStats.totalCount} 份防炸原图
+    </div>
+    <h1 class="page-title">feiology（飞学）数字档案馆</h1>
+    <p class="page-lead" style="margin-bottom: 0;">
+      按独立议题整理的调查故事线、原始讨论防炸档案与话术拆解词典。每个专题均消化一手材料后独立成篇，点击文内编号即可查验原帖截图与评论。
+    </p>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>调查专题</h2>
+      <span class="section-link" style="font-family: var(--font-mono);">
+        共 {topics.length} 条并行线索
+      </span>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="按研究维度筛选专题">
+      <button class="filter-pill is-active" type="button" data-dim="all">
+        全部专题 ({topics.length})
+      </button>
+      {
+        dimensionsPresent.map((dim) => (
+          <button class="filter-pill" type="button" data-dim={dim}>
+            {TOPIC_DIMENSION_LABELS[dim] || dim} (
+            {topics.filter((t) => t.data.dimension === dim).length})
+          </button>
+        ))
+      }
+    </div>
+
+    <div id="topics-hub" class="topics-grid">
+      {
+        topics.map((topic) => {
+          const num = String(topic.data.order).padStart(2, "0");
+          const isCollecting = topic.data.status === "collecting";
+          return (
+            <a
+              class={`topic-card${isCollecting ? " is-collecting" : ""}`}
+              href={withBase(`/topics/${topic.data.id}`)}
+              data-dim={topic.data.dimension}
+            >
+              <div class="meta-line" style="margin-bottom: 8px;">
+                <span>专题 {num}</span>
+                <span class="meta-dot">
+                  {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension}
+                </span>
+                <span class="meta-dot">
+                  {isCollecting
+                    ? "语料采集中"
+                    : `${topic.data.evidence_docs.length} 篇证据档案`}
+                </span>
+              </div>
+
+              <h3 class="topic-card-title">{topic.data.title}</h3>
+              <p class="topic-card-thesis">{topic.data.thesis}</p>
+
+              {topic.data.key_beats.length > 0 && (
+                <div class="topic-beats-preview">
+                  {topic.data.key_beats.map((b) => (
+                    <span class="beat-chip">{b.label}</span>
+                  ))}
+                </div>
+              )}
+
+              <div class="topic-card-cta">
+                {isCollecting ? "查看专题规划 →" : "阅读完整故事线 →"}
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>高频术语与话术词典</h2>
+      <a class="section-link" href={withBase("/glossary")}>全部词条 →</a>
+    </div>
+
+    <div class="glossary-list">
+      {
+        glossaryEntries.map((term) => (
+          <a class="glossary-card" href={withBase(`/glossary/${term.data.id}`)}>
+            <h3 class="glossary-term">{term.data.term}</h3>
+            <p class="glossary-def">{term.data.short_def}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-dim]"));
+      const cards = Array.from(document.querySelectorAll("#topics-hub .topic-card"));
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          const dim = btn.getAttribute("data-dim") || "all";
+          for (const b of buttons) b.classList.toggle("is-active", b === btn);
+          for (const card of cards) {
+            const d = card.getAttribute("data-dim") || "";
+            card.style.display = dim === "all" || d === dim ? "" : "none";
+          }
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

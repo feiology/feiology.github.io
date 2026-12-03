@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/archive";
+
+const searchIndexUrl = withBase("/search-index.json");
+---
+
+<BaseLayout title="全文检索" activeNav="search">
+  <div class="eyebrow">SEARCH · FULL-TEXT INDEX</div>
+  <h1 class="page-title">站内检索</h1>
+  <p class="page-lead">
+    实时检索全部归档语料（含正文与评论）、时间线、词典与专题文章。
+  </p>
+
+  <div style="margin-bottom: 16px;">
+    <input
+      id="global-search-input"
+      class="clean-input"
+      type="search"
+      data-index-url={searchIndexUrl}
+      placeholder="输入关键词，例如：如日中天、木偶、二专、告密、雪藏..."
+      autofocus
+    />
+  </div>
+
+  <div id="search-status" class="meta-line" style="margin-bottom: 12px;">
+    正在加载检索索引...
+  </div>
+  <div id="search-results" class="editorial-list"></div>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById("global-search-input");
+      const statusEl = document.getElementById("search-status");
+      const resultsEl = document.getElementById("search-results");
+      if (!input || !statusEl || !resultsEl) return;
+
+      let docs = [];
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function makeSnippet(text, terms) {
+        const clean = text.replace(/\s+/g, " ").trim();
+        const lower = clean.toLowerCase();
+        let idx = -1;
+        for (const t of terms) {
+          const found = lower.indexOf(t);
+          if (found !== -1 && (idx === -1 || found < idx)) idx = found;
+        }
+        const start = idx > 40 ? idx - 40 : 0;
+        const slice =
+          (start > 0 ? "…" : "") +
+          clean.slice(start, start + 150) +
+          (start + 150 < clean.length ? "…" : "");
+        return escapeHtml(slice);
+      }
+
+      function render(q) {
+        const query = q.trim().toLowerCase();
+        if (!query) {
+          statusEl.textContent = `索引就绪，共 ${docs.length} 条可检索内容。`;
+          resultsEl.innerHTML = "";
+          return;
+        }
+        const terms = query.split(/\s+/).filter(Boolean);
+        const hits = docs.filter((d) => {
+          const hay = `${d.badge} ${d.title} ${d.text}`.toLowerCase();
+          return terms.every((t) => hay.includes(t));
+        });
+
+        statusEl.textContent = `找到 ${hits.length} 条结果`;
+        if (hits.length === 0) {
+          resultsEl.innerHTML = `<p style="color:var(--muted); font-size:0.92rem;">未找到包含 “${escapeHtml(q)}” 的内容。</p>`;
+          return;
+        }
+
+        resultsEl.innerHTML = hits
+          .map(
+            (d) => `
+          <a class="editorial-item" href="${escapeHtml(d.url)}">
+            <h2 class="editorial-item-title">${escapeHtml(d.title)}</h2>
+            <p class="editorial-item-desc">${makeSnippet(d.text, terms)}</p>
+            <div class="meta-line">
+              <span>${escapeHtml(d.badge)}</span>
+              ${d.date ? `<span class="meta-dot">${escapeHtml(d.date)}</span>` : ""}
+            </div>
+          </a>
+        `
+          )
+          .join("");
+      }
+
+      const indexUrl = input.getAttribute("data-index-url") || "/search-index.json";
+      fetch(indexUrl)
+        .then((r) => r.json())
+        .then((data) => {
+          docs = Array.isArray(data) ? data : [];
+          render(input.value || "");
+        })
+        .catch(() => {
+          statusEl.textContent = "检索索引加载失败。";
+        });
+
+      input.addEventListener("input", () => render(input.value));
+    })();
+  </script>
+</BaseLayout>

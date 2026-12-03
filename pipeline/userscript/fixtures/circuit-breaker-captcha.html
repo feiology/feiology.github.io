@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>豆瓣 - 验证码</title>
+</head>
+<body>
+  <div id="content">
+    <form action="/misc/sorry" method="post">
+      <p>检测到有异常请求，请输入验证码以继续访问</p>
+      <img id="captcha_image" src="/misc/captcha?id=abc" alt="captcha" />
+      <input type="text" name="captcha-solution" />
+    </form>
+  </div>
+</body>
+</html>

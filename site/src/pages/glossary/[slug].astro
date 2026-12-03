@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {
+  GLOSSARY_KIND_LABELS,
+  corpusHrefFromDocCode,
+  withBase,
+} from "../../lib/archive";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("glossary");
+  return entries.map((entry) => ({
+    params: { slug: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.term} · 词典`} activeNav="glossary">
+  <a class="back-link" href={withBase("/glossary")}>← 返回词典</a>
+
+  <header class="article-header">
+    <div class="eyebrow">
+      {GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}
+      {entry.data.first_seen ? ` · 始见 ${entry.data.first_seen}` : ""}
+    </div>
+    <h1 class="page-title">{entry.data.term}</h1>
+    <p class="page-lead" style="margin-bottom: 14px;">{entry.data.short_def}</p>
+    {
+      entry.data.aliases.length > 0 && (
+        <div class="meta-line" style="margin-bottom: 12px;">
+          <span>常见别名：{entry.data.aliases.join(" / ")}</span>
+        </div>
+      )
+    }
+    {
+      entry.data.related_docs.length > 0 && (
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px;">
+          {entry.data.related_docs.map((code) => (
+            <a class="ref-link" href={corpusHrefFromDocCode(code)}>
+              {code}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  <article class="prose">
+    <Content />
+  </article>
+</BaseLayout>
