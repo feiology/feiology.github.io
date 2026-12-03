@@ -35,14 +35,14 @@ const num = String(topic.data.order).padStart(2, "0");
 ---
 
 <BaseLayout title={topic.data.title} activeNav="home">
-  <a class="back-link" href={withBase("/")}>← 返回全部专题</a>
+  <a class="back-link" href={withBase("/")}>← 返回《飞学王道》目录</a>
 
   <header class="article-header">
     <div class="eyebrow">
-      专题 {num} · {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension} ·{" "}
+      第 {num} 课 · {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension} ·{" "}
       {topic.data.status === "collecting"
-        ? "语料采集中"
-        : `${evidenceItems.length} 篇防炸存档引证 · 更新于 ${topic.data.updated_at}`}
+        ? "教案采集中"
+        : `${evidenceItems.length} 篇一手案卷引证 · 更新于 ${topic.data.updated_at}`}
     </div>
     <h1 class="page-title">{topic.data.title}</h1>
     {
@@ -56,9 +56,9 @@ const num = String(topic.data.order).padStart(2, "0");
 
   {
     topic.data.story_timeline.length > 0 && (
-      <section class="story-timeline-box" aria-label="专题时间轴导览">
+      <section class="story-timeline-box" aria-label="本课关键时间轴">
         <div class="eyebrow" style="margin-bottom: 18px;">
-          TIMELINE · 关键时间轴
+          CASE TIMELINE · 本课关键时间轴
         </div>
         <ol class="v-timeline">
           {topic.data.story_timeline.map((step, idx) => (

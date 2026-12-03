@@ -24,10 +24,10 @@ export interface MediaAssetStats {
 }
 
 export const TOPIC_DIMENSION_LABELS: Record<string, string> = {
-  history: "历史考据",
-  rhetoric: "话术拆解",
-  pr_watch: "场外舆情",
-  fact_check: "人设打假",
+  rhetoric: "话术心法",
+  fact_check: "厚颜反言",
+  history: "实操案卷",
+  pr_watch: "场外做局",
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {

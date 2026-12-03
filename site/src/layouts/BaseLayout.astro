@@ -10,12 +10,12 @@ interface Props {
 
 const {
   title,
-  description = "feiology（飞学）— 开放语料库、数字档案馆与话术拆解研究站",
+  description = "飞学王道（feiology）— 《飞学》完全实战手册、话术心法拆解与一手防炸实锤档案库",
   activeNav,
 } = Astro.props;
 
 const navItems = [
-  { key: "home", label: "专题", href: withBase("/") },
+  { key: "home", label: "手册", href: withBase("/") },
   { key: "timeline", label: "时间线", href: withBase("/timeline") },
   { key: "corpus", label: "档案", href: withBase("/corpus") },
   { key: "glossary", label: "词典", href: withBase("/glossary") },
@@ -27,7 +27,7 @@ const navItems = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} · feiology</title>
+    <title>{title} · 飞学王道</title>
     <meta name="description" content={description} />
   </head>
   <body>

@@ -18,28 +18,28 @@ const publishedCount = topics.filter((t) => t.data.status === "published").lengt
 const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)));
 ---
 
-<BaseLayout title="专题" activeNav="home">
+<BaseLayout title="《飞学王道》完全手册" activeNav="home">
   <section style="margin-bottom: 36px;">
     <div class="eyebrow">
-      FEIOLOGY ARCHIVE · {publishedCount} 个专题已成文 · {corpusEntries.length} 篇证据档案 · {mediaStats.totalCount} 份防炸原图
+      FEIOLOGY HANDBOOK · 已开课 {publishedCount} 门 · {corpusEntries.length} 篇防炸案卷 · {mediaStats.totalCount} 份原图证据
     </div>
-    <h1 class="page-title">feiology（飞学）数字档案馆</h1>
+    <h1 class="page-title">《飞学王道》完全手册</h1>
     <p class="page-lead" style="margin-bottom: 0;">
-      按独立议题整理的调查故事线、原始讨论防炸档案与话术拆解词典。每个专题均消化一手材料后独立成篇，点击文内编号即可查验原帖截图与评论。
+      一本正经拆解「飞学」核心知识点：向上社交怎么踩熟人、悬崖小屋怎么四连闪身、法庭上怎么触发「禁止反言」、脱口而出又怎么自爆七年旧账。每条心法底下，都钉着可逐条查验的防炸原帖与生效文书。
     </p>
   </section>
 
   <section>
     <div class="section-head">
-      <h2>调查专题</h2>
+      <h2>必修课目录</h2>
       <span class="section-link" style="font-family: var(--font-mono);">
-        共 {topics.length} 条并行线索
+        共 {topics.length} 门课程
       </span>
     </div>
 
-    <div class="filter-bar" role="group" aria-label="按研究维度筛选专题">
+    <div class="filter-bar" role="group" aria-label="按学科模块筛选课程">
       <button class="filter-pill is-active" type="button" data-dim="all">
-        全部专题 ({topics.length})
+        全部课程 ({topics.length})
       </button>
       {
         dimensionsPresent.map((dim) => (
@@ -63,14 +63,14 @@ const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)
               data-dim={topic.data.dimension}
             >
               <div class="meta-line" style="margin-bottom: 8px;">
-                <span>专题 {num}</span>
+                <span>第 {num} 课</span>
                 <span class="meta-dot">
                   {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension}
                 </span>
                 <span class="meta-dot">
                   {isCollecting
-                    ? "语料采集中"
-                    : `${topic.data.evidence_docs.length} 篇证据档案`}
+                    ? "教案采集中"
+                    : `${topic.data.evidence_docs.length} 篇案卷引证`}
                 </span>
               </div>
 
@@ -86,7 +86,7 @@ const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)
               )}
 
               <div class="topic-card-cta">
-                {isCollecting ? "查看专题规划 →" : "阅读完整故事线 →"}
+                {isCollecting ? "查看课程大纲 →" : "进入本课学习 →"}
               </div>
             </a>
           );
@@ -97,7 +97,7 @@ const dimensionsPresent = Array.from(new Set(topics.map((t) => t.data.dimension)
 
   <section class="section-block">
     <div class="section-head">
-      <h2>高频术语与话术词典</h2>
+      <h2>飞学黑话与高频词典</h2>
       <a class="section-link" href={withBase("/glossary")}>全部词条 →</a>
     </div>
 

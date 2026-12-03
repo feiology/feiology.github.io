@@ -1,7 +1,17 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03T14:18:03+08:00",
+  "updated_at": "2026-12-03T14:37:23+08:00",
   "items": {
+    "douban_topic_507183761": {
+      "doc_code": "DOC-DB-507183761",
+      "file": "data/corpus/douban/2026-11/db-507183761.md",
+      "source_url": "https://www.douban.com/group/topic/507183761/",
+      "title": "飞学王道｜向上社交第一技：学会把朋友当谈资",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:37:22+08:00",
+      "last_archived_at": "2026-12-03T14:37:22+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507198374": {
       "doc_code": "DOC-DB-507198374",
       "file": "data/corpus/douban/2026-11/db-507198374.md",
@@ -12,6 +22,36 @@
       "last_archived_at": "2026-12-03T10:03:27+08:00",
       "capture_count": 1
     },
+    "douban_topic_507217914": {
+      "doc_code": "DOC-DB-507217914",
+      "file": "data/corpus/douban/2026-11/db-507217914.md",
+      "source_url": "https://www.douban.com/group/topic/507217914/",
+      "title": "不得不看｜一个细节透露xf在悬崖小屋的时候已经聊爆了",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:37:05+08:00",
+      "last_archived_at": "2026-12-03T14:37:05+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507218101": {
+      "doc_code": "DOC-DB-507218101",
+      "file": "data/corpus/douban/2026-11/db-507218101.md",
+      "source_url": "https://www.douban.com/group/topic/507218101/",
+      "title": "不得不看｜（已加视频）节目组配合许飞做局证据",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:37:14+08:00",
+      "last_archived_at": "2026-12-03T14:37:14+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507242292": {
+      "doc_code": "DOC-DB-507242292",
+      "file": "data/corpus/douban/2026-11/db-507242292.md",
+      "source_url": "https://www.douban.com/group/topic/507242292/",
+      "title": "飞学王道｜逐段拆解悬崖小屋谈话，学习如何通过四次话题转移完美回避核心问题",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:36:44+08:00",
+      "last_archived_at": "2026-12-03T14:36:44+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507245884": {
       "doc_code": "DOC-DB-507245884",
       "file": "data/corpus/douban/2026-11/db-507245884.md",
@@ -20,6 +60,26 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:18:03+08:00",
       "last_archived_at": "2026-12-03T14:18:03+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507308324": {
+      "doc_code": "DOC-DB-507308324",
+      "file": "data/corpus/douban/2026-12/db-507308324.md",
+      "source_url": "https://www.douban.com/group/topic/507308324/",
+      "title": "从《洛丽塔》的叙事角度拆解“飞雪”线——叙述的不可靠性和叙事权的重要性",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:36:57+08:00",
+      "last_archived_at": "2026-12-03T14:36:57+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507394659": {
+      "doc_code": "DOC-DB-507394659",
+      "file": "data/corpus/douban/2026-12/db-507394659.md",
+      "source_url": "https://www.douban.com/group/topic/507394659/",
+      "title": "不得不看｜老沸为难后期工作人员",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:36:32+08:00",
+      "last_archived_at": "2026-12-03T14:36:32+08:00",
       "capture_count": 1
     },
     "douban_topic_507401544": {
@@ -50,6 +110,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:17:42+08:00",
       "last_archived_at": "2026-12-03T14:17:42+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507508163": {
+      "doc_code": "DOC-DB-507508163",
+      "file": "data/corpus/douban/2026-12/db-507508163.md",
+      "source_url": "https://www.douban.com/group/topic/507508163/",
+      "title": "画外音",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:36:22+08:00",
+      "last_archived_at": "2026-12-03T14:36:22+08:00",
       "capture_count": 1
     },
     "douban_topic_507509346": {
