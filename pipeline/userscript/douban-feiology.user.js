@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         feiology 豆瓣小组一键归档
 // @namespace    https://feiology.org/
-// @version      0.1.1
-// @description  采集豆瓣小组帖子正文、签名原图、最赞/高赞评论及 ?author=1 楼主回应并归档至 feiology
+// @version      0.2.1
+// @description  采集豆瓣小组帖子正文、签名原图、最赞/高赞评论及 ?author=1 楼主回应，支持小组/精华页低速批量归档至 feiology
 // @match        https://www.douban.com/group/topic/*
+// @match        https://www.douban.com/group/*
 // @grant        GM_xmlhttpRequest
 // @connect      127.0.0.1
 // @connect      localhost
@@ -15,9 +16,29 @@
   "use strict";
 
   const DEFAULT_RECEIVER_URL = "http://127.0.0.1:43123/api/ingest/douban";
+  const DEFAULT_ARCHIVED_IDS_URL = "http://127.0.0.1:43123/api/archived-ids";
   const DEFAULT_HIGH_LIKE_THRESHOLD = 20;
   const DEFAULT_MAX_OP_PAGES = 10;
   const DEFAULT_OP_DELAY_RANGE = [2000, 4000];
+  const DEFAULT_BATCH_DELAY_RANGE = [6000, 12000];
+  const RESERVED_GROUP_SLUGS = new Set([
+    "topic",
+    "explore",
+    "search",
+    "mine",
+    "people",
+    "new_topic",
+    "all",
+  ]);
+  const NON_CONTENT_ROW_PATTERNS = [
+    /组务\s*[｜|]/,
+    /闲聊楼/,
+    /直播楼/,
+    /集中楼/,
+    /举报楼/,
+    /水楼/,
+    /组规/,
+  ];
   const CATEGORY_OPTIONS = [
     { value: "uncategorized", label: "未分类 (uncategorized)" },
     { value: "evidence", label: "事件考据 (evidence)" },
@@ -1823,21 +1844,878 @@
     return panel;
   }
 
+  // ============================================================================
+  // Group List / Essence Batch Archiving (v0.2.0)
+  // ============================================================================
+
+  function isTopicPath(pathname) {
+    return /^\/group\/topic\/\d+/.test(String(pathname || ""));
+  }
+
+  function isGroupListPath(pathname) {
+    const match = String(pathname || "").match(
+      /^\/group\/([^/]+)\/?(?:discussion\/?)?$/
+    );
+    if (!match || !match[1]) {
+      return false;
+    }
+    return !RESERVED_GROUP_SLUGS.has(match[1].toLowerCase());
+  }
+
+  function isNonContentGroupRow(title) {
+    const text = cleanText(title);
+    if (!text) {
+      return false;
+    }
+    for (const pattern of NON_CONTENT_ROW_PATTERNS) {
+      if (pattern.test(text)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function extractGroupListRows(doc) {
+    if (!doc || typeof doc.querySelectorAll !== "function") {
+      return [];
+    }
+
+    const trList = doc.querySelectorAll("table.olt tr");
+    const rows = [];
+    const seenIds = new Set();
+
+    for (const tr of trList) {
+      const linkEl =
+        tr.querySelector('td.title a[href*="/group/topic/"]') ||
+        tr.querySelector('a[href*="/group/topic/"]');
+      if (!linkEl) {
+        continue;
+      }
+
+      const rawHref = cleanText(linkEl.getAttribute("href"));
+      const idMatch = rawHref.match(/\/group\/topic\/(\d+)/);
+      if (!idMatch || !idMatch[1]) {
+        continue;
+      }
+
+      const topicId = idMatch[1];
+      if (seenIds.has(topicId)) {
+        continue;
+      }
+      seenIds.add(topicId);
+
+      const title =
+        cleanText(linkEl.getAttribute("title")) ||
+        cleanText(linkEl.textContent) ||
+        `豆瓣帖子 ${topicId}`;
+      const titleCellEl =
+        tr.querySelector("td.title") ||
+        (typeof linkEl.closest === "function" ? linkEl.closest("td") : null) ||
+        linkEl.parentNode;
+      const cellText = cleanText(titleCellEl ? titleCellEl.textContent : "");
+
+      rows.push({
+        topicId,
+        url: canonicalizeTopicUrl(rawHref, topicId),
+        title,
+        isNonContent: isNonContentGroupRow(`${cellText} ${title}`),
+        rowEl: tr,
+        titleCellEl,
+        linkEl,
+      });
+    }
+
+    return rows;
+  }
+
+  function fetchArchivedIds(gmRequestFn, endpoint) {
+    const targetUrl = endpoint || DEFAULT_ARCHIVED_IDS_URL;
+    const gmXhr =
+      gmRequestFn ||
+      (typeof GM_xmlhttpRequest === "function" ? GM_xmlhttpRequest : null);
+
+    if (!gmXhr) {
+      return Promise.reject(
+        new Error("GM_xmlhttpRequest is unavailable in this environment")
+      );
+    }
+
+    return new Promise((resolve, reject) => {
+      try {
+        gmXhr({
+          method: "GET",
+          url: targetUrl,
+          timeout: 5000,
+          onload(res) {
+            let parsed = null;
+            try {
+              parsed = JSON.parse(res.responseText || "{}");
+            } catch {
+              parsed = null;
+            }
+            if (
+              res.status >= 200 &&
+              res.status < 300 &&
+              parsed &&
+              parsed.ok === true &&
+              Array.isArray(parsed.topic_ids)
+            ) {
+              resolve(new Set(parsed.topic_ids.map((id) => String(id))));
+              return;
+            }
+            const errMsg =
+              (parsed && parsed.error) ||
+              `Receiver returned HTTP ${res.status}`;
+            reject(new Error(errMsg));
+          },
+          onerror(err) {
+            reject(
+              new Error(
+                (err && err.error) ||
+                  "无法连接本地接收服务（请确认 pnpm receiver 已启动）"
+              )
+            );
+          },
+          ontimeout() {
+            reject(new Error("查询本地已归档列表超时"));
+          },
+        });
+      } catch (err) {
+        reject(err instanceof Error ? err : new Error(String(err)));
+      }
+    });
+  }
+
+  async function archiveSingleTopicByUrl(topicUrl, options) {
+    const opts = options || {};
+    const fetchFn =
+      opts.fetchFn ||
+      (typeof fetch === "function" ? fetch.bind(globalThis) : null);
+    if (!fetchFn) {
+      throw new Error("fetch implementation is not available");
+    }
+
+    const DOMParserCtor =
+      opts.DOMParserCtor ||
+      (typeof DOMParser !== "undefined" ? DOMParser : null);
+    if (!DOMParserCtor) {
+      throw new Error("DOMParser implementation is not available");
+    }
+
+    const canonicalUrl = canonicalizeTopicUrl(topicUrl);
+    if (typeof opts.onStatus === "function") {
+      opts.onStatus("拉取帖子正文页...");
+    }
+
+    const response = await fetchFn(canonicalUrl, {
+      credentials: "include",
+    });
+    const htmlText = await response.text();
+    const parser = new DOMParserCtor();
+    const topicDoc = parser.parseFromString(htmlText, "text/html");
+    const effectiveUrl = response.url || canonicalUrl;
+
+    const cb = detectCircuitBreaker(
+      response.status,
+      effectiveUrl,
+      htmlText,
+      topicDoc
+    );
+    if (cb.triggered) {
+      throw new CircuitBreakerError(cb.reason, {
+        status: response.status,
+        url: effectiveUrl,
+      });
+    }
+
+    if (!response.ok) {
+      throw new Error(`Unexpected HTTP ${response.status} fetching ${canonicalUrl}`);
+    }
+
+    const result = await collectTopicBundle(topicDoc, effectiveUrl, {
+      categoryHint: opts.categoryHint,
+      highLikeThreshold: opts.highLikeThreshold,
+      fetchFn,
+      DOMParserCtor,
+      maxPages: opts.maxPages,
+      delayRange: opts.opDelayRange || DEFAULT_OP_DELAY_RANGE,
+      sleepFn: opts.sleepFn,
+      randomFn: opts.randomFn,
+      onStatus: opts.onStatus,
+    });
+
+    if (typeof opts.onStatus === "function") {
+      opts.onStatus("发送至本地服务...");
+    }
+
+    const receiverResponse = await postBundleToReceiver(
+      result.bundle,
+      opts.gmRequestFn,
+      opts.receiverUrl
+    );
+
+    return {
+      topicId: result.bundle.topic.id,
+      docCode: receiverResponse.doc_code,
+      bundle: result.bundle,
+      pagination: result.pagination,
+      receiverResponse,
+    };
+  }
+
+  async function sleepInterruptibly(delayMs, sleepFn, hasCustomSleep, shouldStop) {
+    if (delayMs <= 0) {
+      return;
+    }
+    if (hasCustomSleep) {
+      await sleepFn(delayMs);
+      return;
+    }
+    const stepMs = 250;
+    let remaining = delayMs;
+    while (remaining > 0) {
+      if (typeof shouldStop === "function" && shouldStop()) {
+        return;
+      }
+      const chunk = Math.min(stepMs, remaining);
+      await sleepFn(chunk);
+      remaining -= chunk;
+    }
+  }
+
+  async function runBatchArchiveQueue(items, options) {
+    const opts = options || {};
+    const list = Array.isArray(items) ? items : [];
+    const batchDelayRange = opts.batchDelayRange || DEFAULT_BATCH_DELAY_RANGE;
+    const hasCustomSleep = typeof opts.sleepFn === "function";
+    const sleepFn = opts.sleepFn || defaultSleep;
+    const shouldStop =
+      typeof opts.shouldStop === "function" ? opts.shouldStop : () => false;
+
+    const succeeded = [];
+    const failed = [];
+    let stoppedByUser = false;
+    let abortedByCircuitBreaker = null;
+
+    for (let i = 0; i < list.length; i += 1) {
+      if (shouldStop()) {
+        stoppedByUser = true;
+        break;
+      }
+
+      const item = list[i];
+
+      if (i > 0) {
+        const delayMs = pickDelayMs(batchDelayRange, opts.randomFn);
+        if (delayMs > 0) {
+          if (typeof opts.onDelay === "function") {
+            opts.onDelay({
+              index: i,
+              total: list.length,
+              delayMs,
+              nextItem: item,
+            });
+          }
+          await sleepInterruptibly(delayMs, sleepFn, hasCustomSleep, shouldStop);
+          if (shouldStop()) {
+            stoppedByUser = true;
+            break;
+          }
+        }
+      }
+
+      if (typeof opts.onItemStart === "function") {
+        opts.onItemStart({
+          index: i,
+          total: list.length,
+          item,
+        });
+      }
+
+      try {
+        const archived = await archiveSingleTopicByUrl(item.url, {
+          categoryHint: opts.categoryHint,
+          highLikeThreshold: opts.highLikeThreshold,
+          fetchFn: opts.fetchFn,
+          DOMParserCtor: opts.DOMParserCtor,
+          gmRequestFn: opts.gmRequestFn,
+          receiverUrl: opts.receiverUrl,
+          maxPages: opts.maxPages,
+          opDelayRange: opts.opDelayRange || DEFAULT_OP_DELAY_RANGE,
+          sleepFn: opts.sleepFn,
+          randomFn: opts.randomFn,
+          onStatus: (stageMsg) => {
+            if (typeof opts.onItemStatus === "function") {
+              opts.onItemStatus({
+                index: i,
+                total: list.length,
+                item,
+                message: stageMsg,
+              });
+            }
+          },
+        });
+        succeeded.push({
+          topicId: item.topicId || archived.topicId,
+          title: item.title,
+          docCode: archived.docCode,
+          pagination: archived.pagination,
+        });
+        if (typeof opts.onItemSuccess === "function") {
+          opts.onItemSuccess({
+            index: i,
+            total: list.length,
+            item,
+            result: archived,
+          });
+        }
+      } catch (err) {
+        if (err instanceof CircuitBreakerError) {
+          abortedByCircuitBreaker = err.reason;
+          if (typeof opts.onCircuitBreaker === "function") {
+            opts.onCircuitBreaker({
+              index: i,
+              total: list.length,
+              item,
+              error: err,
+            });
+          }
+          break;
+        }
+        const message = err instanceof Error ? err.message : String(err);
+        failed.push({
+          topicId: item.topicId,
+          title: item.title,
+          error: message,
+        });
+        if (typeof opts.onItemError === "function") {
+          opts.onItemError({
+            index: i,
+            total: list.length,
+            item,
+            error: err,
+          });
+        }
+      }
+    }
+
+    return {
+      total: list.length,
+      succeeded,
+      failed,
+      stoppedByUser,
+      abortedByCircuitBreaker,
+    };
+  }
+
+  function mountGroupBatchPanel(doc, win, options) {
+    const targetDoc = doc || document;
+    const targetWin = win || window;
+    const opts = options || {};
+
+    const existing = targetDoc.getElementById("feiology-batch-panel");
+    if (existing) {
+      return existing;
+    }
+
+    const rows = extractGroupListRows(targetDoc);
+    if (rows.length === 0) {
+      return null;
+    }
+
+    const archivedIds = new Set(
+      Array.isArray(opts.initialArchivedIds)
+        ? opts.initialArchivedIds.map((id) => String(id))
+        : []
+    );
+
+    if (!targetDoc.getElementById("feiology-batch-style")) {
+      const styleEl = targetDoc.createElement("style");
+      styleEl.id = "feiology-batch-style";
+      styleEl.textContent = [
+        "table.olt td.title input.feiology-row-checkbox, input.feiology-row-checkbox {",
+        "  display: inline-block !important;",
+        "  visibility: visible !important;",
+        "  opacity: 1 !important;",
+        "  position: static !important;",
+        "  width: 15px !important;",
+        "  height: 15px !important;",
+        "  min-width: 15px !important;",
+        "  min-height: 15px !important;",
+        "  margin: 0 6px 0 0 !important;",
+        "  padding: 0 !important;",
+        "  vertical-align: middle !important;",
+        "  appearance: auto !important;",
+        "  -webkit-appearance: checkbox !important;",
+        "  cursor: pointer !important;",
+        "  accent-color: #111111 !important;",
+        "}",
+        "table.olt tr.feiology-row-selected td {",
+        "  background-color: #f4f4f5 !important;",
+        "}",
+      ].join("\n");
+      (targetDoc.head || targetDoc.body).appendChild(styleEl);
+    }
+
+    const rowControls = [];
+    for (const row of rows) {
+      const targetCell = row.titleCellEl;
+      if (!targetCell) {
+        continue;
+      }
+
+      const checkbox = targetDoc.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "feiology-row-checkbox";
+      checkbox.setAttribute("data-topic-id", row.topicId);
+      checkbox.setAttribute(
+        "style",
+        "display:inline-block !important;visibility:visible !important;opacity:1 !important;position:static !important;width:15px !important;height:15px !important;margin:0 6px 0 0 !important;padding:0 !important;vertical-align:middle !important;appearance:auto !important;-webkit-appearance:checkbox !important;cursor:pointer !important;accent-color:#111111 !important;"
+      );
+
+      const badge = targetDoc.createElement("span");
+      badge.className = "feiology-row-badge";
+      badge.setAttribute("data-topic-id", row.topicId);
+      badge.setAttribute(
+        "style",
+        "display:none;margin-right:6px;padding:0 4px;border:1px solid #d4d4d8;border-radius:3px;background:#f4f4f5;color:#71717a;font-size:11px;line-height:1.4;vertical-align:middle;"
+      );
+
+      targetCell.insertBefore(badge, targetCell.firstChild);
+      targetCell.insertBefore(checkbox, badge);
+
+      rowControls.push({
+        row,
+        checkbox,
+        badge,
+      });
+    }
+
+    const panel = targetDoc.createElement("div");
+    panel.id = "feiology-batch-panel";
+    panel.setAttribute(
+      "style",
+      [
+        "position:fixed",
+        "right:18px",
+        "bottom:18px",
+        "z-index:99999",
+        "width:288px",
+        "padding:12px 14px",
+        "background:#ffffff",
+        "color:#111111",
+        "border:1px solid #d4d4d8",
+        "border-radius:8px",
+        "box-shadow:0 6px 20px rgba(17,17,17,0.10)",
+        "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif",
+        "font-size:12px",
+        "line-height:1.45",
+      ].join(";")
+    );
+
+    const header = targetDoc.createElement("div");
+    header.textContent = "feiology · 批量归档 v0.2.1";
+    header.setAttribute(
+      "style",
+      "font-weight:600;font-size:13px;color:#111111;margin-bottom:4px;"
+    );
+    panel.appendChild(header);
+
+    const summaryEl = targetDoc.createElement("div");
+    summaryEl.id = "feiology-batch-summary";
+    summaryEl.setAttribute(
+      "style",
+      "color:#71717a;font-size:11px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e4e4e7;"
+    );
+    panel.appendChild(summaryEl);
+
+    const quickRow = targetDoc.createElement("div");
+    quickRow.setAttribute(
+      "style",
+      "display:flex;gap:6px;margin-bottom:8px;"
+    );
+
+    const selectUnarchivedBtn = targetDoc.createElement("button");
+    selectUnarchivedBtn.id = "feiology-select-unarchived-btn";
+    selectUnarchivedBtn.type = "button";
+    selectUnarchivedBtn.textContent = "全选未归档";
+    selectUnarchivedBtn.setAttribute(
+      "style",
+      "flex:1;padding:5px 6px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#111111;font-size:11px;cursor:pointer;"
+    );
+
+    const clearSelectionBtn = targetDoc.createElement("button");
+    clearSelectionBtn.id = "feiology-clear-selection-btn";
+    clearSelectionBtn.type = "button";
+    clearSelectionBtn.textContent = "清空";
+    clearSelectionBtn.setAttribute(
+      "style",
+      "padding:5px 8px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#52525b;font-size:11px;cursor:pointer;"
+    );
+
+    const refreshArchivedBtn = targetDoc.createElement("button");
+    refreshArchivedBtn.id = "feiology-refresh-archived-btn";
+    refreshArchivedBtn.type = "button";
+    refreshArchivedBtn.textContent = "刷新状态";
+    refreshArchivedBtn.setAttribute(
+      "style",
+      "padding:5px 8px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#52525b;font-size:11px;cursor:pointer;"
+    );
+
+    quickRow.appendChild(selectUnarchivedBtn);
+    quickRow.appendChild(clearSelectionBtn);
+    quickRow.appendChild(refreshArchivedBtn);
+    panel.appendChild(quickRow);
+
+    const settingsRow = targetDoc.createElement("div");
+    settingsRow.setAttribute(
+      "style",
+      "display:flex;gap:6px;margin-bottom:8px;"
+    );
+
+    const catSelect = targetDoc.createElement("select");
+    catSelect.id = "feiology-batch-category";
+    catSelect.setAttribute("aria-label", "分类标签");
+    catSelect.setAttribute(
+      "style",
+      "flex:1;min-width:0;padding:4px 6px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#111111;font-size:11px;"
+    );
+    for (const opt of CATEGORY_OPTIONS) {
+      const optionEl = targetDoc.createElement("option");
+      optionEl.value = opt.value;
+      optionEl.textContent = opt.label;
+      catSelect.appendChild(optionEl);
+    }
+
+    const thresholdInput = targetDoc.createElement("input");
+    thresholdInput.id = "feiology-batch-threshold";
+    thresholdInput.type = "number";
+    thresholdInput.min = "0";
+    thresholdInput.value = String(DEFAULT_HIGH_LIKE_THRESHOLD);
+    thresholdInput.title = "高赞评论阈值";
+    thresholdInput.setAttribute(
+      "style",
+      "width:64px;box-sizing:border-box;padding:4px 6px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#111111;font-size:11px;"
+    );
+
+    settingsRow.appendChild(catSelect);
+    settingsRow.appendChild(thresholdInput);
+    panel.appendChild(settingsRow);
+
+    const actionRow = targetDoc.createElement("div");
+    actionRow.setAttribute(
+      "style",
+      "display:flex;gap:6px;"
+    );
+
+    const startBtn = targetDoc.createElement("button");
+    startBtn.id = "feiology-batch-start-btn";
+    startBtn.type = "button";
+    startBtn.textContent = "开始低速批量归档";
+    startBtn.setAttribute(
+      "style",
+      "flex:1;padding:7px 10px;border:1px solid #111111;border-radius:5px;background:#111111;color:#ffffff;font-size:12px;font-weight:600;cursor:pointer;"
+    );
+
+    const stopBtn = targetDoc.createElement("button");
+    stopBtn.id = "feiology-batch-stop-btn";
+    stopBtn.type = "button";
+    stopBtn.textContent = "停止";
+    stopBtn.disabled = true;
+    stopBtn.setAttribute(
+      "style",
+      "padding:7px 12px;border:1px solid #d4d4d8;border-radius:5px;background:#ffffff;color:#111111;font-size:12px;font-weight:500;cursor:pointer;"
+    );
+
+    actionRow.appendChild(startBtn);
+    actionRow.appendChild(stopBtn);
+    panel.appendChild(actionRow);
+
+    const statusEl = targetDoc.createElement("div");
+    statusEl.id = "feiology-batch-status";
+    statusEl.textContent = "正在同步本地已归档列表...";
+    statusEl.setAttribute(
+      "style",
+      "margin-top:8px;padding:6px 8px;background:#fafafa;border:1px solid #e4e4e7;border-radius:4px;color:#52525b;font-size:11px;word-break:break-word;"
+    );
+    panel.appendChild(statusEl);
+
+    let isRunning = false;
+    let stopRequested = false;
+
+    function setStatus(text, tone) {
+      statusEl.textContent = text;
+      if (tone === "error") {
+        statusEl.style.color = "#b91c1c";
+      } else if (tone === "success") {
+        statusEl.style.color = "#111111";
+      } else {
+        statusEl.style.color = "#52525b";
+      }
+    }
+
+    function updateSummaryAndBadges() {
+      let archivedOnPage = 0;
+      let selectedCount = 0;
+
+      for (const ctrl of rowControls) {
+        const isArchived = archivedIds.has(ctrl.row.topicId);
+        if (isArchived) {
+          archivedOnPage += 1;
+          ctrl.badge.textContent = "已归档";
+          ctrl.badge.style.display = "inline-block";
+          ctrl.badge.style.color = "#71717a";
+          ctrl.badge.style.borderColor = "#d4d4d8";
+        } else if (ctrl.row.isNonContent) {
+          ctrl.badge.textContent = "非正题";
+          ctrl.badge.style.display = "inline-block";
+          ctrl.badge.style.color = "#a1a1aa";
+          ctrl.badge.style.borderColor = "#e4e4e7";
+        } else {
+          ctrl.badge.textContent = "";
+          ctrl.badge.style.display = "none";
+        }
+
+        if (ctrl.checkbox.checked) {
+          selectedCount += 1;
+          if (ctrl.row.rowEl && ctrl.row.rowEl.classList) {
+            ctrl.row.rowEl.classList.add("feiology-row-selected");
+          }
+        } else if (ctrl.row.rowEl && ctrl.row.rowEl.classList) {
+          ctrl.row.rowEl.classList.remove("feiology-row-selected");
+        }
+      }
+
+      summaryEl.textContent = `本页 ${rowControls.length} 帖 · 已归档 ${archivedOnPage} · 已选 ${selectedCount}`;
+    }
+
+    for (const ctrl of rowControls) {
+      ctrl.checkbox.addEventListener("change", updateSummaryAndBadges);
+    }
+
+    async function syncArchivedState() {
+      try {
+        const remoteIds = await fetchArchivedIds(
+          opts.gmRequestFn,
+          opts.archivedIdsUrl
+        );
+        archivedIds.clear();
+        for (const id of remoteIds) {
+          archivedIds.add(id);
+        }
+        updateSummaryAndBadges();
+        setStatus(
+          `已同步本地库（共 ${archivedIds.size} 篇已归档），勾选后可低速归档（每帖间隔 6-12 秒）`,
+          "info"
+        );
+      } catch (err) {
+        updateSummaryAndBadges();
+        const reason = err instanceof Error ? err.message : String(err);
+        setStatus(`未连上本地接收服务（${reason}），请先运行 pnpm receiver`, "error");
+      }
+    }
+
+    selectUnarchivedBtn.addEventListener("click", () => {
+      if (isRunning) {
+        return;
+      }
+      for (const ctrl of rowControls) {
+        const shouldSelect =
+          !archivedIds.has(ctrl.row.topicId) && !ctrl.row.isNonContent;
+        ctrl.checkbox.checked = shouldSelect;
+      }
+      updateSummaryAndBadges();
+    });
+
+    clearSelectionBtn.addEventListener("click", () => {
+      if (isRunning) {
+        return;
+      }
+      for (const ctrl of rowControls) {
+        ctrl.checkbox.checked = false;
+      }
+      updateSummaryAndBadges();
+    });
+
+    refreshArchivedBtn.addEventListener("click", () => {
+      if (isRunning) {
+        return;
+      }
+      setStatus("正在刷新本地已归档状态...", "info");
+      syncArchivedState();
+    });
+
+    stopBtn.addEventListener("click", () => {
+      if (!isRunning) {
+        return;
+      }
+      stopRequested = true;
+      stopBtn.disabled = true;
+      setStatus("正在停止队列，当前步骤完成后立即结束...", "info");
+    });
+
+    startBtn.addEventListener("click", async () => {
+      if (isRunning) {
+        return;
+      }
+
+      const selectedControls = rowControls.filter((ctrl) => ctrl.checkbox.checked);
+      if (selectedControls.length === 0) {
+        setStatus("请先勾选要归档的帖子（或点「全选未归档」）", "info");
+        return;
+      }
+
+      isRunning = true;
+      stopRequested = false;
+      startBtn.disabled = true;
+      stopBtn.disabled = false;
+      selectUnarchivedBtn.disabled = true;
+      clearSelectionBtn.disabled = true;
+      refreshArchivedBtn.disabled = true;
+
+      const selectedCategory = VALID_CATEGORY_SET.has(catSelect.value)
+        ? catSelect.value
+        : "uncategorized";
+      const parsedThreshold = Number.parseInt(thresholdInput.value, 10);
+      const threshold =
+        Number.isFinite(parsedThreshold) && parsedThreshold >= 0
+          ? parsedThreshold
+          : DEFAULT_HIGH_LIKE_THRESHOLD;
+
+      const ctrlById = new Map(
+        selectedControls.map((ctrl) => [ctrl.row.topicId, ctrl])
+      );
+
+      try {
+        const summary = await runBatchArchiveQueue(
+          selectedControls.map((ctrl) => ctrl.row),
+          {
+            categoryHint: selectedCategory,
+            highLikeThreshold: threshold,
+            fetchFn: opts.fetchFn,
+            DOMParserCtor: opts.DOMParserCtor || targetWin.DOMParser,
+            gmRequestFn: opts.gmRequestFn,
+            receiverUrl: opts.receiverUrl,
+            maxPages: opts.maxPages,
+            batchDelayRange: opts.batchDelayRange || DEFAULT_BATCH_DELAY_RANGE,
+            opDelayRange: opts.opDelayRange || DEFAULT_OP_DELAY_RANGE,
+            sleepFn: opts.sleepFn,
+            randomFn: opts.randomFn,
+            shouldStop: () => stopRequested,
+            onDelay: ({ index, total, delayMs }) => {
+              const sec = (delayMs / 1000).toFixed(1);
+              setStatus(
+                `低速防风控等待 ${sec} 秒（下一篇 ${index + 1}/${total}）...`,
+                "info"
+              );
+            },
+            onItemStart: ({ index, total, item }) => {
+              setStatus(
+                `[${index + 1}/${total}] 正在归档 ${item.topicId}...`,
+                "info"
+              );
+            },
+            onItemStatus: ({ index, total, item, message }) => {
+              setStatus(
+                `[${index + 1}/${total}] ${item.topicId}：${message}`,
+                "info"
+              );
+            },
+            onItemSuccess: ({ index, total, item, result }) => {
+              archivedIds.add(item.topicId);
+              const ctrl = ctrlById.get(item.topicId);
+              if (ctrl) {
+                ctrl.checkbox.checked = false;
+              }
+              updateSummaryAndBadges();
+              setStatus(
+                `[${index + 1}/${total}] 已归档 ${result.docCode}`,
+                "success"
+              );
+            },
+            onItemError: ({ index, total, item, error }) => {
+              const msg = error instanceof Error ? error.message : String(error);
+              setStatus(
+                `[${index + 1}/${total}] ${item.topicId} 失败：${msg}`,
+                "error"
+              );
+            },
+            onCircuitBreaker: ({ error }) => {
+              setStatus(
+                `安全熔断已中止批量队列：${error.reason}（请先处理验证或登录，勿重试）`,
+                "error"
+              );
+            },
+          }
+        );
+
+        if (summary.abortedByCircuitBreaker) {
+          // status already set by onCircuitBreaker
+        } else if (summary.stoppedByUser) {
+          setStatus(
+            `已手动停止：成功 ${summary.succeeded.length}，失败 ${summary.failed.length}`,
+            "info"
+          );
+        } else {
+          setStatus(
+            `批量归档完成：成功 ${summary.succeeded.length}，失败 ${summary.failed.length}`,
+            summary.failed.length > 0 ? "error" : "success"
+          );
+        }
+      } finally {
+        isRunning = false;
+        stopRequested = false;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        selectUnarchivedBtn.disabled = false;
+        clearSelectionBtn.disabled = false;
+        refreshArchivedBtn.disabled = false;
+        updateSummaryAndBadges();
+      }
+    });
+
+    targetDoc.body.appendChild(panel);
+    updateSummaryAndBadges();
+
+    if (!opts.skipInitialSync) {
+      syncArchivedState();
+    } else {
+      setStatus("就绪（勾选后点击「开始低速批量归档」）", "info");
+    }
+
+    return panel;
+  }
+
   function bootstrap(options) {
     const opts = options || {};
-    const targetDoc = opts.document || (typeof document !== "undefined" ? document : null);
-    const targetWin = opts.window || (typeof window !== "undefined" ? window : null);
+    const targetDoc =
+      opts.document || (typeof document !== "undefined" ? document : null);
+    const targetWin =
+      opts.window || (typeof window !== "undefined" ? window : null);
     if (!targetDoc || !targetDoc.body) {
       return null;
     }
-    return mountControlPanel(targetDoc, targetWin, opts);
+
+    const pathname =
+      opts.pathname ||
+      (targetWin && targetWin.location ? targetWin.location.pathname : "");
+
+    if (opts.mode === "batch" || (!opts.mode && isGroupListPath(pathname))) {
+      return mountGroupBatchPanel(targetDoc, targetWin, opts);
+    }
+    if (opts.mode === "topic" || (!opts.mode && isTopicPath(pathname))) {
+      return mountControlPanel(targetDoc, targetWin, opts);
+    }
+    return null;
   }
 
   const api = {
     DEFAULT_RECEIVER_URL,
+    DEFAULT_ARCHIVED_IDS_URL,
     DEFAULT_HIGH_LIKE_THRESHOLD,
     DEFAULT_MAX_OP_PAGES,
     DEFAULT_OP_DELAY_RANGE,
+    DEFAULT_BATCH_DELAY_RANGE,
     CATEGORY_OPTIONS,
     CircuitBreakerError,
     normalizeMediaSourceKey,
@@ -1863,6 +2741,14 @@
     buildRawJsonFilename,
     triggerRawJsonDownload,
     mountControlPanel,
+    isTopicPath,
+    isGroupListPath,
+    isNonContentGroupRow,
+    extractGroupListRows,
+    fetchArchivedIds,
+    archiveSingleTopicByUrl,
+    runBatchArchiveQueue,
+    mountGroupBatchPanel,
     bootstrap,
   };
 
@@ -1879,7 +2765,8 @@
     typeof window !== "undefined" &&
     typeof document !== "undefined" &&
     window.location &&
-    /^\/group\/topic\/\d+/.test(window.location.pathname || "")
+    (isTopicPath(window.location.pathname || "") ||
+      isGroupListPath(window.location.pathname || ""))
   ) {
     bootstrap();
   }

@@ -13,6 +13,7 @@
     "clean": "pnpm --filter @feiology/pipeline run clean",
     "validate": "pnpm --filter @feiology/pipeline run validate",
     "media:sync": "pnpm --filter @feiology/pipeline run media:sync",
+    "publish:site": "pnpm --filter @feiology/pipeline run publish:site",
     "site:dev": "pnpm --filter @feiology/site dev",
     "site:build": "pnpm --filter @feiology/site build"
   }

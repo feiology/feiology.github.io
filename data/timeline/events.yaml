@@ -90,6 +90,33 @@ events:
       - "11年告密门"
       - "取关决裂"
 
+  - id: "evt-2017-06-three-debt-lawsuits-lost"
+    date: "2017-06-05"
+    date_precision: "day"
+    track: "history"
+    title: "2017 年三起合作欠款案全败，判决写入「违反禁止反言原则」"
+    summary: "娱悦东方、摄影师李某、视频师郑某起诉许飞工作室拖欠 2016 年马拉松宣传与拍摄制作费。许飞方先拖欠压价、发《复函》威胁索赔，庭审时先称免费后称已付款，被法院认定「陈述前后不一，违反禁止反言原则，不予采信」，判许飞个人连带赔付本金 123,622 元及利息。"
+    evidence_docs:
+      - "DOC-DB-507548149"
+      - "DOC-DB-507479628"
+    tags:
+      - "裁判文书"
+      - "禁止反言"
+
+  - id: "evt-2022-batch-portrait-lawsuits"
+    date: "2022"
+    date_precision: "year"
+    track: "history"
+    title: "密集发起二十余起肖像权诉讼，大批撤诉并留「挂断法院电话」裁定"
+    summary: "2022 年许飞作为原告在北京互联网法院等地集中起诉二十多家公众号及小微企业，动辄索赔 11.3 万–13.3 万元；绝大部分因未交受理费按撤诉处理，多起仅判赔 500–3,000 元，两份裁定更查明授权书签名异常且预留电话均被故意挂断。"
+    evidence_docs:
+      - "DOC-DB-507509887"
+      - "DOC-DB-507479628"
+      - "DOC-DB-507245884"
+    tags:
+      - "飞法学"
+      - "批量诉讼"
+
   - id: "evt-2026-11-hhyq-and-rurizhongtian"
     date: "2026-12-02"
     date_precision: "day"

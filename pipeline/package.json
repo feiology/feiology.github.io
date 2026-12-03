@@ -9,6 +9,7 @@
     "clean": "tsx cleaner/cli-clean.ts",
     "validate": "tsx cleaner/cli-validate.ts",
     "media:sync": "tsx media-sync/cli-sync.ts",
+    "publish:site": "tsx publish/cli-publish.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

@@ -969,4 +969,41 @@ describe("receiver/server.ts parallel ingest + cleaner + validator + repo isolat
     expect(meta.format).toBe("webp");
     expect(meta.height).toBeLessThanOrEqual(16383);
   });
+
+  it("exposes GET /api/archived-ids returning sorted archived Douban topic IDs", async () => {
+    const { paths } = createTempRoot();
+    fs.mkdirSync(paths.manifestDir, { recursive: true });
+    fs.writeFileSync(
+      paths.indexFile,
+      JSON.stringify({
+        schema_version: "1.0",
+        updated_at: "2026-12-03T12:00:00+08:00",
+        items: {
+          douban_topic_507519715: { doc_code: "DOC-DB-507519715" },
+          douban_topic_507198374: { doc_code: "DOC-DB-507198374" },
+        },
+      }),
+      "utf8"
+    );
+    const { url } = await startServer(paths);
+
+    const res = await fetch(`${url}/api/archived-ids`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("access-control-allow-origin")).toBe(
+      "https://www.douban.com"
+    );
+    const body = (await res.json()) as {
+      ok: boolean;
+      count: number;
+      topic_ids: string[];
+    };
+    expect(body).toEqual({
+      ok: true,
+      count: 2,
+      topic_ids: ["507198374", "507519715"],
+    });
+
+    const postRes = await fetch(`${url}/api/archived-ids`, { method: "POST" });
+    expect(postRes.status).toBe(405);
+  });
 });

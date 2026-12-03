@@ -1,6 +1,9 @@
 # feiology 豆瓣小组采集油猴脚本（Userscript）
 
-`pipeline/userscript/douban-feiology.user.js` 是 feiology Phase 1 MVP 的浏览器端采集脚本。运行在真实豆瓣小组帖子页面（`https://www.douban.com/group/topic/*`），负责解析已验证的 DOM 结构、低速拉取 `?author=1` 楼主回应，并通过 `GM_xmlhttpRequest` 将原始快照 `RawDoubanTopicBundle` 投递至本地接收服务（支持离线下载 `.raw.json` 降级）。
+`pipeline/userscript/douban-feiology.user.js`（当前 `v0.2.0`）是 feiology 的浏览器端采集脚本，支持**单帖归档**与**小组/精华页低速批量归档**两种模式：
+
+- **单帖模式**（`https://www.douban.com/group/topic/*`）：直接解析当前帖子正文、签名原图、最赞/高赞评论及 `?author=1` 楼主回应，投递至本地接收服务（支持离线下载 `.raw.json` 降级）。
+- **批量模式**（`https://www.douban.com/group/<id>/`、`?type=elite` 精华页、`/discussion` 翻页列表）：自动查询本地 `GET /api/archived-ids` 标记「已归档」帖子，为每行注入复选框，支持「全选未归档」（自动跳过已归档及组务/闲聊/直播楼）并以 **6–12 秒随机间隔** 顺序低速归档，随时可点「停止」，触发风控（401/403/429/登录/验证码）立刻全局熔断。
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 id: "hhyq-rhetoric-suppression"
-order: 2
+order: 3
 dimension: "rhetoric"
 status: "collecting"
 title: "《后会友期》话术拆解：贬低、打压与叙事框架操控"

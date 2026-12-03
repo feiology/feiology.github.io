@@ -218,6 +218,40 @@ export function createReceiverServer(
         return;
       }
 
+      if (pathname === "/api/archived-ids") {
+        if (method !== "GET") {
+          sendJson(res, 405, { ok: false, error: "Method not allowed" });
+          return;
+        }
+        const topicIds: string[] = [];
+        try {
+          if (fs.existsSync(paths.indexFile)) {
+            const rawIndex = JSON.parse(
+              fs.readFileSync(paths.indexFile, "utf8")
+            ) as { items?: Record<string, unknown> };
+            for (const key of Object.keys(rawIndex.items ?? {})) {
+              const m = key.match(/^douban_topic_(\d+)$/);
+              if (m?.[1]) {
+                topicIds.push(m[1]);
+              }
+            }
+          }
+        } catch {
+          sendJson(res, 500, {
+            ok: false,
+            error: "Failed to read manifest index",
+          });
+          return;
+        }
+        topicIds.sort();
+        sendJson(res, 200, {
+          ok: true,
+          count: topicIds.length,
+          topic_ids: topicIds,
+        });
+        return;
+      }
+
       if (pathname === "/api/ingest/douban") {
         if (method !== "POST") {
           sendJson(res, 405, { ok: false, error: "Method not allowed" });

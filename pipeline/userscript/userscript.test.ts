@@ -26,13 +26,55 @@ interface PaginationTelemetry {
 
 interface UserscriptApi {
   DEFAULT_RECEIVER_URL: string;
+  DEFAULT_ARCHIVED_IDS_URL: string;
   DEFAULT_HIGH_LIKE_THRESHOLD: number;
   DEFAULT_MAX_OP_PAGES: number;
   DEFAULT_OP_DELAY_RANGE: [number, number];
+  DEFAULT_BATCH_DELAY_RANGE: [number, number];
   CircuitBreakerError: new (reason: string) => Error & { reason: string };
   normalizeMediaSourceKey: (rawUrl: string) => string;
   canonicalizeTopicUrl: (rawUrl: string, topicId?: string) => string;
   parseVoteCount: (rawText: string) => number;
+  isTopicPath: (pathname: string) => boolean;
+  isGroupListPath: (pathname: string) => boolean;
+  isNonContentGroupRow: (title: string) => boolean;
+  extractGroupListRows: (doc: Document) => Array<{
+    topicId: string;
+    url: string;
+    title: string;
+    isNonContent: boolean;
+    rowEl: HTMLElement;
+    titleCellEl: HTMLElement;
+    linkEl: HTMLAnchorElement;
+  }>;
+  fetchArchivedIds: (
+    gmRequestFn?: (req: GmXhrRequest) => void,
+    endpoint?: string
+  ) => Promise<Set<string>>;
+  archiveSingleTopicByUrl: (
+    topicUrl: string,
+    options?: Record<string, unknown>
+  ) => Promise<{
+    topicId: string;
+    docCode: string;
+    bundle: RawDoubanTopicBundle;
+    pagination: PaginationTelemetry;
+  }>;
+  runBatchArchiveQueue: (
+    items: Array<{ topicId: string; url: string; title: string }>,
+    options?: Record<string, unknown>
+  ) => Promise<{
+    total: number;
+    succeeded: Array<{ topicId: string; title: string; docCode: string }>;
+    failed: Array<{ topicId: string; title: string; error: string }>;
+    stoppedByUser: boolean;
+    abortedByCircuitBreaker: string | null;
+  }>;
+  mountGroupBatchPanel: (
+    doc: Document,
+    win: Window,
+    options?: Record<string, unknown>
+  ) => HTMLElement | null;
   extractTopicBody: (
     doc: Document,
     mediaRegistry?: unknown
@@ -177,7 +219,9 @@ describe("douban-feiology.user.js", () => {
   it("contains complete Tampermonkey metadata block", () => {
     const source = fs.readFileSync(USERSCRIPT_PATH, "utf-8");
     expect(source).toContain("// ==UserScript==");
+    expect(source).toContain("// @version      0.2.1");
     expect(source).toContain("// @match        https://www.douban.com/group/topic/*");
+    expect(source).toContain("// @match        https://www.douban.com/group/*");
     expect(source).toContain("// @grant        GM_xmlhttpRequest");
     expect(source).toContain("// @connect      127.0.0.1");
     expect(source).toContain("// @connect      localhost");
@@ -1215,5 +1259,295 @@ describe("douban-feiology.user.js", () => {
         source: "一直下小雪",
       },
     ]);
+  });
+
+  it("recognizes group list paths, extracts table.olt rows, and detects non-content rows", () => {
+    const groupHtml = `<!doctype html>
+    <html><body>
+      <table class="olt">
+        <tbody>
+          <tr class="th"><td>讨论</td><td>作者</td><td>回应</td><td>最后回应</td></tr>
+          <tr>
+            <td class="title">
+              <a href="https://www.douban.com/group/topic/507242292/?_spm_id=abc" title="完整标题：如日中天话术拆解实录">完整标题：如日中天话术...</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="title">
+              <span class="topic-tag">组务 | </span>
+              <a href="https://www.douban.com/group/topic/507111000/" title="注意!!">注意!!</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="title">
+              <a href="https://www.douban.com/group/topic/507111001/">今晚节目直播楼（闲聊）</a>
+            </td>
+          </tr>
+          <tr>
+            <td class="title">
+              <a href="https://www.douban.com/group/topic/507242292/">重复出现的帖子应去重</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </body></html>`;
+
+    const { dom, api } = loadUserscriptInDom(
+      groupHtml,
+      "https://www.douban.com/group/766393/?type=elite"
+    );
+
+    expect(api.isGroupListPath("/group/766393/")).toBe(true);
+    expect(api.isGroupListPath("/group/766393/discussion")).toBe(true);
+    expect(api.isGroupListPath("/group/766393/discussion/")).toBe(true);
+    expect(api.isGroupListPath("/group/topic/507242292/")).toBe(false);
+    expect(api.isGroupListPath("/group/explore")).toBe(false);
+    expect(api.isTopicPath("/group/topic/507242292/")).toBe(true);
+    expect(api.isTopicPath("/group/766393/")).toBe(false);
+
+    expect(api.isNonContentGroupRow("组务｜小组规范")).toBe(true);
+    expect(api.isNonContentGroupRow("每日闲聊楼")).toBe(true);
+    expect(api.isNonContentGroupRow("第四期直播楼")).toBe(true);
+    expect(api.isNonContentGroupRow("关于时间线的考据贴")).toBe(false);
+
+    const rows = api.extractGroupListRows(dom.window.document);
+    expect(rows).toHaveLength(3);
+    expect(rows.map((r) => ({ id: r.topicId, url: r.url, title: r.title, nonContent: r.isNonContent }))).toEqual([
+      {
+        id: "507242292",
+        url: "https://www.douban.com/group/topic/507242292/",
+        title: "完整标题：如日中天话术拆解实录",
+        nonContent: false,
+      },
+      {
+        id: "507111000",
+        url: "https://www.douban.com/group/topic/507111000/",
+        title: "注意!!",
+        nonContent: true,
+      },
+      {
+        id: "507111001",
+        url: "https://www.douban.com/group/topic/507111001/",
+        title: "今晚节目直播楼（闲聊）",
+        nonContent: true,
+      },
+    ]);
+  });
+
+  it("fetches archived topic IDs via GET /api/archived-ids and mounts group batch panel with smart selection", async () => {
+    const groupHtml = `<!doctype html>
+    <html><body>
+      <table class="olt">
+        <tbody>
+          <tr class="th"><td>讨论</td></tr>
+          <tr><td class="title"><a href="https://www.douban.com/group/topic/507464478/" title="已归档的帖子">已归档的帖子</a></td></tr>
+          <tr><td class="title"><a href="https://www.douban.com/group/topic/507242292/" title="未归档精华一">未归档精华一</a></td></tr>
+          <tr><td class="title"><a href="https://www.douban.com/group/topic/507111000/" title="组务｜公告贴">组务｜公告贴</a></td></tr>
+          <tr><td class="title"><a href="https://www.douban.com/group/topic/507308324/" title="未归档精华二">未归档精华二</a></td></tr>
+        </tbody>
+      </table>
+    </body></html>`;
+
+    const { dom, api } = loadUserscriptInDom(
+      groupHtml,
+      "https://www.douban.com/group/766393/?type=elite"
+    );
+
+    const gmRequests: GmXhrRequest[] = [];
+    const gmXhrMock = vi.fn((req: GmXhrRequest) => {
+      gmRequests.push(req);
+      if (req.method === "GET" && req.url.endsWith("/api/archived-ids")) {
+        req.onload?.({
+          status: 200,
+          responseText: JSON.stringify({
+            ok: true,
+            count: 1,
+            topic_ids: ["507464478"],
+          }),
+        });
+        return;
+      }
+      const sent = JSON.parse(req.data || "{}");
+      req.onload?.({
+        status: 200,
+        responseText: JSON.stringify({
+          ok: true,
+          doc_code: `DOC-DB-${sent.topic.id}`,
+        }),
+      });
+    });
+
+    const ids = await api.fetchArchivedIds(gmXhrMock);
+    expect(Array.from(ids)).toEqual(["507464478"]);
+
+    const page1Template = readFixture("topic-page-1.html");
+    const singlePageOpHtml = readFixture("author-page-1.html").replace(
+      /<div class="paginator">[\s\S]*?<\/div>/,
+      ""
+    );
+
+    const slept: number[] = [];
+    const fetchMock = vi.fn(async (reqUrl: string): Promise<MockResponse> => {
+      if (reqUrl.includes("?author=1")) {
+        return makeResponse(singlePageOpHtml, { url: reqUrl });
+      }
+      const idMatch = reqUrl.match(/\/group\/topic\/(\d+)/);
+      const id = idMatch?.[1] || "507464478";
+      const html = page1Template.replace(/507464478/g, id);
+      return makeResponse(html, { url: reqUrl });
+    });
+
+    const panel = api.mountGroupBatchPanel(
+      dom.window.document,
+      dom.window as unknown as Window,
+      {
+        gmRequestFn: gmXhrMock,
+        fetchFn: fetchMock,
+        DOMParserCtor: dom.window.DOMParser,
+        batchDelayRange: [6000, 12000],
+        opDelayRange: [0, 0],
+        randomFn: () => 0.5,
+        sleepFn: async (ms: number) => {
+          slept.push(ms);
+        },
+      }
+    );
+
+    expect(panel).not.toBeNull();
+    expect(panel?.id).toBe("feiology-batch-panel");
+
+    // Wait for initial sync to mark 507464478 as 已归档
+    const archivedBadge = dom.window.document.querySelector(
+      '.feiology-row-badge[data-topic-id="507464478"]'
+    ) as HTMLElement;
+    await vi.waitFor(() => {
+      expect(archivedBadge.textContent).toBe("已归档");
+    });
+
+    // Click 全选未归档: selects ONLY 507242292 and 507308324 (skips archived 507464478 & 组务 507111000)
+    const selectBtn = dom.window.document.getElementById(
+      "feiology-select-unarchived-btn"
+    ) as HTMLButtonElement;
+    selectBtn.click();
+
+    const checkedIds = Array.from(
+      dom.window.document.querySelectorAll<HTMLInputElement>(
+        ".feiology-row-checkbox:checked"
+      )
+    ).map((el) => el.getAttribute("data-topic-id"));
+    expect(checkedIds).toEqual(["507242292", "507308324"]);
+
+    // Start slow batch archiving
+    const startBtn = dom.window.document.getElementById(
+      "feiology-batch-start-btn"
+    ) as HTMLButtonElement;
+    const statusEl = dom.window.document.getElementById(
+      "feiology-batch-status"
+    ) as HTMLElement;
+    startBtn.click();
+
+    await vi.waitFor(() => {
+      expect(statusEl.textContent).toContain("批量归档完成：成功 2，失败 0");
+    });
+
+    // Exactly 1 inter-topic delay in [6000, 12000]
+    expect(slept).toHaveLength(1);
+    expect(slept[0]).toBeGreaterThanOrEqual(6000);
+    expect(slept[0]).toBeLessThanOrEqual(12000);
+
+    // Completed rows are now marked 已归档 and unchecked
+    const badge2 = dom.window.document.querySelector(
+      '.feiology-row-badge[data-topic-id="507242292"]'
+    ) as HTMLElement;
+    const badge3 = dom.window.document.querySelector(
+      '.feiology-row-badge[data-topic-id="507308324"]'
+    ) as HTMLElement;
+    expect(badge2.textContent).toBe("已归档");
+    expect(badge3.textContent).toBe("已归档");
+    expect(
+      dom.window.document.querySelectorAll(".feiology-row-checkbox:checked")
+    ).toHaveLength(0);
+  });
+
+  it("halts batch queue immediately on circuit breaker (403/captcha) and respects user stop signal", async () => {
+    const { dom, api } = loadUserscriptInDom(
+      "<html><body></body></html>",
+      "https://www.douban.com/group/766393/?type=elite"
+    );
+    const page1Template = readFixture("topic-page-1.html");
+    const singlePageOpHtml = readFixture("author-page-1.html").replace(
+      /<div class="paginator">[\s\S]*?<\/div>/,
+      ""
+    );
+
+    const items = [
+      { topicId: "1001", url: "https://www.douban.com/group/topic/1001/", title: "帖子一" },
+      { topicId: "1002", url: "https://www.douban.com/group/topic/1002/", title: "帖子二" },
+      { topicId: "1003", url: "https://www.douban.com/group/topic/1003/", title: "帖子三" },
+    ];
+
+    // Case 1: Circuit breaker on item 2 must abort before touching item 3
+    const fetchedUrlsCb: string[] = [];
+    const cbRes = await api.runBatchArchiveQueue(items, {
+      batchDelayRange: [0, 0],
+      opDelayRange: [0, 0],
+      DOMParserCtor: dom.window.DOMParser,
+      fetchFn: async (reqUrl: string) => {
+        fetchedUrlsCb.push(reqUrl);
+        if (reqUrl.includes("/1002/")) {
+          return makeResponse("<html><body>Forbidden</body></html>", {
+            status: 403,
+            url: reqUrl,
+          });
+        }
+        if (reqUrl.includes("?author=1")) {
+          return makeResponse(singlePageOpHtml, { url: reqUrl });
+        }
+        return makeResponse(page1Template.replace(/507464478/g, "1001"), {
+          url: reqUrl,
+        });
+      },
+      gmRequestFn: (req: GmXhrRequest) => {
+        req.onload?.({
+          status: 200,
+          responseText: JSON.stringify({ ok: true, doc_code: "DOC-DB-1001" }),
+        });
+      },
+    });
+
+    expect(cbRes.succeeded).toHaveLength(1);
+    expect(cbRes.failed).toHaveLength(0);
+    expect(cbRes.abortedByCircuitBreaker).toBe("HTTP 403");
+    expect(fetchedUrlsCb.some((u) => u.includes("/1003/"))).toBe(false);
+
+    // Case 2: shouldStop() stops queue after item 1
+    let stopFlag = false;
+    const stopRes = await api.runBatchArchiveQueue(items, {
+      batchDelayRange: [6000, 6000],
+      opDelayRange: [0, 0],
+      DOMParserCtor: dom.window.DOMParser,
+      sleepFn: async () => {
+        stopFlag = true;
+      },
+      shouldStop: () => stopFlag,
+      fetchFn: async (reqUrl: string) => {
+        if (reqUrl.includes("?author=1")) {
+          return makeResponse(singlePageOpHtml, { url: reqUrl });
+        }
+        return makeResponse(page1Template.replace(/507464478/g, "1001"), {
+          url: reqUrl,
+        });
+      },
+      gmRequestFn: (req: GmXhrRequest) => {
+        req.onload?.({
+          status: 200,
+          responseText: JSON.stringify({ ok: true, doc_code: "DOC-DB-1001" }),
+        });
+      },
+    });
+
+    expect(stopRes.succeeded).toHaveLength(1);
+    expect(stopRes.stoppedByUser).toBe(true);
+    expect(stopRes.abortedByCircuitBreaker).toBeNull();
   });
 });

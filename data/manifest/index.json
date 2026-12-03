@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03T10:03:46+08:00",
+  "updated_at": "2026-12-03T14:18:03+08:00",
   "items": {
     "douban_topic_507198374": {
       "doc_code": "DOC-DB-507198374",
@@ -10,6 +10,26 @@
       "status": "active",
       "first_archived_at": "2026-12-03T10:03:27+08:00",
       "last_archived_at": "2026-12-03T10:03:27+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507245884": {
+      "doc_code": "DOC-DB-507245884",
+      "file": "data/corpus/douban/2026-11/db-507245884.md",
+      "source_url": "https://www.douban.com/group/topic/507245884/",
+      "title": "飞学王道｜在司法案例库搜了一下飞飞",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:18:03+08:00",
+      "last_archived_at": "2026-12-03T14:18:03+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507401544": {
+      "doc_code": "DOC-DB-507401544",
+      "file": "data/corpus/douban/2026-12/db-507401544.md",
+      "source_url": "https://www.douban.com/group/topic/507401544/",
+      "title": "不得不看｜非非法院合集贴",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:17:54+08:00",
+      "last_archived_at": "2026-12-03T14:17:54+08:00",
       "capture_count": 1
     },
     "douban_topic_507464478": {
@@ -22,6 +42,16 @@
       "last_archived_at": "2026-12-03T10:03:21+08:00",
       "capture_count": 1
     },
+    "douban_topic_507479628": {
+      "doc_code": "DOC-DB-507479628",
+      "file": "data/corpus/douban/2026-12/db-507479628.md",
+      "source_url": "https://www.douban.com/group/topic/507479628/",
+      "title": "不得不看｜纯手扒飞飞的28个官司",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:17:42+08:00",
+      "last_archived_at": "2026-12-03T14:17:42+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507509346": {
       "doc_code": "DOC-DB-507509346",
       "file": "data/corpus/douban/2026-12/db-507509346.md",
@@ -30,6 +60,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T10:03:37+08:00",
       "last_archived_at": "2026-12-03T10:03:37+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507509887": {
+      "doc_code": "DOC-DB-507509887",
+      "file": "data/corpus/douban/2026-12/db-507509887.md",
+      "source_url": "https://www.douban.com/group/topic/507509887/",
+      "title": "不得不看｜29份文书分析汇总",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:17:33+08:00",
+      "last_archived_at": "2026-12-03T14:17:33+08:00",
       "capture_count": 1
     },
     "douban_topic_507511361": {
@@ -80,6 +120,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T10:02:08+08:00",
       "last_archived_at": "2026-12-03T10:02:08+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507548149": {
+      "doc_code": "DOC-DB-507548149",
+      "file": "data/corpus/douban/2026-12/db-507548149.md",
+      "source_url": "https://www.douban.com/group/topic/507548149/",
+      "title": "飞学王道｜梳理一下17年飞飞的几起案件（悦娱/马拉松拍摄/宣传视频）",
+      "status": "active",
+      "first_archived_at": "2026-12-03T14:17:22+08:00",
+      "last_archived_at": "2026-12-03T14:17:22+08:00",
       "capture_count": 1
     }
   }

@@ -1,6 +1,6 @@
 ---
 id: "pr-and-public-opinion"
-order: 3
+order: 4
 dimension: "pr_watch"
 status: "collecting"
 title: "场外舆情观察：红黑稿路径、词条炸毁与舆论引导"
