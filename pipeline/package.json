@@ -8,6 +8,7 @@
     "receiver": "tsx receiver/index.ts",
     "clean": "tsx cleaner/cli-clean.ts",
     "validate": "tsx cleaner/cli-validate.ts",
+    "triage": "tsx triage/cli-triage.ts",
     "media:sync": "tsx media-sync/cli-sync.ts",
     "publish:site": "tsx publish/cli-publish.ts",
     "typecheck": "tsc --noEmit",

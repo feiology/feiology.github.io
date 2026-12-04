@@ -15,35 +15,36 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={entry.data.title} activeNav="home">
-  <a class="back-link" href={withBase("/")}>← 返回专题首页</a>
-
-  <header class="article-header">
-    <div class="eyebrow">
-      ESSAY · {entry.data.published_at} · {entry.data.author}
+<BaseLayout title={entry.data.title} activeNav="home" showProgress={true}>
+  <header class="func-head is-single">
+    <div class="fh-left">
+      <div class="kicker-mono">
+        <a href={withBase("/")}>← 返回全书目录</a> · ESSAY ·{" "}
+        {entry.data.published_at} · {entry.data.author}
+      </div>
+      <h1 class="fh-title">{entry.data.title}</h1>
+      {entry.data.subtitle && <p class="fh-desc">{entry.data.subtitle}</p>}
     </div>
-    <h1 class="page-title">{entry.data.title}</h1>
-    {
-      entry.data.subtitle && (
-        <p class="page-lead" style="margin-bottom: 14px;">
-          {entry.data.subtitle}
-        </p>
-      )
-    }
-    {
-      entry.data.cited_docs.length > 0 && (
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px;">
+  </header>
+
+  {
+    entry.data.cited_docs.length > 0 && (
+      <section class="cited-by-band" aria-label="引证档案">
+        <span class="cited-by-label">CITED DOCS · 引证档案</span>
+        <div class="doc-tag-row">
           {entry.data.cited_docs.map((code) => (
-            <a class="ref-link" href={corpusHrefFromDocCode(code)}>
+            <a class="doc-tag" href={corpusHrefFromDocCode(code)}>
               {code}
             </a>
           ))}
         </div>
-      )
-    }
-  </header>
+      </section>
+    )
+  }
 
-  <article class="prose">
-    <Content />
-  </article>
+  <div class="detail-body-wrap">
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
 </BaseLayout>

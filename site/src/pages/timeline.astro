@@ -7,45 +7,80 @@ import {
 } from "../lib/archive";
 
 const events = loadTimelineEvents();
+const historyCount = events.filter((e) => e.track === "history").length;
+const hhyqCount = events.filter((e) => e.track === "hhyq").length;
 ---
 
 <BaseLayout title="事件时间线" activeNav="timeline">
-  <div class="eyebrow">CHRONOLOGY · {events.length} MILESTONES</div>
-  <h1 class="page-title">事件时间线</h1>
-  <p class="page-lead">
-    2006–2011 过往考据线与 2026《后会友期》舆情线对照。空心节点为历史考据，实心节点为近期舆情进展。
-  </p>
+  <header class="func-head">
+    <div class="fh-left">
+      <div class="kicker-mono">CHRONOLOGY · {events.length} MILESTONES</div>
+      <h1 class="fh-title">事件时间线</h1>
+      <p class="fh-desc">
+        把 2006–2011 过往考据线与 2026《后会友期》场内外进展并置在同一根时间轴上对照：相隔二十年，很多结构几乎一模一样。
+      </p>
+    </div>
 
-  <div class="filter-bar" role="group" aria-label="按线索筛选">
-    <button class="filter-pill is-active" type="button" data-track="all">
-      全部 ({events.length})
-    </button>
-    <button class="filter-pill" type="button" data-track="history">
-      {TRACK_LABELS.history} ({events.filter((e) => e.track === "history").length})
-    </button>
-    <button class="filter-pill" type="button" data-track="hhyq">
-      {TRACK_LABELS.hhyq} ({events.filter((e) => e.track === "hhyq").length})
-    </button>
-  </div>
+    <div class="fh-stats" aria-label="时间线统计">
+      <div class="fhs-cell">
+        <span class="fhs-label">TOTAL NODES</span>
+        <span class="fhs-val">{events.length}</span>
+      </div>
+      <div class="fhs-cell">
+        <span class="fhs-label">SPAN</span>
+        <span class="fhs-val">20 YRS</span>
+      </div>
+      <div class="fhs-cell">
+        <span class="fhs-label">2006–2011 历史线</span>
+        <span class="fhs-val">{historyCount}</span>
+      </div>
+      <div class="fhs-cell">
+        <span class="fhs-label">2026 节目与舆情线</span>
+        <span class="fhs-val">{hhyqCount}</span>
+      </div>
+    </div>
+  </header>
 
-  <div id="timeline-list" class="timeline" style="margin-top: 24px;">
+  <section class="archive-toolbar" aria-label="按线索筛选时间线">
+    <div class="tb-row" role="group" aria-label="线索切换">
+      <button class="f-btn is-active" type="button" data-track="all">
+        全部线索 ({events.length})
+      </button>
+      <button class="f-btn" type="button" data-track="history">
+        {TRACK_LABELS.history} ({historyCount})
+      </button>
+      <button class="f-btn" type="button" data-track="hhyq">
+        {TRACK_LABELS.hhyq} ({hhyqCount})
+      </button>
+    </div>
+  </section>
+
+  <div id="timeline-list" class="tl-stream">
     {
       events.map((evt) => (
-        <article class="timeline-node" data-track={evt.track}>
-          <div class="timeline-date">
-            {evt.date} · {evt.track === "history" ? "历史考据" : "后会友期舆情"}
+        <article class="tl-item" data-track={evt.track}>
+          <div class="tl-date-col">
+            <div class="tl-date">{evt.date}</div>
+            <span
+              class={`tl-track ${evt.track === "history" ? "is-history" : "is-hhyq"}`}
+            >
+              {evt.track === "history" ? "历史考据" : "后会友期线"}
+            </span>
           </div>
-          <h2 class="timeline-title">{evt.title}</h2>
-          <p class="timeline-summary">{evt.summary}</p>
-          {evt.evidence_docs.length > 0 && (
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
-              {evt.evidence_docs.map((code) => (
-                <a class="ref-link" href={corpusHrefFromDocCode(code)}>
-                  {code}
-                </a>
-              ))}
-            </div>
-          )}
+
+          <div>
+            <h2 class="tl-title">{evt.title}</h2>
+            <p class="tl-summary">{evt.summary}</p>
+            {evt.evidence_docs.length > 0 && (
+              <div class="doc-tag-row">
+                {evt.evidence_docs.map((code) => (
+                  <a class="doc-tag" href={corpusHrefFromDocCode(code)}>
+                    {code}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </article>
       ))
     }
@@ -53,8 +88,12 @@ const events = loadTimelineEvents();
 
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-track]"));
-      const items = Array.from(document.querySelectorAll("#timeline-list .timeline-node"));
+      const buttons = Array.from(
+        document.querySelectorAll(".f-btn[data-track]")
+      );
+      const items = Array.from(
+        document.querySelectorAll("#timeline-list .tl-item")
+      );
       for (const btn of buttons) {
         btn.addEventListener("click", () => {
           const track = btn.getAttribute("data-track") || "all";

@@ -3,8 +3,12 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   TOPIC_DIMENSION_LABELS,
+  VOLUME_META,
   corpusHrefFromDocCode,
   corpusSlugFromId,
+  countEmbeddedImages,
+  countReadableChars,
+  estimateReadingMinutes,
   withBase,
 } from "../../lib/archive";
 
@@ -27,7 +31,9 @@ export async function getStaticPaths() {
 }
 
 const { topic, prevTopic, nextTopic, corpus, glossary } = Astro.props;
-const { Content } = await render(topic);
+const { Content, headings } = await render(topic);
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
 
 const corpusByCode = new Map(corpus.map((c) => [c.data.doc_code, c]));
 const evidenceItems = topic.data.evidence_docs
@@ -40,152 +46,304 @@ const termItems = topic.data.related_terms
   .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
 const num = String(topic.data.order).padStart(2, "0");
-const volCn = ["", "一", "二", "三", "四"][topic.data.volume] || String(topic.data.volume);
+const volMeta = VOLUME_META[topic.data.volume] || {
+  num: topic.data.volume,
+  code: `VOL. 0${topic.data.volume}`,
+  cn: `卷 ${topic.data.volume}`,
+  title: "",
+  subtitle: "",
+};
+
+const rawBody = topic.body || "";
+const charCount = countReadableChars(rawBody);
+const readMinutes = estimateReadingMinutes(rawBody);
+const imgCount = countEmbeddedImages(rawBody);
 ---
 
-<BaseLayout title={topic.data.title} activeNav="home">
-  <a class="back-link" href={withBase("/")}>← 返回《飞学王道》全书目录</a>
-
-  <header class="article-header">
-    <div class="eyebrow">
-      卷{volCn} · 第 {num} 课 · {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension} ·{" "}
-      {topic.data.status === "collecting"
-        ? "教案采集中"
-        : `${evidenceItems.length} 篇一手案卷引证 · 更新于 ${topic.data.updated_at}`}
+<BaseLayout
+  title={topic.data.title}
+  description={topic.data.subtitle || topic.data.thesis}
+  activeNav="home"
+  volume={topic.data.volume}
+  showProgress={true}
+>
+  <header class="lesson-hero">
+    <div class="lh-main">
+      <div class="lh-kicker">
+        <a href={withBase("/")}>← 全书目录</a>
+        <span class="lh-pill">{volMeta.code} · {volMeta.cn}</span>
+        <span>
+          第 {num} 课 ·{" "}
+          {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension}
+        </span>
+      </div>
+      <h1 class="lh-title">{topic.data.title}</h1>
+      <p class="lh-sub">{topic.data.subtitle || topic.data.thesis}</p>
     </div>
-    <h1 class="page-title">{topic.data.title}</h1>
-    {
-      topic.data.subtitle && (
-        <p class="page-lead" style="margin-bottom: 0;">
-          {topic.data.subtitle}
-        </p>
-      )
-    }
+
+    <aside class="lh-meta" aria-label="本课元数据">
+      <div class="lh-meta-row">
+        <span>预计阅读</span>
+        <b>约 {readMinutes} 分钟</b>
+      </div>
+      <div class="lh-meta-row">
+        <span>正文字数</span>
+        <b>{charCount.toLocaleString("zh-CN")} 字</b>
+      </div>
+      <div class="lh-meta-row">
+        <span>引证案卷</span>
+        <b>{evidenceItems.length} 篇档案</b>
+      </div>
+      <div class="lh-meta-row">
+        <span>内嵌图证</span>
+        <b>{imgCount} 张原图</b>
+      </div>
+      <div class="lh-meta-row">
+        <span>最后修订</span>
+        <b>{topic.data.updated_at}</b>
+      </div>
+    </aside>
   </header>
 
   {
-    topic.data.story_timeline.length > 0 && (
-      <section class="story-timeline-box" aria-label="本课关键时间轴">
-        <div class="eyebrow" style="margin-bottom: 18px;">
-          CASE TIMELINE · 本课关键时间轴
-        </div>
-        <ol class="v-timeline">
-          {topic.data.story_timeline.map((step, idx) => (
-            <li class="v-tl-row">
-              <div class="v-tl-date-col">
-                <span class={`v-tl-date-pill${idx === 1 || idx === 2 || idx === topic.data.story_timeline.length - 1 ? " is-key" : ""}`}>
-                  {step.date}
-                </span>
-              </div>
-              <div class="v-tl-axis" aria-hidden="true">
-                <span class={`v-tl-dot${idx === 1 || idx === 2 || idx === topic.data.story_timeline.length - 1 ? " is-key" : ""}`} />
-              </div>
-              <div class="v-tl-card">
-                <div class="v-tl-card-head">
-                  <span class="v-tl-title">{step.title}</span>
-                  {step.doc && (
-                    <a
-                      class="v-tl-doc"
-                      href={corpusHrefFromDocCode(step.doc)}
-                    >
-                      {step.doc}
-                    </a>
-                  )}
-                </div>
-                <p class="v-tl-note">{step.note}</p>
-              </div>
+    (tocHeadings.length > 0 || evidenceItems.length > 0) && (
+      <details class="mobile-toc">
+        <summary>
+          <span>ON THIS PAGE · 展开本课章节目录</span>
+          <span>↓</span>
+        </summary>
+        <ul>
+          {tocHeadings.map((h) => (
+            <li>
+              <a href={`#${h.slug}`}>{h.text}</a>
             </li>
           ))}
-        </ol>
-      </section>
+          {evidenceItems.length > 0 && (
+            <li>
+              <a href="#references">
+                References · 防炸一手原始档案 ({evidenceItems.length})
+              </a>
+            </li>
+          )}
+        </ul>
+      </details>
     )
   }
 
-  <article class="prose topic-prose">
-    <Content />
-  </article>
+  <div class="reading-shell">
+    <div class="reading-main">
+      <div class="reading-inner">
+        {
+          topic.data.story_timeline.length > 0 && (
+            <section class="case-timeline" aria-label="本课关键时间轴">
+              <div class="ct-head">CASE TIMELINE · 本课关键时间轴</div>
+              <ol class="ct-list">
+                {topic.data.story_timeline.map((step) => (
+                  <li class="ct-row">
+                    <div class="ct-date">{step.date}</div>
+                    <div class="ct-body">
+                      <div class="ct-title-row">
+                        <span class="ct-title">{step.title}</span>
+                        {step.doc && (
+                          <a
+                            class="ct-doc"
+                            href={corpusHrefFromDocCode(step.doc)}
+                          >
+                            {step.doc}
+                          </a>
+                        )}
+                      </div>
+                      <p class="ct-note">{step.note}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
 
-  {
-    evidenceItems.length > 0 && (
-      <section class="section-block" id="references">
-        <div class="section-head">
-          <h2>References · 防炸一手原始档案</h2>
-          <span class="section-link" style="font-family: var(--font-mono);">
-            共 {evidenceItems.length} 篇离线留存
-          </span>
-        </div>
-        <p style="font-size: 0.86rem; color: var(--muted); margin: 0 0 14px;">
-          为防止原讨论小组删帖或词条失效，以下原始豆瓣帖正文、高赞评论、楼主回应及全部原图均已完成本地防炸归档与 A 级脱敏，点击任意条目可查验完整一手记录：
-        </p>
-        <ol class="ref-list">
-          {evidenceItems.map((entry, idx) => (
-            <li class="ref-item">
-              <span class="ref-num">[{idx + 1}]</span>
-              <div class="ref-body">
-                <a class="ref-title" href={withBase(`/corpus/${corpusSlugFromId(entry.id)}`)}>
-                  {entry.data.title}
+        <article class="prose topic-prose" id="lesson-article">
+          <Content />
+        </article>
+
+        {
+          evidenceItems.length > 0 && (
+            <section class="refs-section" id="references">
+              <div class="band-head">
+                <h2>References · 防炸一手原始档案</h2>
+                <a href={withBase("/corpus")}>
+                  共 {evidenceItems.length} 篇离线留存 · 档案库 →
                 </a>
-                <div class="meta-line" style="margin-top: 3px;">
-                  <span>{entry.data.doc_code}</span>
-                  <span class="meta-dot">{entry.data.published_at.slice(0, 10)}</span>
-                  <span class="meta-dot">
-                    {entry.data.media_hashes.length} 图 · {entry.data.metrics.archived_comments} 评
-                  </span>
-                </div>
               </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-    )
-  }
+              <p
+                style="font-size: 13.5px; color: var(--ink-muted); margin: 0 0 12px;"
+              >
+                以下豆瓣小组原始主帖正文、高赞评论与全部配图均已完成离线防炸留存与 A 级强脱敏，点击任意编号可核验完整原始语料：
+              </p>
+              <ol class="ref-list">
+                {evidenceItems.map((entry, idx) => (
+                  <li class="ref-item">
+                    <span class="ref-num">
+                      [{String(idx + 1).padStart(2, "0")}]
+                    </span>
+                    <div>
+                      <a
+                        class="ref-title"
+                        href={withBase(`/corpus/${corpusSlugFromId(entry.id)}`)}
+                      >
+                        {entry.data.title}
+                      </a>
+                      <div class="ref-meta">
+                        {entry.data.doc_code} ·{" "}
+                        {entry.data.published_at.slice(0, 10)} ·{" "}
+                        {entry.data.media_hashes.length} 图 ·{" "}
+                        {entry.data.metrics.archived_comments} 评
+                        {entry.data.metrics.like_count !== undefined
+                          ? ` · ${entry.data.metrics.like_count} 赞`
+                          : ""}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+      </div>
+    </div>
 
-  {
-    termItems.length > 0 && (
-      <section class="section-block">
-        <div class="section-head">
-          <h2>相关词典词条</h2>
-          <a class="section-link" href={withBase("/glossary")}>全部词条 →</a>
-        </div>
-        <div class="glossary-list">
-          {termItems.map((term) => (
-            <a class="glossary-card" href={withBase(`/glossary/${term.data.id}`)}>
-              <h3 class="glossary-term">{term.data.term}</h3>
-              <p class="glossary-def">{term.data.short_def}</p>
-            </a>
-          ))}
-        </div>
-      </section>
-    )
-  }
+    <aside class="reading-margin" aria-label="章节目录与术语旁注">
+      {
+        (tocHeadings.length > 0 || evidenceItems.length > 0) && (
+          <nav aria-label="本课目录">
+            <div class="margin-head">ON THIS PAGE · 本课目录</div>
+            <ul class="toc-list" id="desktop-toc">
+              {tocHeadings.map((h, i) => (
+                <li>
+                  <a
+                    class={`toc-link${i === 0 ? " is-active" : ""}`}
+                    href={`#${h.slug}`}
+                    data-toc-slug={h.slug}
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+              {evidenceItems.length > 0 && (
+                <li>
+                  <a
+                    class="toc-link"
+                    href="#references"
+                    data-toc-slug="references"
+                  >
+                    防炸一手原始档案 ({evidenceItems.length})
+                  </a>
+                </li>
+              )}
+            </ul>
+          </nav>
+        )
+      }
+
+      {
+        termItems.length > 0 && (
+          <div>
+            <div class="margin-head">MARGINALIA · 本课黑话旁注</div>
+            <div>
+              {termItems.map((term) => (
+                <a
+                  class="margin-term"
+                  href={withBase(`/glossary/${term.data.id}`)}
+                >
+                  <strong>{term.data.term}</strong>
+                  <span>{term.data.short_def}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )
+      }
+    </aside>
+  </div>
 
   {
     (prevTopic || nextTopic) && (
       <nav class="lesson-pager" aria-label="课程连续阅读导航">
         {prevTopic ? (
-          <a class="lesson-pager-link" href={withBase(`/topics/${prevTopic.data.id}`)}>
-            <span class="lesson-pager-kicker">
+          <a
+            class="pager-slot"
+            href={withBase(`/topics/${prevTopic.data.id}`)}
+          >
+            <span class="pager-kicker">
               ← 上一课 · 第 {String(prevTopic.data.order).padStart(2, "0")} 课
             </span>
-            <span class="lesson-pager-title">{prevTopic.data.title}</span>
+            <span class="pager-title">{prevTopic.data.title}</span>
           </a>
         ) : (
-          <div />
+          <a class="pager-slot" href={withBase("/")}>
+            <span class="pager-kicker">← 返回</span>
+            <span class="pager-title">《飞学王道》全书目录</span>
+          </a>
         )}
         {nextTopic ? (
           <a
-            class="lesson-pager-link is-next"
+            class="pager-slot is-next"
             href={withBase(`/topics/${nextTopic.data.id}`)}
           >
-            <span class="lesson-pager-kicker">
+            <span class="pager-kicker">
               下一课 · 第 {String(nextTopic.data.order).padStart(2, "0")} 课 →
             </span>
-            <span class="lesson-pager-title">{nextTopic.data.title}</span>
+            <span class="pager-title">{nextTopic.data.title}</span>
           </a>
         ) : (
-          <div />
+          <a class="pager-slot is-next" href={withBase("/corpus")}>
+            <span class="pager-kicker">继续探索 →</span>
+            <span class="pager-title">浏览全部防炸证据档案库</span>
+          </a>
         )}
       </nav>
     )
   }
+
+  <script is:inline>
+    (() => {
+      const tocLinks = Array.from(
+        document.querySelectorAll("#desktop-toc .toc-link[data-toc-slug]")
+      );
+      if (tocLinks.length === 0) return;
+
+      const targets = tocLinks
+        .map((link) => {
+          const slug = link.getAttribute("data-toc-slug");
+          const el = slug ? document.getElementById(slug) : null;
+          return el ? { slug, el, link } : null;
+        })
+        .filter(Boolean);
+
+      if (targets.length === 0) return;
+
+      function setActive(slug) {
+        for (const t of targets) {
+          t.link.classList.toggle("is-active", t.slug === slug);
+        }
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort(
+              (a, b) =>
+                a.boundingClientRect.top - b.boundingClientRect.top
+            );
+          if (visible.length > 0 && visible[0].target.id) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: "-76px 0px -65% 0px", threshold: 0 }
+      );
+
+      for (const t of targets) observer.observe(t.el);
+    })();
+  </script>
 </BaseLayout>

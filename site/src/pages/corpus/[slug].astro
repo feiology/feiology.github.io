@@ -9,41 +9,89 @@ import {
 } from "../../lib/archive";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("corpus");
+  const [entries, topics] = await Promise.all([
+    getCollection("corpus"),
+    getCollection("topics"),
+  ]);
+  const sortedTopics = topics.sort((a, b) => a.data.order - b.data.order);
   return entries.map((entry) => ({
     params: { slug: corpusSlugFromId(entry.id) },
-    props: { entry },
+    props: {
+      entry,
+      citingTopics: sortedTopics.filter((t) =>
+        t.data.evidence_docs.includes(entry.data.doc_code)
+      ),
+    },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, citingTopics } = Astro.props;
 const { Content } = await render(entry);
 const mediaCount = entry.data.media_hashes.length;
 const commentCount = entry.data.metrics.archived_comments;
 ---
 
-<BaseLayout title={`${entry.data.title}`} activeNav="corpus">
-  <a class="back-link" href={withBase("/corpus")}>← 返回档案库</a>
-
-  <header class="article-header">
-    <div class="eyebrow">
-      {entry.data.doc_code} · {CATEGORY_LABELS[entry.data.category] || entry.data.category} · A 级强脱敏
-    </div>
-    <h1 class="page-title" style="font-size: clamp(1.4rem, 4vw, 1.9rem); margin-bottom: 10px;">
-      {entry.data.title}
-    </h1>
-    <div class="article-meta-bar">
-      <span>豆瓣 · {entry.data.source_group.name}</span>
-      <span>发布于 {formatIsoDateShort(entry.data.published_at)}</span>
-      {entry.data.ip_location && <span>{entry.data.ip_location}</span>}
-      {entry.data.metrics.like_count !== undefined && (
-        <span>{entry.data.metrics.like_count} 赞</span>
-      )}
-      <a href={entry.data.source_url} target="_blank" rel="noopener noreferrer">
-        原帖溯源 ↗
-      </a>
+<BaseLayout title={entry.data.title} activeNav="corpus" showProgress={true}>
+  <header class="func-head is-single">
+    <div class="fh-left">
+      <div class="kicker-mono">
+        <a href={withBase("/corpus")}>← 返回档案库</a> · {entry.data.doc_code} ·{" "}
+        {CATEGORY_LABELS[entry.data.category] || entry.data.category} · A 级强脱敏
+      </div>
+      <h1
+        class="fh-title"
+        style="font-size: clamp(1.45rem, 2.7vw, 2.15rem); line-height: 1.28;"
+      >
+        {entry.data.title}
+      </h1>
+      <div
+        class="kicker-mono"
+        style="margin-bottom: 0; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600;"
+      >
+        <span>豆瓣 · {entry.data.source_group.name}</span>
+        <span>发布于 {formatIsoDateShort(entry.data.published_at)}</span>
+        {entry.data.ip_location && <span>IP：{entry.data.ip_location}</span>}
+        {
+          entry.data.metrics.like_count !== undefined && (
+            <span>{entry.data.metrics.like_count} 赞</span>
+          )
+        }
+        <span>{mediaCount} 图 · {commentCount} 评</span>
+        <a
+          href={entry.data.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          style="border-bottom: 1.5px solid var(--ink); color: var(--ink);"
+        >
+          原帖溯源 ↗
+        </a>
+      </div>
     </div>
   </header>
+
+  <section class="cited-by-band" aria-label="教材引用去向">
+    <span class="cited-by-label">CITED BY · 教材引用去向</span>
+    {
+      citingTopics.length > 0 ? (
+        citingTopics.map((topic) => (
+          <a
+            class={`cited-pill v${topic.data.volume}`}
+            href={withBase(`/topics/${topic.data.id}`)}
+          >
+            第 {String(topic.data.order).padStart(2, "0")} 课 · {topic.data.title}{" "}
+            →
+          </a>
+        ))
+      ) : (
+        <>
+          <span class="ref-chip is-new">待编入新帖</span>
+          <span style="font-size: 13px; color: var(--ink-secondary);">
+            尚未写入主教材，已完整离线留存正文、配图与精选评论。
+          </span>
+        </>
+      )
+    }
+  </section>
 
   <div class="tabs-bar" role="tablist" aria-label="档案阅读分区">
     <button
@@ -68,14 +116,20 @@ const commentCount = entry.data.metrics.archived_comments;
     </button>
   </div>
 
-  <article class="prose" id="corpus-prose">
-    <Content />
-  </article>
+  <div class="detail-body-wrap">
+    <article class="prose" id="corpus-prose">
+      <Content />
+    </article>
+  </div>
 
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll(".tab-btn[data-tab-target]"));
-      const panels = Array.from(document.querySelectorAll("#corpus-prose .tab-panel[data-tab-panel]"));
+      const buttons = Array.from(
+        document.querySelectorAll(".tab-btn[data-tab-target]")
+      );
+      const panels = Array.from(
+        document.querySelectorAll("#corpus-prose .tab-panel[data-tab-panel]")
+      );
       if (buttons.length === 0 || panels.length === 0) return;
 
       function activate(name) {

@@ -12,6 +12,7 @@
     "receiver": "pnpm --filter @feiology/pipeline run receiver",
     "clean": "pnpm --filter @feiology/pipeline run clean",
     "validate": "pnpm --filter @feiology/pipeline run validate",
+    "triage": "pnpm --filter @feiology/pipeline run triage",
     "media:sync": "pnpm --filter @feiology/pipeline run media:sync",
     "publish:site": "pnpm --filter @feiology/pipeline run publish:site",
     "site:dev": "pnpm --filter @feiology/site dev",

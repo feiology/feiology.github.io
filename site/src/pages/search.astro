@@ -6,27 +6,39 @@ const searchIndexUrl = withBase("/search-index.json");
 ---
 
 <BaseLayout title="全文检索" activeNav="search">
-  <div class="eyebrow">SEARCH · FULL-TEXT INDEX</div>
-  <h1 class="page-title">站内检索</h1>
-  <p class="page-lead">
-    实时检索全部归档语料（含正文与评论）、时间线、词典与专题文章。
-  </p>
+  <header class="func-head is-single">
+    <div class="fh-left">
+      <div class="kicker-mono">SEARCH · FULL-TEXT ARCHIVE INDEX</div>
+      <h1 class="fh-title">站内检索</h1>
+      <p class="fh-desc">
+        实时检索全书课程、防炸档案库、时间线与黑话词典。也可在任意页面直接按
+        <span class="kbd">⌘K</span> 或 <span class="kbd">/</span> 呼出快捷检索浮层。
+      </p>
+    </div>
+  </header>
 
-  <div style="margin-bottom: 16px;">
-    <input
-      id="global-search-input"
-      class="clean-input"
-      type="search"
-      data-index-url={searchIndexUrl}
-      placeholder="输入关键词，例如：如日中天、木偶、二专、告密、雪藏..."
-      autofocus
-    />
-  </div>
+  <section class="archive-toolbar">
+    <div class="tb-row">
+      <input
+        id="global-search-input"
+        class="arch-input"
+        style="width: min(620px, 100%);"
+        type="search"
+        data-index-url={searchIndexUrl}
+        placeholder="输入关键词，例如：如日中天、木偶、雪山、二专、告密..."
+        autofocus
+      />
+      <span
+        id="search-status"
+        class="kicker-mono"
+        style="margin-bottom: 0; color: var(--ink-muted);"
+      >
+        正在加载检索索引...
+      </span>
+    </div>
+  </section>
 
-  <div id="search-status" class="meta-line" style="margin-bottom: 12px;">
-    正在加载检索索引...
-  </div>
-  <div id="search-results" class="editorial-list"></div>
+  <div id="search-results"></div>
 
   <script is:inline>
     (() => {
@@ -46,7 +58,7 @@ const searchIndexUrl = withBase("/search-index.json");
       }
 
       function makeSnippet(text, terms) {
-        const clean = text.replace(/\s+/g, " ").trim();
+        const clean = String(text || "").replace(/\s+/g, " ").trim();
         const lower = clean.toLowerCase();
         let idx = -1;
         for (const t of terms) {
@@ -64,7 +76,7 @@ const searchIndexUrl = withBase("/search-index.json");
       function render(q) {
         const query = q.trim().toLowerCase();
         if (!query) {
-          statusEl.textContent = `索引就绪，共 ${docs.length} 条可检索内容。`;
+          statusEl.textContent = `索引就绪 · 共 ${docs.length} 条可检索内容`;
           resultsEl.innerHTML = "";
           return;
         }
@@ -76,31 +88,34 @@ const searchIndexUrl = withBase("/search-index.json");
 
         statusEl.textContent = `找到 ${hits.length} 条结果`;
         if (hits.length === 0) {
-          resultsEl.innerHTML = `<p style="color:var(--muted); font-size:0.92rem;">未找到包含 “${escapeHtml(q)}” 的内容。</p>`;
+          resultsEl.innerHTML = `<div style="padding: 36px 46px; color: var(--ink-muted);">未找到包含「${escapeHtml(q)}」的内容。</div>`;
           return;
         }
 
         resultsEl.innerHTML = hits
           .map(
             (d) => `
-          <a class="editorial-item" href="${escapeHtml(d.url)}">
-            <h2 class="editorial-item-title">${escapeHtml(d.title)}</h2>
-            <p class="editorial-item-desc">${makeSnippet(d.text, terms)}</p>
-            <div class="meta-line">
-              <span>${escapeHtml(d.badge)}</span>
-              ${d.date ? `<span class="meta-dot">${escapeHtml(d.date)}</span>` : ""}
+          <a class="arch-row" style="grid-template-columns: 190px minmax(0, 1fr) 110px;" href="${escapeHtml(d.url)}">
+            <span class="ar-code">${escapeHtml(d.badge)}</span>
+            <div>
+              <div class="ar-title">${escapeHtml(d.title)}</div>
+              <div style="font-size: 13px; color: var(--ink-secondary);">${makeSnippet(d.text, terms)}</div>
             </div>
+            <span class="ar-date">${escapeHtml(d.date || "")}</span>
           </a>
         `
           )
           .join("");
       }
 
-      const indexUrl = input.getAttribute("data-index-url") || "/search-index.json";
+      const indexUrl =
+        input.getAttribute("data-index-url") || "/search-index.json";
       fetch(indexUrl)
         .then((r) => r.json())
         .then((data) => {
           docs = Array.isArray(data) ? data : [];
+          const q = new URLSearchParams(window.location.search).get("q") || "";
+          if (q) input.value = q;
           render(input.value || "");
         })
         .catch(() => {

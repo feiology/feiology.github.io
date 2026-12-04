@@ -23,18 +23,72 @@ export interface MediaAssetStats {
   animatedCount: number;
 }
 
+export interface VolumeMeta {
+  num: number;
+  code: string;
+  cn: string;
+  title: string;
+  subtitle: string;
+  accent: string;
+  soft: string;
+  tint: string;
+}
+
+export const VOLUME_META: Record<number, VolumeMeta> = {
+  1: {
+    num: 1,
+    code: "VOL. 01",
+    cn: "卷一",
+    title: "飞学总论：百变人设与反内耗主体性",
+    subtitle: "先认清研究对象：动态履历如何诞生，左位红利如何运转",
+    accent: "#FFE53B",
+    soft: "#FFF3A8",
+    tint: "#FFFCE8",
+  },
+  2: {
+    num: 2,
+    code: "VOL. 02",
+    cn: "卷二",
+    title: "核心技法：向上社交、危机免责与契约边界",
+    subtitle: "三堂可直接抄笔记的高频实战课",
+    accent: "#FF8AE2",
+    soft: "#FFD4F5",
+    tint: "#FFF4FC",
+  },
+  3: {
+    num: 3,
+    code: "VOL. 03",
+    cn: "卷三",
+    title: "经典大案：二十年同一套方法论",
+    subtitle: "把所有单点招式放回真实时间轴与跨年对照",
+    accent: "#4EE6B0",
+    soft: "#BFF7E2",
+    tint: "#F1FDF8",
+  },
+  4: {
+    num: 4,
+    code: "VOL. 04",
+    cn: "卷四",
+    title: "生态观察与关系清醒自测",
+    subtitle: "收官特辑 · 给普通人的随身清单",
+    accent: "#6BA3FF",
+    soft: "#D1E3FF",
+    tint: "#F2F7FF",
+  },
+};
+
 export const TOPIC_DIMENSION_LABELS: Record<string, string> = {
-  rhetoric: "话术心法",
-  fact_check: "厚颜反言",
-  history: "实操案卷",
-  pr_watch: "场外做局",
+  rhetoric: "叙事与位次",
+  fact_check: "契约与履历",
+  history: "时间线考据",
+  pr_watch: "生态观察",
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {
-  evidence: "事件考据",
-  discourse: "飞学话术",
+  evidence: "实锤证据",
+  discourse: "深度讨论",
   show_clip: "节目切片",
-  pr_watch: "场外舆情",
+  pr_watch: "公关舆情",
   uncategorized: "未分类",
 };
 
@@ -67,10 +121,6 @@ export function withBase(pathname: string): string {
   return `${basePrefix}${cleanPath}`;
 }
 
-/**
- * Convert an Astro corpus entry id (e.g. "douban/2026-12/db-507464478") or doc_code ("DOC-DB-507464478")
- * into a stable short URL slug ("db-507464478").
- */
 export function corpusSlugFromId(entryId: string): string {
   const base = entryId.split("/").pop() || entryId;
   return base.replace(/\.md$/i, "");
@@ -93,6 +143,25 @@ export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+export function countReadableChars(markdown: string): number {
+  const stripped = (markdown || "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/[#>*`~_\-|[\]()]/g, "")
+    .replace(/\s+/g, "");
+  return stripped.length;
+}
+
+export function estimateReadingMinutes(markdown: string): number {
+  const chars = countReadableChars(markdown);
+  return Math.max(1, Math.ceil(chars / 420));
+}
+
+export function countEmbeddedImages(markdown: string): number {
+  return ((markdown || "").match(/!\[[^\]]*\]\([^)]*\)/g) || []).length;
 }
 
 export function loadTimelineEvents(): TimelineEvent[] {

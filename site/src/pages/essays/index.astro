@@ -9,23 +9,32 @@ const essays = (await getCollection("essays")).sort((a, b) =>
 ---
 
 <BaseLayout title="专题与深度拆解" activeNav="home">
-  <div class="eyebrow">ESSAYS · {essays.length} ARTICLES</div>
-  <h1 class="page-title">专题与深度拆解</h1>
-  <p class="page-lead">
-    基于归档语料库整理的长文导读、时间线重构与话术细读。
-  </p>
+  <header class="func-head is-single">
+    <div class="fh-left">
+      <div class="kicker-mono">ESSAYS · {essays.length} ARTICLES</div>
+      <h1 class="fh-title">专题与深度拆解</h1>
+      <p class="fh-desc">
+        基于归档语料库整理的长文导读、时间线重构与话术细读。
+      </p>
+    </div>
+  </header>
 
-  <div class="editorial-list">
+  <div>
     {
       essays.map((essay) => (
-        <a class="editorial-item" href={withBase(`/essays/${essay.data.id}`)}>
-          <h2 class="editorial-item-title">{essay.data.title}</h2>
-          <p class="editorial-item-desc">{essay.data.summary}</p>
-          <div class="meta-line">
-            <span>{essay.data.published_at}</span>
-            <span class="meta-dot">{essay.data.author}</span>
-            <span class="meta-dot">引证 {essay.data.cited_docs.length} 篇档案</span>
+        <a
+          class="arch-row"
+          style="grid-template-columns: 140px minmax(0, 1fr) 150px;"
+          href={withBase(`/essays/${essay.data.id}`)}
+        >
+          <span class="ar-code">{essay.data.published_at}</span>
+          <div>
+            <div class="ar-title">{essay.data.title}</div>
+            <div style="font-size: 13.5px; color: var(--ink-secondary);">
+              {essay.data.summary}
+            </div>
           </div>
+          <span class="ar-date">引证 {essay.data.cited_docs.length} 篇档案</span>
         </a>
       ))
     }

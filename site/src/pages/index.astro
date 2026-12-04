@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
   TOPIC_DIMENSION_LABELS,
+  VOLUME_META,
+  corpusSlugFromId,
   loadMediaStats,
   withBase,
 } from "../lib/archive";
@@ -10,164 +12,256 @@ import {
 const topics = (await getCollection("topics")).sort(
   (a, b) => a.data.order - b.data.order
 );
-const corpusEntries = await getCollection("corpus");
+const corpusEntries = (await getCollection("corpus")).sort((a, b) =>
+  b.data.published_at.localeCompare(a.data.published_at)
+);
 const glossaryEntries = await getCollection("glossary");
 const mediaStats = loadMediaStats();
 
-const publishedCount = topics.filter((t) => t.data.status === "published").length;
+const citedCodes = new Set<string>();
+for (const topic of topics) {
+  for (const code of topic.data.evidence_docs) {
+    citedCodes.add(code);
+  }
+}
 
-const VOLUME_META: Record<number, { label: string; title: string; subtitle: string }> = {
-  1: {
-    label: "VOL. 01",
-    title: "卷一 · 飞学总论：百变人设与底色",
-    subtitle: "先认清研究对象：人设为什么永远自相矛盾，关系为什么总被排成「我强你弱」",
-  },
-  2: {
-    label: "VOL. 02",
-    title: "卷二 · 核心技法：高频实战招式拆解",
-    subtitle: "可复用的三大核心套路：向上社交、悬崖四连闪身步、厚颜反言与选择性哮喘",
-  },
-  3: {
-    label: "VOL. 03",
-    title: "卷三 · 经典大案：二十年同一套剧本",
-    subtitle: "把招式放回真实时间线：2008/2011 两次告密考据与 2020→2026 话术跨年复刻",
-  },
-  4: {
-    label: "VOL. 04",
-    title: "卷四 · 场外生态：做局、反噬与防飞指南",
-    subtitle: "节目组剪辑魔术、短视脂粉团队引发的退款潮，以及普通人自保防飞自测表",
-  },
-};
+const unassignedCount = corpusEntries.filter(
+  (entry) => !citedCodes.has(entry.data.doc_code)
+).length;
+
+const recentDocs = corpusEntries.slice(0, 6);
 
 const volumeNumbers = Array.from(new Set(topics.map((t) => t.data.volume))).sort(
   (a, b) => a - b
 );
+const firstTopic = topics[0];
 ---
 
 <BaseLayout title="《飞学王道》完全手册" activeNav="home">
-  <section style="margin-bottom: 36px;">
-    <div class="eyebrow">
-      FEIOLOGY HANDBOOK · 全 {volumeNumbers.length} 卷 {publishedCount} 课 · {corpusEntries.length} 篇防炸案卷 · {mediaStats.totalCount} 份原图证据
+  <section class="home-hero">
+    <div class="hero-left">
+      <div class="kicker-mono">
+        FEIOLOGY HANDBOOK · PUBLIC TEXT ARCHIVE · V2.0
+      </div>
+      <h1 class="hero-title is-bracket-lead">《飞学王道》完全手册</h1>
+      <p class="hero-lead">
+        基于 {corpusEntries.length} 篇一线小组防炸档案编纂的「飞学」通识教材与公共文本观察档案：先拆动态履历与反内耗主体性，再学三大高频实战技法，再把二十年大案放回同一根时间轴，最后附普通人关系清醒自测清单。每条心法底下，都钉着可逐条核验的一手节目原片、旧帖记录与生效裁判文书。
+      </p>
     </div>
-    <h1 class="page-title">《飞学王道》完全手册</h1>
-    <p class="page-lead" style="margin-bottom: 0;">
-      基于 {corpusEntries.length} 篇一线防炸精华帖编纂的「飞学」导论与防坑教材：先拆人设底色，再学实战招式，再复盘二十年大案，最后收束场外做局与自保清单。每条心法底下，都钉着可逐条查验的节目原片、贴吧旧帖与生效裁判文书。
-    </p>
+
+    <aside class="hero-colophon" aria-label="档案总览">
+      <div>
+        <div class="colophon-stamp">
+          <span>ARCHIVE COLOPHON</span>
+          <span>REV. 2026</span>
+        </div>
+        <div class="colophon-rows">
+          <div class="colophon-row">
+            <span>全书体例</span>
+            <b>{volumeNumbers.length} 卷 · {topics.length} 课</b>
+          </div>
+          <div class="colophon-row">
+            <span>防炸案卷</span>
+            <b>{corpusEntries.length} 篇</b>
+          </div>
+          <div class="colophon-row">
+            <span>离线原图</span>
+            <b>{mediaStats.totalCount} 份</b>
+          </div>
+          <div class="colophon-row">
+            <span>
+              <span class="signal-dot" aria-hidden="true"></span>待编入新帖
+            </span>
+            <b>{unassignedCount} 篇</b>
+          </div>
+        </div>
+      </div>
+
+      {
+        firstTopic && (
+          <a class="btn-ink" href={withBase(`/topics/${firstTopic.data.id}`)}>
+            <span>从第 01 课开始阅读</span>
+            <span>→</span>
+          </a>
+        )
+      }
+    </aside>
   </section>
 
-  <section>
-    <div class="section-head">
-      <h2>全书目录</h2>
-      <span class="section-link" style="font-family: var(--font-mono);">
-        共 {volumeNumbers.length} 卷 · {topics.length} 课
-      </span>
-    </div>
-
-    <div class="filter-bar" role="group" aria-label="按卷次筛选课程">
-      <button class="filter-pill is-active" type="button" data-vol="all">
-        全部四卷 ({topics.length} 课)
-      </button>
-      {
-        volumeNumbers.map((vol) => (
-          <button class="filter-pill" type="button" data-vol={String(vol)}>
-            卷{["", "一", "二", "三", "四"][vol] || vol} (
-            {topics.filter((t) => t.data.volume === vol).length})
+  <div class="vol-jump-bar" role="group" aria-label="按卷次筛选全书目录">
+    <span class="vol-jump-label">SYLLABUS · 按卷筛选</span>
+    <button class="vol-jump-pill is-active" type="button" data-vol-filter="all">
+      全部四卷 ({topics.length} 课)
+    </button>
+    {
+      volumeNumbers.map((vol) => {
+        const meta = VOLUME_META[vol];
+        const count = topics.filter((t) => t.data.volume === vol).length;
+        return (
+          <button
+            class="vol-jump-pill"
+            type="button"
+            data-vol-filter={String(vol)}
+          >
+            {meta ? `${meta.cn}` : `卷 ${vol}`} ({count})
           </button>
-        ))
-      }
-    </div>
+        );
+      })
+    }
+  </div>
 
-    <div id="volumes-hub">
-      {
-        volumeNumbers.map((vol) => {
-          const meta = VOLUME_META[vol] || {
-            label: `VOL. 0${vol}`,
-            title: `卷 ${vol}`,
-            subtitle: "",
-          };
-          const volTopics = topics.filter((t) => t.data.volume === vol);
-          return (
-            <div class="volume-block" data-vol-section={String(vol)}>
-              <div class="volume-head">
-                <div class="volume-kicker">{meta.label}</div>
-                <h3 class="volume-title">{meta.title}</h3>
-                {meta.subtitle && <p class="volume-sub">{meta.subtitle}</p>}
-              </div>
+  <div id="volumes-hub">
+    {
+      volumeNumbers.map((vol) => {
+        const meta = VOLUME_META[vol] || {
+          num: vol,
+          code: `VOL. 0${vol}`,
+          cn: `卷 ${vol}`,
+          title: `卷 ${vol}`,
+          subtitle: "",
+        };
+        const volTopics = topics.filter((t) => t.data.volume === vol);
+        const isFinale = volTopics.length === 1;
+        const gridColsClass =
+          volTopics.length === 2 ? "cols-2" : "cols-3";
 
-              <div class="topics-grid">
-                {volTopics.map((topic) => {
-                  const num = String(topic.data.order).padStart(2, "0");
-                  const isCollecting = topic.data.status === "collecting";
-                  return (
+        return (
+          <section class="vol-band" data-vol={String(vol)} data-vol-section={String(vol)}>
+            <div class="vol-bar">
+              <span class="vol-tag">{meta.code}</span>
+              <h2 class="vol-title">{meta.cn} · {meta.title}</h2>
+              {meta.subtitle && <span class="vol-sub">{meta.subtitle}</span>}
+              <span class="vol-cnt">{volTopics.length} 课</span>
+            </div>
+
+            {isFinale ? (
+              (() => {
+                const topic = volTopics[0];
+                const num = String(topic.data.order).padStart(2, "0");
+                return (
+                  <div class="finale-grid">
                     <a
-                      class={`topic-card${isCollecting ? " is-collecting" : ""}`}
+                      class="finale-main"
                       href={withBase(`/topics/${topic.data.id}`)}
                     >
-                      <div class="meta-line" style="margin-bottom: 8px;">
-                        <span>第 {num} 课</span>
-                        <span class="meta-dot">
+                      <div class="lc-head">
+                        <span class="lc-num">{num}</span>
+                        <span class="lc-meta">
                           {TOPIC_DIMENSION_LABELS[topic.data.dimension] ||
-                            topic.data.dimension}
-                        </span>
-                        <span class="meta-dot">
-                          {isCollecting
-                            ? "教案采集中"
-                            : `${topic.data.evidence_docs.length} 篇案卷引证`}
+                            topic.data.dimension}{" "}
+                          · {topic.data.evidence_docs.length} 篇引证
                         </span>
                       </div>
+                      <h3 class="lc-title">{topic.data.title}</h3>
+                      <p class="lc-desc">{topic.data.thesis}</p>
+                      <div class="lc-cta" style="margin-top: 14px;">
+                        进入本课学习 <span>→</span>
+                      </div>
+                    </a>
 
-                      <h4 class="topic-card-title">{topic.data.title}</h4>
-                      <p class="topic-card-thesis">{topic.data.thesis}</p>
-
-                      {topic.data.key_beats.length > 0 && (
-                        <div class="topic-beats-preview">
-                          {topic.data.key_beats.map((b) => (
-                            <span class="beat-chip">{b.label}</span>
-                          ))}
+                    <div class="finale-chips" aria-label="收官课程要点">
+                      {topic.data.key_beats.map((beat) => (
+                        <span class="beat-pill">{beat.label}</span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()
+            ) : (
+              <div class={`vol-grid ${gridColsClass}`}>
+                {volTopics.map((topic) => {
+                  const num = String(topic.data.order).padStart(2, "0");
+                  return (
+                    <a
+                      class="lesson-cell"
+                      href={withBase(`/topics/${topic.data.id}`)}
+                    >
+                      <div>
+                        <div class="lc-head">
+                          <span class="lc-num">{num}</span>
+                          <span class="lc-meta">
+                            {TOPIC_DIMENSION_LABELS[topic.data.dimension] ||
+                              topic.data.dimension}{" "}
+                            · {topic.data.evidence_docs.length} 篇引证
+                          </span>
                         </div>
-                      )}
-
-                      <div class="topic-card-cta">
-                        {isCollecting ? "查看课程大纲 →" : "进入本课学习 →"}
+                        <h3 class="lc-title">{topic.data.title}</h3>
+                        <p class="lc-desc">{topic.data.thesis}</p>
+                      </div>
+                      <div class="lc-cta">
+                        进入本课学习 <span>→</span>
                       </div>
                     </a>
                   );
                 })}
               </div>
-            </div>
-          );
-        })
-      }
-    </div>
-  </section>
+            )}
+          </section>
+        );
+      })
+    }
+  </div>
 
-  <section class="section-block">
-    <div class="section-head">
-      <h2>飞学黑话与高频词典</h2>
-      <a class="section-link" href={withBase("/glossary")}>
-        全部 {glossaryEntries.length} 条词条 →
-      </a>
+  <section class="home-lower">
+    <div class="lower-col">
+      <div class="band-head">
+        <h2>高频黑话速查</h2>
+        <a href={withBase("/glossary")}>
+          全部 {glossaryEntries.length} 条词典 →
+        </a>
+      </div>
+      <div class="gloss-mini-grid">
+        {
+          glossaryEntries.slice(0, 8).map((term) => (
+            <a class="gm-card" href={withBase(`/glossary/${term.data.id}`)}>
+              <span class="gm-term">{term.data.term}</span>
+              <span class="gm-def">{term.data.short_def}</span>
+            </a>
+          ))
+        }
+      </div>
     </div>
 
-    <div class="glossary-list">
-      {
-        glossaryEntries.slice(0, 8).map((term) => (
-          <a class="glossary-card" href={withBase(`/glossary/${term.data.id}`)}>
-            <h3 class="glossary-term">{term.data.term}</h3>
-            <p class="glossary-def">{term.data.short_def}</p>
-          </a>
-        ))
-      }
+    <div class="lower-col">
+      <div class="band-head">
+        <h2>最近入库案卷</h2>
+        <a href={withBase("/corpus")}>
+          进入 {corpusEntries.length} 篇档案库 →
+        </a>
+      </div>
+      <div class="recent-list">
+        {
+          recentDocs.map((entry) => {
+            const slug = corpusSlugFromId(entry.id);
+            const isCited = citedCodes.has(entry.data.doc_code);
+            return (
+              <a class="recent-row" href={withBase(`/corpus/${slug}`)}>
+                <span class="rec-code">{entry.data.doc_code}</span>
+                <span class="rec-title">{entry.data.title}</span>
+                <span
+                  class={`status-badge ${isCited ? "is-cited" : "is-new"}`}
+                >
+                  {isCited ? "已引证" : "待编入"}
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
     </div>
   </section>
 
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-vol]"));
-      const sections = Array.from(document.querySelectorAll(".volume-block[data-vol-section]"));
+      const buttons = Array.from(
+        document.querySelectorAll(".vol-jump-pill[data-vol-filter]")
+      );
+      const sections = Array.from(
+        document.querySelectorAll(".vol-band[data-vol-section]")
+      );
       for (const btn of buttons) {
         btn.addEventListener("click", () => {
-          const vol = btn.getAttribute("data-vol") || "all";
+          const vol = btn.getAttribute("data-vol-filter") || "all";
           for (const b of buttons) b.classList.toggle("is-active", b === btn);
           for (const sec of sections) {
             const v = sec.getAttribute("data-vol-section") || "";

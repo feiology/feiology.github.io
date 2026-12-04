@@ -8,48 +8,79 @@ import {
 } from "../../lib/archive";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("glossary");
+  const [entries, topics] = await Promise.all([
+    getCollection("glossary"),
+    getCollection("topics"),
+  ]);
+  const sortedTopics = topics.sort((a, b) => a.data.order - b.data.order);
   return entries.map((entry) => ({
     params: { slug: entry.data.id },
-    props: { entry },
+    props: {
+      entry,
+      linkedTopics: sortedTopics.filter((t) =>
+        t.data.related_terms.includes(entry.data.id)
+      ),
+    },
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, linkedTopics } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={`${entry.data.term} · 词典`} activeNav="glossary">
-  <a class="back-link" href={withBase("/glossary")}>← 返回词典</a>
-
-  <header class="article-header">
-    <div class="eyebrow">
-      {GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}
-      {entry.data.first_seen ? ` · 始见 ${entry.data.first_seen}` : ""}
+<BaseLayout title={`${entry.data.term} · 黑话词典`} activeNav="glossary">
+  <header class="func-head is-single">
+    <div class="fh-left">
+      <div class="kicker-mono">
+        <a href={withBase("/glossary")}>← 返回词典</a> ·{" "}
+        {GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}
+        {entry.data.first_seen ? ` · 始见 ${entry.data.first_seen}` : ""}
+      </div>
+      <h1 class="fh-title">{entry.data.term}</h1>
+      <p class="fh-desc">{entry.data.short_def}</p>
+      {
+        entry.data.aliases.length > 0 && (
+          <div class="kicker-mono" style="margin-top: 12px; margin-bottom: 0;">
+            常见别名：{entry.data.aliases.join(" / ")}
+          </div>
+        )
+      }
     </div>
-    <h1 class="page-title">{entry.data.term}</h1>
-    <p class="page-lead" style="margin-bottom: 14px;">{entry.data.short_def}</p>
-    {
-      entry.data.aliases.length > 0 && (
-        <div class="meta-line" style="margin-bottom: 12px;">
-          <span>常见别名：{entry.data.aliases.join(" / ")}</span>
-        </div>
-      )
-    }
-    {
-      entry.data.related_docs.length > 0 && (
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top: 8px;">
-          {entry.data.related_docs.map((code) => (
-            <a class="ref-link" href={corpusHrefFromDocCode(code)}>
-              {code}
-            </a>
-          ))}
-        </div>
-      )
-    }
   </header>
 
-  <article class="prose">
-    <Content />
-  </article>
+  {
+    (linkedTopics.length > 0 || entry.data.related_docs.length > 0) && (
+      <section class="cited-by-band" aria-label="关联课程与档案">
+        {linkedTopics.length > 0 && (
+          <>
+            <span class="cited-by-label">RELATED LESSONS · 关联课程</span>
+            {linkedTopics.map((topic) => (
+              <a
+                class={`cited-pill v${topic.data.volume}`}
+                href={withBase(`/topics/${topic.data.id}`)}
+              >
+                第 {String(topic.data.order).padStart(2, "0")} 课 ·{" "}
+                {topic.data.title} →
+              </a>
+            ))}
+          </>
+        )}
+        {entry.data.related_docs.length > 0 && (
+          <div class="doc-tag-row" style="margin-left: auto;">
+            {entry.data.related_docs.map((code) => (
+              <a class="doc-tag" href={corpusHrefFromDocCode(code)}>
+                {code}
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+    )
+  }
+
+  <div class="detail-body-wrap">
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
 </BaseLayout>

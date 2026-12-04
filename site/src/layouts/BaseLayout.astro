@@ -1,24 +1,47 @@
 ---
 import "../styles/global.css";
-import { withBase } from "../lib/archive";
+import { getCollection } from "astro:content";
+import { loadMediaStats, withBase } from "../lib/archive";
 
 interface Props {
   title: string;
   description?: string;
   activeNav?: "home" | "timeline" | "corpus" | "glossary" | "search";
+  volume?: number;
+  showProgress?: boolean;
 }
 
 const {
   title,
-  description = "飞学王道（feiology）— 《飞学》完全实战手册、话术心法拆解与一手防炸实锤档案库",
+  description = "飞学王道（feiology）— 公共文本观察与幽默反讽数字档案馆",
   activeNav,
+  volume,
+  showProgress = false,
 } = Astro.props;
 
+const [corpusEntries, glossaryEntries] = await Promise.all([
+  getCollection("corpus"),
+  getCollection("glossary"),
+]);
+const mediaStats = loadMediaStats();
+const buildDate = new Date().toISOString().slice(0, 10);
+const searchIndexUrl = withBase("/search-index.json");
+
 const navItems = [
-  { key: "home", label: "手册", href: withBase("/") },
-  { key: "timeline", label: "时间线", href: withBase("/timeline") },
-  { key: "corpus", label: "档案", href: withBase("/corpus") },
-  { key: "glossary", label: "词典", href: withBase("/glossary") },
+  { key: "home", label: "全书目录", href: withBase("/"), count: null },
+  { key: "timeline", label: "时间线", href: withBase("/timeline"), count: null },
+  {
+    key: "corpus",
+    label: "证据档案库",
+    href: withBase("/corpus"),
+    count: corpusEntries.length,
+  },
+  {
+    key: "glossary",
+    label: "黑话词典",
+    href: withBase("/glossary"),
+    count: glossaryEntries.length,
+  },
 ] as const;
 ---
 
@@ -30,57 +53,80 @@ const navItems = [
     <title>{title} · 飞学王道</title>
     <meta name="description" content={description} />
   </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <a class="brand" href={withBase("/")}>feiology</a>
-        <nav class="nav" aria-label="主导航">
+  <body data-vol={volume ? String(volume) : undefined}>
+    {showProgress && <div id="read-progress" class="read-progress" aria-hidden="true" />}
+
+    <div class="site-frame">
+      <header class="masthead">
+        <a class="mh-cell mh-brand" href={withBase("/")}>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>FEIOLOGY</span>
+        </a>
+        <nav class="mh-cell mh-nav" aria-label="主导航">
           {
             navItems.map((item) => (
               <a
                 href={item.href}
-                class={activeNav === item.key ? "active" : undefined}
+                class={activeNav === item.key ? "is-active" : undefined}
               >
                 {item.label}
+                {item.count !== null && <span class="mono-n">{item.count}</span>}
               </a>
             ))
           }
-          <a
-            href={withBase("/search")}
-            class={`nav-search-btn${activeNav === "search" ? " active" : ""}`}
-            aria-label="站内检索"
-            title="站内检索"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </a>
         </nav>
+        <button
+          id="open-cmdk"
+          class="mh-search-btn"
+          type="button"
+          aria-label="打开全站检索 (⌘K)"
+        >
+          <span class="mh-search-label">全站检索...</span>
+          <span class="kbd">⌘K</span>
+        </button>
+      </header>
+
+      <main class="site-main">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <div>FEIOLOGY 飞学数字档案馆 · 公共文本观察研究 · A 级脱敏留存</div>
+        <div class="footer-mono">
+          {corpusEntries.length} 篇案卷 · {mediaStats.totalCount} 张防炸图 · 更新于 {buildDate}
+        </div>
+      </footer>
+    </div>
+
+    <!-- Global ⌘K Instant Search Modal -->
+    <div
+      id="feiology-cmdk"
+      class="cmdk-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="全站快捷检索"
+      data-index-url={searchIndexUrl}
+    >
+      <div class="cmdk-dialog">
+        <div class="cmdk-input-wrap">
+          <input
+            id="cmdk-input"
+            class="cmdk-input"
+            type="search"
+            placeholder="搜索课程、黑话词条、档案编号或关键词（如：左位、牛肉面、507464478）..."
+            autocomplete="off"
+          />
+          <button id="cmdk-close" class="kbd" type="button" style="cursor:pointer;">ESC</button>
+        </div>
+        <div id="cmdk-results" class="cmdk-results"></div>
+        <div class="cmdk-foot">
+          <span id="cmdk-status">输入关键词即时检索</span>
+          <span>↑↓ 切换 · Enter 打开 · <a href={withBase("/search")} style="text-decoration:underline;color:var(--ink);">高级检索页</a></span>
+        </div>
       </div>
-    </header>
+    </div>
 
-    <main class="page-main">
-      <slot />
-    </main>
-
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div>feiology 飞学数字档案馆 · 公共讨论研究存档 · A 级强脱敏</div>
-        <div>本地预览 · 防炸图床就绪</div>
-      </div>
-    </footer>
-
+    <!-- Fullscreen Evidence Lightbox -->
     <div
       id="feiology-lightbox"
       class="lightbox"
@@ -103,14 +149,162 @@ const navItems = [
 
     <script is:inline>
       (() => {
-        const root = document.getElementById("feiology-lightbox");
-        const stage = document.getElementById("lb-stage");
-        const imgEl = document.getElementById("lb-img");
-        const counterEl = document.getElementById("lb-counter");
-        const prevBtn = document.getElementById("lb-prev");
-        const nextBtn = document.getElementById("lb-next");
-        const closeBtn = document.getElementById("lb-close");
-        if (!root || !stage || !imgEl || !counterEl || !prevBtn || !nextBtn || !closeBtn) return;
+        // 1. Reading Progress Bar
+        const bar = document.getElementById("read-progress");
+        if (bar) {
+          const updateBar = () => {
+            const doc = document.documentElement;
+            const total = doc.scrollHeight - window.innerHeight;
+            const pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+            bar.style.width = `${pct}%`;
+          };
+          window.addEventListener("scroll", updateBar, { passive: true });
+          updateBar();
+        }
+
+        // 2. Global ⌘K / / Instant Search Modal
+        const modal = document.getElementById("feiology-cmdk");
+        const openBtn = document.getElementById("open-cmdk");
+        const closeBtn = document.getElementById("cmdk-close");
+        const input = document.getElementById("cmdk-input");
+        const resultsEl = document.getElementById("cmdk-results");
+        const statusEl = document.getElementById("cmdk-status");
+
+        let indexDocs = null;
+        let selectedIdx = 0;
+        let currentHits = [];
+
+        function escapeHtml(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function ensureIndex() {
+          if (indexDocs !== null) return Promise.resolve(indexDocs);
+          const url = modal?.getAttribute("data-index-url") || "/search-index.json";
+          if (statusEl) statusEl.textContent = "正在加载全站索引...";
+          return fetch(url)
+            .then((r) => r.json())
+            .then((data) => {
+              indexDocs = Array.isArray(data) ? data : [];
+              return indexDocs;
+            })
+            .catch(() => {
+              indexDocs = [];
+              if (statusEl) statusEl.textContent = "索引加载失败";
+              return indexDocs;
+            });
+        }
+
+        function renderCmdk(queryRaw) {
+          if (!resultsEl || !statusEl || !indexDocs) return;
+          const q = queryRaw.trim().toLowerCase();
+          if (!q) {
+            currentHits = indexDocs.filter((d) => d.type === "topic").slice(0, 8);
+            statusEl.textContent = `索引就绪 · 共 ${indexDocs.length} 条可检索内容`;
+          } else {
+            const terms = q.split(/\s+/).filter(Boolean);
+            currentHits = indexDocs
+              .filter((d) => {
+                const hay = `${d.badge} ${d.title} ${d.text}`.toLowerCase();
+                return terms.every((t) => hay.includes(t));
+              })
+              .slice(0, 20);
+            statusEl.textContent = `匹配 ${currentHits.length} 条结果`;
+          }
+          selectedIdx = 0;
+          if (currentHits.length === 0) {
+            resultsEl.innerHTML = `<div style="padding:20px 18px;font-size:13.5px;color:#71717A;">未找到与「${escapeHtml(queryRaw)}」匹配的内容</div>`;
+            return;
+          }
+          resultsEl.innerHTML = currentHits
+            .map(
+              (d, i) => `
+            <a class="cmdk-item${i === 0 ? " is-selected" : ""}" href="${escapeHtml(d.url)}" data-idx="${i}">
+              <div class="cmdk-item-head">
+                <span class="cmdk-item-title">${escapeHtml(d.title)}</span>
+                <span class="cmdk-item-badge">${escapeHtml(d.badge)}</span>
+              </div>
+              <div class="cmdk-item-snippet">${escapeHtml((d.text || "").replace(/\s+/g, " ").slice(0, 110))}</div>
+            </a>`
+            )
+            .join("");
+        }
+
+        function syncSelection() {
+          const nodes = resultsEl?.querySelectorAll(".cmdk-item") || [];
+          nodes.forEach((el, i) => el.classList.toggle("is-selected", i === selectedIdx));
+          const active = nodes[selectedIdx];
+          if (active) active.scrollIntoView({ block: "nearest" });
+        }
+
+        function openCmdk() {
+          if (!modal || !input) return;
+          modal.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+          input.focus();
+          ensureIndex().then(() => renderCmdk(input.value || ""));
+        }
+
+        function closeCmdk() {
+          if (!modal) return;
+          modal.classList.remove("is-open");
+          document.body.style.overflow = "";
+        }
+
+        openBtn?.addEventListener("click", openCmdk);
+        closeBtn?.addEventListener("click", closeCmdk);
+        modal?.addEventListener("click", (e) => {
+          if (e.target === modal) closeCmdk();
+        });
+        input?.addEventListener("input", () => renderCmdk(input.value || ""));
+
+        document.addEventListener("keydown", (e) => {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            if (modal?.classList.contains("is-open")) closeCmdk();
+            else openCmdk();
+            return;
+          }
+          if (
+            e.key === "/" &&
+            !modal?.classList.contains("is-open") &&
+            !(document.activeElement instanceof HTMLInputElement) &&
+            !(document.activeElement instanceof HTMLTextAreaElement)
+          ) {
+            e.preventDefault();
+            openCmdk();
+            return;
+          }
+          if (!modal?.classList.contains("is-open")) return;
+          if (e.key === "Escape") {
+            closeCmdk();
+          } else if (e.key === "ArrowDown" && currentHits.length > 0) {
+            e.preventDefault();
+            selectedIdx = (selectedIdx + 1) % currentHits.length;
+            syncSelection();
+          } else if (e.key === "ArrowUp" && currentHits.length > 0) {
+            e.preventDefault();
+            selectedIdx = (selectedIdx - 1 + currentHits.length) % currentHits.length;
+            syncSelection();
+          } else if (e.key === "Enter" && currentHits[selectedIdx]) {
+            e.preventDefault();
+            window.location.href = currentHits[selectedIdx].url;
+          }
+        });
+
+        // 3. Fullscreen Evidence Lightbox
+        const lbRoot = document.getElementById("feiology-lightbox");
+        const lbStage = document.getElementById("lb-stage");
+        const lbImg = document.getElementById("lb-img");
+        const lbCounter = document.getElementById("lb-counter");
+        const lbPrev = document.getElementById("lb-prev");
+        const lbNext = document.getElementById("lb-next");
+        const lbClose = document.getElementById("lb-close");
+        if (!lbRoot || !lbStage || !lbImg || !lbCounter || !lbPrev || !lbNext || !lbClose) return;
 
         let list = [];
         let index = 0;
@@ -119,17 +313,21 @@ const navItems = [
         function renderCurrent() {
           if (list.length === 0) return;
           const item = list[index];
-          imgEl.src = item.src;
-          imgEl.alt = item.alt;
-          const label = item.alt && item.alt !== "原帖配图" && item.alt !== "归档原图" ? ` · ${item.alt}` : "";
-          counterEl.textContent = `${index + 1} / ${list.length}${label}`;
-          prevBtn.disabled = index <= 0;
-          nextBtn.disabled = index >= list.length - 1;
-          stage.scrollTop = 0;
+          lbImg.src = item.src;
+          lbImg.alt = item.alt;
+          const label =
+            item.alt && item.alt !== "原帖配图" && item.alt !== "归档原图"
+              ? ` · ${item.alt}`
+              : "";
+          lbCounter.textContent = `${index + 1} / ${list.length}${label}`;
+          lbPrev.disabled = index <= 0;
+          lbNext.disabled = index >= list.length - 1;
+          lbStage.scrollTop = 0;
         }
 
         function openAt(clickedImg) {
-          const scope = clickedImg.closest(".tab-panel") || clickedImg.closest(".prose") || document;
+          const scope =
+            clickedImg.closest(".tab-panel") || clickedImg.closest(".prose") || document;
           const allImgs = Array.from(scope.querySelectorAll("img"));
           list = allImgs.map((el) => ({
             src: el.currentSrc || el.src,
@@ -137,13 +335,13 @@ const navItems = [
           }));
           index = Math.max(0, allImgs.indexOf(clickedImg));
           renderCurrent();
-          root.classList.add("is-open");
+          lbRoot.classList.add("is-open");
           document.body.style.overflow = "hidden";
         }
 
-        function close() {
-          root.classList.remove("is-open");
-          imgEl.src = "";
+        function closeLb() {
+          lbRoot.classList.remove("is-open");
+          lbImg.src = "";
           document.body.style.overflow = "";
         }
 
@@ -154,26 +352,26 @@ const navItems = [
           }
         });
 
-        prevBtn.addEventListener("click", () => {
+        lbPrev.addEventListener("click", () => {
           if (index > 0) {
             index -= 1;
             renderCurrent();
           }
         });
-        nextBtn.addEventListener("click", () => {
+        lbNext.addEventListener("click", () => {
           if (index < list.length - 1) {
             index += 1;
             renderCurrent();
           }
         });
-        closeBtn.addEventListener("click", close);
-        stage.addEventListener("click", (e) => {
-          if (e.target === stage) close();
+        lbClose.addEventListener("click", closeLb);
+        lbStage.addEventListener("click", (e) => {
+          if (e.target === lbStage) closeLb();
         });
 
         document.addEventListener("keydown", (e) => {
-          if (!root.classList.contains("is-open")) return;
-          if (e.key === "Escape") close();
+          if (!lbRoot.classList.contains("is-open")) return;
+          if (e.key === "Escape") closeLb();
           if (e.key === "ArrowLeft" && index > 0) {
             index -= 1;
             renderCurrent();
@@ -184,14 +382,14 @@ const navItems = [
           }
         });
 
-        stage.addEventListener(
+        lbStage.addEventListener(
           "touchstart",
           (e) => {
             touchStartX = e.changedTouches[0]?.clientX ?? 0;
           },
           { passive: true }
         );
-        stage.addEventListener(
+        lbStage.addEventListener(
           "touchend",
           (e) => {
             const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;

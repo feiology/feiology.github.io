@@ -1,114 +1,385 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { CATEGORY_LABELS, corpusSlugFromId, withBase } from "../../lib/archive";
+import {
+  CATEGORY_LABELS,
+  corpusSlugFromId,
+  loadMediaStats,
+  withBase,
+} from "../../lib/archive";
 
 const entries = (await getCollection("corpus")).sort((a, b) =>
   b.data.published_at.localeCompare(a.data.published_at)
 );
-const topics = (await getCollection("topics"))
-  .filter((t) => t.data.evidence_docs.length > 0)
-  .sort((a, b) => a.data.order - b.data.order);
+const topics = (await getCollection("topics")).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const mediaStats = loadMediaStats();
 
-const docToTopics = new Map<string, string[]>();
+interface LinkedTopicRef {
+  id: string;
+  order: number;
+  volume: number;
+  title: string;
+}
+
+const docToTopics = new Map<string, LinkedTopicRef[]>();
 for (const t of topics) {
   for (const code of t.data.evidence_docs) {
     const arr = docToTopics.get(code) || [];
-    arr.push(t.data.id);
+    arr.push({
+      id: t.data.id,
+      order: t.data.order,
+      volume: t.data.volume,
+      title: t.data.title,
+    });
     docToTopics.set(code, arr);
   }
+}
+
+const unassignedCount = entries.filter(
+  (e) => (docToTopics.get(e.data.doc_code) || []).length === 0
+).length;
+const citedCount = entries.length - unassignedCount;
+
+const categoryKeys = ["evidence", "discourse", "show_clip", "pr_watch"] as const;
+const categoryCounts: Record<string, number> = {};
+for (const key of categoryKeys) {
+  categoryCounts[key] = entries.filter((e) => e.data.category === key).length;
 }
 ---
 
 <BaseLayout title="证据档案库" activeNav="corpus">
-  <div class="eyebrow">ARCHIVE · {entries.length} DOCUMENTS</div>
-  <h1 class="page-title">证据档案库</h1>
-  <p class="page-lead">
-    经 A 级强脱敏清洗与本地原图防炸留存的一手讨论归档。可按所属专题筛选，或按关键词检索编号与标题。
-  </p>
+  <header class="func-head">
+    <div class="fh-left">
+      <div class="kicker-mono">
+        FEIOLOGY CORPUS · ANTI-CENSORSHIP EVIDENCE ARCHIVE
+      </div>
+      <h1 class="fh-title">证据档案库</h1>
+      <p class="fh-desc">
+        经 A 级强脱敏清洗与离线原图防炸留存的豆瓣小组一手讨论全库。支持按「待编入新帖」、分类、所属课程、关键词与多维指标排序检索，面向未来 500–1000+ 篇持续扩容设计。
+      </p>
+    </div>
 
-  <div class="filter-bar" role="group" aria-label="按所属专题筛选">
-    <button class="filter-pill is-active" type="button" data-topic="all">
-      全部档案 ({entries.length})
-    </button>
-    {
-      topics.map((t) => (
-        <button class="filter-pill" type="button" data-topic={t.data.id}>
-          专题 {String(t.data.order).padStart(2, "0")}：{t.data.id === "rurizhongtian" ? "如日中天" : t.data.title.slice(0, 10)} (
-          {t.data.evidence_docs.length})
-        </button>
-      ))
-    }
+    <div class="fh-stats" aria-label="档案库统计">
+      <div class="fhs-cell">
+        <span class="fhs-label">TOTAL ARCHIVED</span>
+        <span class="fhs-val">{entries.length}</span>
+      </div>
+      <div class="fhs-cell is-signal">
+        <span class="fhs-label">UNASSIGNED · 待编入新帖</span>
+        <span class="fhs-val">{unassignedCount}</span>
+      </div>
+      <div class="fhs-cell">
+        <span class="fhs-label">CITED IN HANDBOOK</span>
+        <span class="fhs-val">{citedCount}</span>
+      </div>
+      <div class="fhs-cell">
+        <span class="fhs-label">OFFLINE MEDIA</span>
+        <span class="fhs-val">{mediaStats.totalCount}</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="archive-toolbar" aria-label="档案库筛选与排序">
+    <div class="tb-row" role="group" aria-label="按编入状态与分类筛选">
+      <button class="f-btn is-active" type="button" data-filter="all">
+        全部 ({entries.length})
+      </button>
+      <button
+        class="f-btn is-new-filter"
+        type="button"
+        data-filter="unassigned"
+      >
+        ● 待编入新帖 ({unassignedCount})
+      </button>
+      {
+        categoryKeys.map((cat) => (
+          <button class="f-btn" type="button" data-filter={`cat:${cat}`}>
+            {CATEGORY_LABELS[cat]} ({categoryCounts[cat] || 0})
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="tb-row">
+      <input
+        id="corpus-filter-input"
+        class="arch-input"
+        type="search"
+        placeholder="筛选标题、标签或档案编号（如 507464478、雪山、二专）..."
+        aria-label="关键词筛选档案"
+      />
+
+      <div class="sort-controls">
+        <select
+          id="corpus-topic-select"
+          class="arch-select"
+          aria-label="按引用课程筛选"
+        >
+          <option value="all">引用课程：全部</option>
+          {
+            topics.map((t) => (
+              <option value={t.data.id}>
+                第 {String(t.data.order).padStart(2, "0")} 课（
+                {t.data.evidence_docs.length}）
+              </option>
+            ))
+          }
+        </select>
+
+        <select
+          id="corpus-sort-select"
+          class="arch-select"
+          aria-label="排序方式"
+        >
+          <option value="published">排序：发布时间（新→旧）</option>
+          <option value="likes">排序：点赞最高</option>
+          <option value="media">排序：原图最多</option>
+          <option value="archived">排序：归档最新</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <div class="arch-table-head" aria-hidden="true">
+    <span>DOC_CODE</span>
+    <span>档案标题与教材引用状态</span>
+    <span>分类</span>
+    <span>图证 / 评论</span>
+    <span>点赞</span>
+    <span style="text-align: right;">发布日期</span>
   </div>
 
-  <div style="margin-bottom: 18px;">
-    <input
-      id="corpus-filter-input"
-      class="clean-input"
-      type="search"
-      placeholder="筛选标题或档案编号（如 如日中天、507464478）..."
-      aria-label="筛选档案"
-    />
-  </div>
-
-  <div id="corpus-list" class="editorial-list">
+  <div id="corpus-list">
     {
       entries.map((entry) => {
         const slug = corpusSlugFromId(entry.id);
-        const linkedTopicIds = (docToTopics.get(entry.data.doc_code) || []).join(",");
+        const linkedTopics = docToTopics.get(entry.data.doc_code) || [];
+        const isUnassigned = linkedTopics.length === 0;
+        const likes = entry.data.metrics.like_count ?? 0;
+        const mediaCount = entry.data.media_hashes.length;
+        const commentCount = entry.data.metrics.archived_comments;
+
         return (
           <a
-            class="editorial-item"
+            class="arch-row"
             href={withBase(`/corpus/${slug}`)}
-            data-topics={linkedTopicIds}
+            data-category={entry.data.category}
+            data-unassigned={isUnassigned ? "1" : "0"}
+            data-topics={linkedTopics.map((t) => t.id).join(",")}
             data-search={`${entry.data.doc_code} ${entry.data.title} ${entry.data.tags.join(" ")}`.toLowerCase()}
+            data-published={entry.data.published_at}
+            data-archived={entry.data.archived_at}
+            data-likes={String(likes)}
+            data-media={String(mediaCount)}
           >
-            <h2 class="editorial-item-title">{entry.data.title}</h2>
-            <div class="meta-line">
-              <span>{entry.data.doc_code}</span>
-              <span class="meta-dot">
+            <span class="ar-code">{entry.data.doc_code}</span>
+
+            <div>
+              <div class="ar-title">{entry.data.title}</div>
+              <div class="ar-chips">
+                {isUnassigned ? (
+                  <span class="ref-chip is-new">待编入新帖</span>
+                ) : (
+                  linkedTopics.map((t) => (
+                    <span class={`ref-chip v${t.volume}`}>
+                      第 {String(t.order).padStart(2, "0")} 课引用
+                    </span>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div>
+              <span class={`cat-badge cat-${entry.data.category}`}>
                 {CATEGORY_LABELS[entry.data.category] || entry.data.category}
               </span>
-              <span class="meta-dot">{entry.data.published_at.slice(0, 10)}</span>
-              <span class="meta-dot">
-                {entry.data.media_hashes.length} 图 · {entry.data.metrics.archived_comments} 评
-              </span>
-              {entry.data.metrics.like_count !== undefined && (
-                <span class="meta-dot">{entry.data.metrics.like_count} 赞</span>
-              )}
             </div>
+
+            <span class="ar-mono">
+              {mediaCount} 图 · {commentCount} 评
+            </span>
+
+            <span class="ar-mono">{likes} 赞</span>
+
+            <span class="ar-date">{entry.data.published_at.slice(0, 10)}</span>
           </a>
         );
       })
     }
   </div>
 
+  <div
+    id="corpus-empty"
+    style="display:none; padding: 42px 46px; color: var(--ink-muted); font-size: 14.5px;"
+  >
+    没有符合当前筛选条件的归档案卷，请尝试放宽关键词或切换分类。
+  </div>
+
+  <nav class="arch-pager" id="corpus-pager" aria-label="档案列表分页">
+    <span id="pager-summary"></span>
+    <div class="pager-btns" id="pager-btns"></div>
+  </nav>
+
   <script is:inline>
     (() => {
-      const buttons = Array.from(document.querySelectorAll(".filter-pill[data-topic]"));
+      const PAGE_SIZE = 30;
+      const listEl = document.getElementById("corpus-list");
+      const emptyEl = document.getElementById("corpus-empty");
+      const pagerSummary = document.getElementById("pager-summary");
+      const pagerBtns = document.getElementById("pager-btns");
+      const filterBtns = Array.from(
+        document.querySelectorAll(".f-btn[data-filter]")
+      );
       const input = document.getElementById("corpus-filter-input");
-      const rows = Array.from(document.querySelectorAll("#corpus-list .editorial-item"));
-      let activeTopic = "all";
+      const topicSelect = document.getElementById("corpus-topic-select");
+      const sortSelect = document.getElementById("corpus-sort-select");
 
-      function applyFilter() {
-        const q = (input?.value || "").trim().toLowerCase();
-        for (const row of rows) {
-          const topicList = (row.getAttribute("data-topics") || "").split(",").filter(Boolean);
-          const hay = row.getAttribute("data-search") || "";
-          const matchTopic = activeTopic === "all" || topicList.includes(activeTopic);
-          const matchQ = !q || hay.includes(q);
-          row.style.display = matchTopic && matchQ ? "" : "none";
+      if (!listEl) return;
+      const allRows = Array.from(listEl.querySelectorAll(".arch-row"));
+
+      let activeFilter = "all";
+      let currentPage = 1;
+
+      const params = new URLSearchParams(window.location.search);
+      const urlFilter = params.get("filter");
+      if (urlFilter) {
+        const matchBtn = filterBtns.find(
+          (b) => b.getAttribute("data-filter") === urlFilter
+        );
+        if (matchBtn) {
+          activeFilter = urlFilter;
+          for (const b of filterBtns) {
+            b.classList.toggle("is-active", b === matchBtn);
+          }
         }
       }
 
-      for (const btn of buttons) {
-        btn.addEventListener("click", () => {
-          activeTopic = btn.getAttribute("data-topic") || "all";
-          for (const b of buttons) b.classList.toggle("is-active", b === btn);
-          applyFilter();
+      function sortRows(rows, mode) {
+        return rows.slice().sort((a, b) => {
+          if (mode === "likes") {
+            return (
+              Number(b.getAttribute("data-likes") || "0") -
+              Number(a.getAttribute("data-likes") || "0")
+            );
+          }
+          if (mode === "media") {
+            return (
+              Number(b.getAttribute("data-media") || "0") -
+              Number(a.getAttribute("data-media") || "0")
+            );
+          }
+          if (mode === "archived") {
+            return (b.getAttribute("data-archived") || "").localeCompare(
+              a.getAttribute("data-archived") || ""
+            );
+          }
+          return (b.getAttribute("data-published") || "").localeCompare(
+            a.getAttribute("data-published") || ""
+          );
         });
       }
-      input?.addEventListener("input", applyFilter);
+
+      function render(resetPage) {
+        if (resetPage) currentPage = 1;
+        const q = (input?.value || "").trim().toLowerCase();
+        const topicFilter = topicSelect?.value || "all";
+        const sortMode = sortSelect?.value || "published";
+
+        const matched = allRows.filter((row) => {
+          if (activeFilter === "unassigned") {
+            if (row.getAttribute("data-unassigned") !== "1") return false;
+          } else if (activeFilter.startsWith("cat:")) {
+            const cat = activeFilter.slice(4);
+            if (row.getAttribute("data-category") !== cat) return false;
+          }
+          if (topicFilter !== "all") {
+            const topicList = (row.getAttribute("data-topics") || "")
+              .split(",")
+              .filter(Boolean);
+            if (!topicList.includes(topicFilter)) return false;
+          }
+          if (q) {
+            const hay = row.getAttribute("data-search") || "";
+            const terms = q.split(/\s+/).filter(Boolean);
+            if (!terms.every((t) => hay.includes(t))) return false;
+          }
+          return true;
+        });
+
+        const sorted = sortRows(matched, sortMode);
+        const total = sorted.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * PAGE_SIZE;
+        const endIdx = Math.min(startIdx + PAGE_SIZE, total);
+        const pageRows = sorted.slice(startIdx, endIdx);
+        const pageSet = new Set(pageRows);
+
+        for (const row of allRows) {
+          if (!pageSet.has(row)) {
+            row.style.display = "none";
+          }
+        }
+        const frag = document.createDocumentFragment();
+        for (const row of pageRows) {
+          row.style.display = "";
+          frag.appendChild(row);
+        }
+        listEl.prepend(frag);
+
+        if (emptyEl) {
+          emptyEl.style.display = total === 0 ? "block" : "none";
+        }
+        if (pagerSummary) {
+          pagerSummary.textContent =
+            total === 0
+              ? "共 0 篇匹配档案"
+              : `显示第 ${startIdx + 1}–${endIdx} 篇 · 共 ${total} 篇匹配档案（第 ${currentPage}/${totalPages} 页）`;
+        }
+
+        if (pagerBtns) {
+          pagerBtns.innerHTML = "";
+          if (totalPages > 1) {
+            const addBtn = (label, page, disabled, isCur) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = `pg-btn${isCur ? " is-cur" : ""}`;
+              btn.textContent = label;
+              btn.disabled = disabled;
+              if (!disabled && !isCur) {
+                btn.addEventListener("click", () => {
+                  currentPage = page;
+                  render(false);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+              }
+              pagerBtns.appendChild(btn);
+            };
+
+            addBtn("← 上一页", currentPage - 1, currentPage <= 1, false);
+            for (let p = 1; p <= totalPages; p++) {
+              addBtn(String(p), p, false, p === currentPage);
+            }
+            addBtn("下一页 →", currentPage + 1, currentPage >= totalPages, false);
+          }
+        }
+      }
+
+      for (const btn of filterBtns) {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          for (const b of filterBtns) b.classList.toggle("is-active", b === btn);
+          render(true);
+        });
+      }
+      input?.addEventListener("input", () => render(true));
+      topicSelect?.addEventListener("change", () => render(true));
+      sortSelect?.addEventListener("change", () => render(true));
+
+      render(false);
     })();
   </script>
 </BaseLayout>

@@ -4,32 +4,83 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { GLOSSARY_KIND_LABELS, withBase } from "../../lib/archive";
 
 const entries = await getCollection("glossary");
+const kindKeys = ["rhetoric", "concept", "slang"] as const;
+const kindCounts: Record<string, number> = {};
+for (const k of kindKeys) {
+  kindCounts[k] = entries.filter((e) => e.data.kind === k).length;
+}
 ---
 
-<BaseLayout title="飞学词典" activeNav="glossary">
-  <div class="eyebrow">GLOSSARY · {entries.length} ENTRIES</div>
-  <h1 class="page-title">飞学词典</h1>
-  <p class="page-lead">
-    核心概念、话术范式与豆瓣小组常见代称释义，便于新读者顺畅阅读原始归档语料。
-  </p>
+<BaseLayout title="黑话词典" activeNav="glossary">
+  <header class="func-head is-single">
+    <div class="fh-left">
+      <div class="kicker-mono">GLOSSARY · {entries.length} TERMS</div>
+      <h1 class="fh-title">飞学黑话词典</h1>
+      <p class="fh-desc">
+        话术范式、高频学术概念与小组代称释义。每个词条都附有始见时间、常见别名及可溯源的一手档案编号。
+      </p>
+    </div>
+  </header>
 
-  <div class="editorial-list">
+  <section class="archive-toolbar" aria-label="词条类型筛选">
+    <div class="tb-row" role="group" aria-label="按词条类别筛选">
+      <button class="f-btn is-active" type="button" data-kind="all">
+        全部词条 ({entries.length})
+      </button>
+      {
+        kindKeys.map((k) => (
+          <button class="f-btn" type="button" data-kind={k}>
+            {GLOSSARY_KIND_LABELS[k]} ({kindCounts[k] || 0})
+          </button>
+        ))
+      }
+    </div>
+  </section>
+
+  <div id="glossary-grid" class="gloss-grid">
     {
       entries.map((entry) => (
-        <a class="editorial-item" href={withBase(`/glossary/${entry.data.id}`)}>
-          <h2 class="editorial-item-title">{entry.data.term}</h2>
-          <p class="editorial-item-desc">{entry.data.short_def}</p>
-          <div class="meta-line">
-            <span>{GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}</span>
+        <a
+          class="gloss-cell"
+          href={withBase(`/glossary/${entry.data.id}`)}
+          data-kind={entry.data.kind}
+        >
+          <div>
+            <div class="gloss-kind">
+              {GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}
+              {entry.data.first_seen ? ` · 始见 ${entry.data.first_seen}` : ""}
+            </div>
+            <h2 class="gloss-term">{entry.data.term}</h2>
+            <p class="gloss-def">{entry.data.short_def}</p>
+          </div>
+
+          <div class="gloss-foot">
             {entry.data.aliases.length > 0 && (
-              <span class="meta-dot">别名：{entry.data.aliases.join(" / ")}</span>
+              <span>别名：{entry.data.aliases.join(" / ")} · </span>
             )}
-            {entry.data.related_docs.length > 0 && (
-              <span class="meta-dot">{entry.data.related_docs.length} 篇关联档案</span>
-            )}
+            <span>{entry.data.related_docs.length} 篇关联档案 →</span>
           </div>
         </a>
       ))
     }
   </div>
+
+  <script is:inline>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll(".f-btn[data-kind]"));
+      const cards = Array.from(
+        document.querySelectorAll("#glossary-grid .gloss-cell")
+      );
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => {
+          const kind = btn.getAttribute("data-kind") || "all";
+          for (const b of buttons) b.classList.toggle("is-active", b === btn);
+          for (const card of cards) {
+            const k = card.getAttribute("data-kind") || "";
+            card.style.display = kind === "all" || k === kind ? "" : "none";
+          }
+        });
+      }
+    })();
+  </script>
 </BaseLayout>
