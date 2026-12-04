@@ -23,6 +23,9 @@ raw/
 # Local Media Staging & Converted Cache (Synced to Cloudflare R2 instead of Git)
 local-media/
 
+# Local Social Media Export Packs (Douban / XHS drafts & rendered cards)
+exports/
+
 # Build Outputs
 dist/
 site/dist/
