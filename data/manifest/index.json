@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-03T15:32:07+08:00",
+  "updated_at": "2026-12-07T10:00:49+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -612,6 +612,26 @@
       "last_archived_at": "2026-12-03T15:01:39+08:00",
       "capture_count": 1
     },
+    "douban_topic_507027651": {
+      "doc_code": "DOC-DB-507027651",
+      "file": "data/corpus/douban/2026-11/db-507027651.md",
+      "source_url": "https://www.douban.com/group/topic/507027651/",
+      "title": "飞学王道｜飞飞的💦军好像又下错了",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:44+08:00",
+      "last_archived_at": "2026-12-07T10:00:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507036518": {
+      "doc_code": "DOC-DB-507036518",
+      "file": "data/corpus/douban/2026-11/db-507036518.md",
+      "source_url": "https://www.douban.com/group/topic/507036518/",
+      "title": "飞飞水军又进错地方了，这次可以不给钱了",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:43+08:00",
+      "last_archived_at": "2026-12-07T10:00:43+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507036985": {
       "doc_code": "DOC-DB-507036985",
       "file": "data/corpus/douban/2026-11/db-507036985.md",
@@ -680,6 +700,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T15:17:08+08:00",
       "last_archived_at": "2026-12-03T15:17:08+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507069278": {
+      "doc_code": "DOC-DB-507069278",
+      "file": "data/corpus/douban/2026-11/db-507069278.md",
+      "source_url": "https://www.douban.com/group/topic/507069278/",
+      "title": "飞学王道｜飞飞水军又进错地方了 被那英粉丝发现后还把人家粉丝🍊了",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:43+08:00",
+      "last_archived_at": "2026-12-07T10:00:43+08:00",
       "capture_count": 1
     },
     "douban_topic_507085786": {
@@ -1082,6 +1112,16 @@
       "last_archived_at": "2026-12-03T14:58:28+08:00",
       "capture_count": 1
     },
+    "douban_topic_507313968": {
+      "doc_code": "DOC-DB-507313968",
+      "file": "data/corpus/douban/2026-12/db-507313968.md",
+      "source_url": "https://www.douban.com/group/topic/507313968/",
+      "title": "记录 | 真的很可怕，又扒了下话题主持，发现今晚看似站厉娜的热搜实际上也是由对方水军主导的",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:29+08:00",
+      "last_archived_at": "2026-12-07T10:00:29+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507394659": {
       "doc_code": "DOC-DB-507394659",
       "file": "data/corpus/douban/2026-12/db-507394659.md",
@@ -1110,6 +1150,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:58:17+08:00",
       "last_archived_at": "2026-12-03T14:58:17+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507448468": {
+      "doc_code": "DOC-DB-507448468",
+      "file": "data/corpus/douban/2026-12/db-507448468.md",
+      "source_url": "https://www.douban.com/group/topic/507448468/",
+      "title": "碟言碟语｜老飞的高质量氵军",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:41+08:00",
+      "last_archived_at": "2026-12-07T10:00:41+08:00",
       "capture_count": 1
     },
     "douban_topic_507450745": {
@@ -1250,6 +1300,56 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:57:31+08:00",
       "last_archived_at": "2026-12-03T14:57:31+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507577473": {
+      "doc_code": "DOC-DB-507577473",
+      "file": "data/corpus/douban/2026-12/db-507577473.md",
+      "source_url": "https://www.douban.com/group/topic/507577473/",
+      "title": "飞学王道｜继炸tag后，飞飞已经准备在小红书下水军。。",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:36+08:00",
+      "last_archived_at": "2026-12-07T10:00:36+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507655782": {
+      "doc_code": "DOC-DB-507655782",
+      "file": "data/corpus/douban/2026-12/db-507655782.md",
+      "source_url": "https://www.douban.com/group/topic/507655782/",
+      "title": "这是买的氵提前偷跑了吗",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:45+08:00",
+      "last_archived_at": "2026-12-07T10:00:45+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507811895": {
+      "doc_code": "DOC-DB-507811895",
+      "file": "data/corpus/douban/2026-12/db-507811895.md",
+      "source_url": "https://www.douban.com/group/topic/507811895/",
+      "title": "飞学王道｜笑死，这俩up合作留的手机号都是一样的",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:25+08:00",
+      "last_archived_at": "2026-12-07T10:00:25+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507875114": {
+      "doc_code": "DOC-DB-507875114",
+      "file": "data/corpus/douban/2026-12/db-507875114.md",
+      "source_url": "https://www.douban.com/group/topic/507875114/",
+      "title": "飞学王道｜（组外代发）｜浒飞热搜买的是不是太集中了",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:27+08:00",
+      "last_archived_at": "2026-12-07T10:00:27+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507909904": {
+      "doc_code": "DOC-DB-507909904",
+      "file": "data/corpus/douban/2026-12/db-507909904.md",
+      "source_url": "https://www.douban.com/group/topic/507909904/",
+      "title": "我好像被买水了💦",
+      "status": "active",
+      "first_archived_at": "2026-12-07T10:00:42+08:00",
+      "last_archived_at": "2026-12-07T10:00:42+08:00",
       "capture_count": 1
     }
   }

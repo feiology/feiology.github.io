@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         feiology 豆瓣小组一键归档
 // @namespace    https://feiology.org/
-// @version      0.2.1
-// @description  采集豆瓣小组帖子正文、签名原图、最赞/高赞评论及 ?author=1 楼主回应，支持小组/精华页低速批量归档至 feiology
+// @version      0.3.0
+// @description  采集豆瓣小组帖子正文、签名原图、最赞/高赞评论及 ?author=1 楼主回应，支持小组/精华/搜索结果页低速批量归档与暗语过滤至 feiology
 // @match        https://www.douban.com/group/topic/*
 // @match        https://www.douban.com/group/*
 // @grant        GM_xmlhttpRequest
@@ -45,6 +45,21 @@
     { value: "discourse", label: "飞学话术 (discourse)" },
     { value: "show_clip", label: "节目切片 (show_clip)" },
     { value: "pr_watch", label: "场外舆情 (pr_watch)" },
+  ];
+  const SLANG_FILTER_PRESETS = [
+    {
+      id: "water_pr",
+      label: "💧水军/公关",
+      category: "pr_watch",
+      query:
+        "水军|💦|💧|氵|买水|黑水|商剪|商稿|通稿|空瓶|控评|热搜|rs|脂粉|yxh|🍊|浒|偷跑|串错门|走错|捂嘴|炸tag|充人头|话题主持",
+    },
+    {
+      id: "law_docs",
+      label: "⚖️文书/法学",
+      category: "evidence",
+      query: "文书|判决|裁定|败诉|起诉|官司|法王|禁止反言|拖欠|水军费|尾款",
+    },
   ];
   const VALID_CATEGORY_SET = new Set(CATEGORY_OPTIONS.map((item) => item.value));
 
@@ -1852,6 +1867,10 @@
     return /^\/group\/topic\/\d+/.test(String(pathname || ""));
   }
 
+  function isGroupSearchPath(pathname) {
+    return /^\/group\/search\/?$/.test(String(pathname || ""));
+  }
+
   function isGroupListPath(pathname) {
     const match = String(pathname || "").match(
       /^\/group\/([^/]+)\/?(?:discussion\/?)?$/
@@ -1860,6 +1879,32 @@
       return false;
     }
     return !RESERVED_GROUP_SLUGS.has(match[1].toLowerCase());
+  }
+
+  function matchesRowFilter(row, queryStr, minReplies) {
+    const minReq = Number.isFinite(Number(minReplies))
+      ? Math.max(0, Number(minReplies))
+      : 0;
+    const replies = Number.isFinite(Number(row && row.replyCount))
+      ? Number(row.replyCount)
+      : 0;
+    if (replies < minReq) {
+      return false;
+    }
+
+    const rawQuery = cleanText(queryStr);
+    if (!rawQuery) {
+      return true;
+    }
+    const tokens = rawQuery
+      .split(/[|\s,，、]+/)
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean);
+    if (tokens.length === 0) {
+      return true;
+    }
+    const hay = cleanText(row && row.title).toLowerCase();
+    return tokens.some((token) => hay.includes(token));
   }
 
   function isNonContentGroupRow(title) {
@@ -1875,6 +1920,31 @@
     return false;
   }
 
+  function extractRowReplyCount(tr) {
+    if (!tr || typeof tr.querySelector !== "function") {
+      return 0;
+    }
+    const replyCell =
+      tr.querySelector("td.r-count") ||
+      tr.querySelector("td.td-reply") ||
+      tr.querySelector('td[nowrap="nowrap"]:nth-child(3)');
+    if (replyCell) {
+      const parsed = parseOptionalInt(cleanText(replyCell.textContent));
+      if (parsed !== undefined) {
+        return parsed;
+      }
+    }
+    const tds = tr.querySelectorAll("td");
+    for (const td of tds) {
+      const txt = cleanText(td.textContent);
+      const m = txt.match(/^(\d+)\s*回应$/);
+      if (m && m[1]) {
+        return Number.parseInt(m[1], 10);
+      }
+    }
+    return 0;
+  }
+
   function extractGroupListRows(doc) {
     if (!doc || typeof doc.querySelectorAll !== "function") {
       return [];
@@ -1887,6 +1957,7 @@
     for (const tr of trList) {
       const linkEl =
         tr.querySelector('td.title a[href*="/group/topic/"]') ||
+        tr.querySelector('td.td-subject a[href*="/group/topic/"]') ||
         tr.querySelector('a[href*="/group/topic/"]');
       if (!linkEl) {
         continue;
@@ -1910,6 +1981,7 @@
         `豆瓣帖子 ${topicId}`;
       const titleCellEl =
         tr.querySelector("td.title") ||
+        tr.querySelector("td.td-subject") ||
         (typeof linkEl.closest === "function" ? linkEl.closest("td") : null) ||
         linkEl.parentNode;
       const cellText = cleanText(titleCellEl ? titleCellEl.textContent : "");
@@ -1918,6 +1990,7 @@
         topicId,
         url: canonicalizeTopicUrl(rawHref, topicId),
         title,
+        replyCount: extractRowReplyCount(tr),
         isNonContent: isNonContentGroupRow(`${cellText} ${title}`),
         rowEl: tr,
         titleCellEl,
@@ -2253,6 +2326,14 @@
         "table.olt tr.feiology-row-selected td {",
         "  background-color: #f4f4f5 !important;",
         "}",
+        "table.olt tr.feiology-row-matched td {",
+        "  background-color: #fffce8 !important;",
+        "}",
+        "table.olt td.td-subject input.feiology-row-checkbox {",
+        "  display: inline-block !important;",
+        "  visibility: visible !important;",
+        "  opacity: 1 !important;",
+        "}",
       ].join("\n");
       (targetDoc.head || targetDoc.body).appendChild(styleEl);
     }
@@ -2314,7 +2395,13 @@
     );
 
     const header = targetDoc.createElement("div");
-    header.textContent = "feiology · 批量归档 v0.2.1";
+    const isSearchPage =
+      targetWin &&
+      targetWin.location &&
+      isGroupSearchPath(targetWin.location.pathname || "");
+    header.textContent = isSearchPage
+      ? "feiology · 批量归档 v0.3.0 (搜索页)"
+      : "feiology · 批量归档 v0.3.0";
     header.setAttribute(
       "style",
       "font-weight:600;font-size:13px;color:#111111;margin-bottom:4px;"
@@ -2328,6 +2415,77 @@
       "color:#71717a;font-size:11px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e4e4e7;"
     );
     panel.appendChild(summaryEl);
+
+    const filterBox = targetDoc.createElement("div");
+    filterBox.setAttribute(
+      "style",
+      "margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #e4e4e7;"
+    );
+
+    const filterInputRow = targetDoc.createElement("div");
+    filterInputRow.setAttribute(
+      "style",
+      "display:flex;gap:6px;margin-bottom:6px;"
+    );
+
+    const keywordInput = targetDoc.createElement("input");
+    keywordInput.id = "feiology-batch-keyword";
+    keywordInput.type = "text";
+    keywordInput.placeholder = "标题关键词/暗语（用 | 分隔）";
+    keywordInput.setAttribute("aria-label", "关键词或暗语过滤");
+    keywordInput.setAttribute(
+      "style",
+      "flex:1;min-width:0;padding:4px 6px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#111111;font-size:11px;"
+    );
+
+    const minRepliesInput = targetDoc.createElement("input");
+    minRepliesInput.id = "feiology-batch-min-replies";
+    minRepliesInput.type = "number";
+    minRepliesInput.min = "0";
+    minRepliesInput.value = "0";
+    minRepliesInput.title = "最低回应数";
+    minRepliesInput.setAttribute("aria-label", "最低回应数");
+    minRepliesInput.setAttribute(
+      "style",
+      "width:58px;box-sizing:border-box;padding:4px 6px;border:1px solid #d4d4d8;border-radius:4px;background:#ffffff;color:#111111;font-size:11px;"
+    );
+
+    filterInputRow.appendChild(keywordInput);
+    filterInputRow.appendChild(minRepliesInput);
+    filterBox.appendChild(filterInputRow);
+
+    const presetRow = targetDoc.createElement("div");
+    presetRow.setAttribute(
+      "style",
+      "display:flex;flex-wrap:wrap;gap:5px;"
+    );
+
+    const presetBtns = [];
+    for (const preset of SLANG_FILTER_PRESETS) {
+      const pBtn = targetDoc.createElement("button");
+      pBtn.type = "button";
+      pBtn.className = "feiology-preset-btn";
+      pBtn.setAttribute("data-preset-id", preset.id);
+      pBtn.textContent = preset.label;
+      pBtn.setAttribute(
+        "style",
+        "padding:3px 7px;border:1px solid #111111;border-radius:4px;background:#fffce8;color:#111111;font-size:11px;font-weight:500;cursor:pointer;"
+      );
+      presetRow.appendChild(pBtn);
+      presetBtns.push({ preset, btn: pBtn });
+    }
+
+    const selectMatchedBtn = targetDoc.createElement("button");
+    selectMatchedBtn.id = "feiology-select-matched-btn";
+    selectMatchedBtn.type = "button";
+    selectMatchedBtn.textContent = "勾选命中项";
+    selectMatchedBtn.setAttribute(
+      "style",
+      "margin-left:auto;padding:3px 8px;border:1px solid #111111;border-radius:4px;background:#111111;color:#ffffff;font-size:11px;font-weight:500;cursor:pointer;"
+    );
+    presetRow.appendChild(selectMatchedBtn);
+    filterBox.appendChild(presetRow);
+    panel.appendChild(filterBox);
 
     const quickRow = targetDoc.createElement("div");
     quickRow.setAttribute(
@@ -2515,6 +2673,65 @@
       }
     }
 
+    function applyFilterAndSelect(autoSelect) {
+      const q = keywordInput.value || "";
+      const minReplies = Math.max(
+        0,
+        Number.parseInt(minRepliesInput.value || "0", 10) || 0
+      );
+      const hasActiveFilter = Boolean(cleanText(q)) || minReplies > 0;
+      let matchedUnarchived = 0;
+
+      for (const ctrl of rowControls) {
+        const isMatched = matchesRowFilter(ctrl.row, q, minReplies);
+        const isUnarchivedContent =
+          !archivedIds.has(ctrl.row.topicId) && !ctrl.row.isNonContent;
+        if (ctrl.row.rowEl && ctrl.row.rowEl.classList) {
+          ctrl.row.rowEl.classList.toggle(
+            "feiology-row-matched",
+            hasActiveFilter && isMatched && isUnarchivedContent
+          );
+        }
+        if (autoSelect) {
+          const shouldSelect = isUnarchivedContent && isMatched;
+          ctrl.checkbox.checked = shouldSelect;
+          if (shouldSelect) {
+            matchedUnarchived += 1;
+          }
+        }
+      }
+      updateSummaryAndBadges();
+      if (autoSelect) {
+        setStatus(
+          `已按过滤条件勾选 ${matchedUnarchived} 篇未归档帖子（最低回应 ≥ ${minReplies}）`,
+          matchedUnarchived > 0 ? "success" : "info"
+        );
+      }
+    }
+
+    for (const item of presetBtns) {
+      item.btn.addEventListener("click", () => {
+        if (isRunning) {
+          return;
+        }
+        keywordInput.value = item.preset.query;
+        if (item.preset.category) {
+          catSelect.value = item.preset.category;
+        }
+        applyFilterAndSelect(true);
+      });
+    }
+
+    selectMatchedBtn.addEventListener("click", () => {
+      if (isRunning) {
+        return;
+      }
+      applyFilterAndSelect(true);
+    });
+
+    keywordInput.addEventListener("input", () => applyFilterAndSelect(false));
+    minRepliesInput.addEventListener("input", () => applyFilterAndSelect(false));
+
     selectUnarchivedBtn.addEventListener("click", () => {
       if (isRunning) {
         return;
@@ -2700,7 +2917,11 @@
       opts.pathname ||
       (targetWin && targetWin.location ? targetWin.location.pathname : "");
 
-    if (opts.mode === "batch" || (!opts.mode && isGroupListPath(pathname))) {
+    if (
+      opts.mode === "batch" ||
+      (!opts.mode &&
+        (isGroupListPath(pathname) || isGroupSearchPath(pathname)))
+    ) {
       return mountGroupBatchPanel(targetDoc, targetWin, opts);
     }
     if (opts.mode === "topic" || (!opts.mode && isTopicPath(pathname))) {
@@ -2741,8 +2962,11 @@
     buildRawJsonFilename,
     triggerRawJsonDownload,
     mountControlPanel,
+    SLANG_FILTER_PRESETS,
     isTopicPath,
     isGroupListPath,
+    isGroupSearchPath,
+    matchesRowFilter,
     isNonContentGroupRow,
     extractGroupListRows,
     fetchArchivedIds,
@@ -2766,7 +2990,8 @@
     typeof document !== "undefined" &&
     window.location &&
     (isTopicPath(window.location.pathname || "") ||
-      isGroupListPath(window.location.pathname || ""))
+      isGroupListPath(window.location.pathname || "") ||
+      isGroupSearchPath(window.location.pathname || ""))
   ) {
     bootstrap();
   }

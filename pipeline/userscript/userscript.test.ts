@@ -37,11 +37,18 @@ interface UserscriptApi {
   parseVoteCount: (rawText: string) => number;
   isTopicPath: (pathname: string) => boolean;
   isGroupListPath: (pathname: string) => boolean;
+  isGroupSearchPath: (pathname: string) => boolean;
+  matchesRowFilter: (
+    row: { title: string; replyCount?: number },
+    queryStr: string,
+    minReplies?: number
+  ) => boolean;
   isNonContentGroupRow: (title: string) => boolean;
   extractGroupListRows: (doc: Document) => Array<{
     topicId: string;
     url: string;
     title: string;
+    replyCount: number;
     isNonContent: boolean;
     rowEl: HTMLElement;
     titleCellEl: HTMLElement;
@@ -219,7 +226,7 @@ describe("douban-feiology.user.js", () => {
   it("contains complete Tampermonkey metadata block", () => {
     const source = fs.readFileSync(USERSCRIPT_PATH, "utf-8");
     expect(source).toContain("// ==UserScript==");
-    expect(source).toContain("// @version      0.2.1");
+    expect(source).toContain("// @version      0.3.0");
     expect(source).toContain("// @match        https://www.douban.com/group/topic/*");
     expect(source).toContain("// @match        https://www.douban.com/group/*");
     expect(source).toContain("// @grant        GM_xmlhttpRequest");
@@ -1549,5 +1556,107 @@ describe("douban-feiology.user.js", () => {
     expect(stopRes.succeeded).toHaveLength(1);
     expect(stopRes.stoppedByUser).toBe(true);
     expect(stopRes.abortedByCircuitBreaker).toBeNull();
+  });
+
+  it("supports Douban /group/search pages, reply counts, and slang preset filtering (v0.3.0)", () => {
+    const searchHtml = `
+      <!doctype html>
+      <html>
+        <body>
+          <table class="olt">
+            <tbody>
+              <tr class="pl">
+                <td class="td-subject">
+                  <a href="https://www.douban.com/group/topic/507875114/" title="飞学王道｜浒飞热搜买的是不是太集中了">飞学王道｜浒飞热搜买的是不是太集中了</a>
+                </td>
+                <td class="td-time">12-07 07:34</td>
+                <td class="td-reply"><span>129回应</span></td>
+              </tr>
+              <tr class="pl">
+                <td class="td-subject">
+                  <a href="https://www.douban.com/group/topic/507909904/" title="我好像被买水了💦">我好像被买水了💦</a>
+                </td>
+                <td class="td-time">12-06 18:43</td>
+                <td class="td-reply"><span>49回应</span></td>
+              </tr>
+              <tr class="pl">
+                <td class="td-subject">
+                  <a href="https://www.douban.com/group/topic/507109462/" title="💦帖被下了重新发一个">💦帖被下了重新发一个</a>
+                </td>
+                <td class="td-time">11-28 23:39</td>
+                <td class="td-reply"><span>70回应</span></td>
+              </tr>
+              <tr class="pl">
+                <td class="td-subject">
+                  <a href="https://www.douban.com/group/topic/507999001/" title="今天天气真好随便聊聊">今天天气真好随便聊聊</a>
+                </td>
+                <td class="td-time">12-07 08:00</td>
+                <td class="td-reply"><span>5回应</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </body>
+      </html>
+    `;
+
+    const { dom, api } = loadUserscriptInDom(
+      searchHtml,
+      "https://www.douban.com/group/search?cat=1013&group=766393&q=%E6%B0%B4%E5%86%9B"
+    );
+
+    expect(api.isGroupSearchPath("/group/search")).toBe(true);
+    expect(api.isGroupSearchPath("/group/search/")).toBe(true);
+    expect(api.isGroupSearchPath("/group/766393/")).toBe(false);
+
+    const rows = api.extractGroupListRows(dom.window.document);
+    expect(rows).toHaveLength(4);
+    expect(rows[0]?.replyCount).toBe(129);
+    expect(rows[1]?.replyCount).toBe(49);
+    expect(rows[3]?.replyCount).toBe(5);
+
+    expect(api.matchesRowFilter({ title: "我好像被买水了💦", replyCount: 49 }, "水军|💦|浒", 20)).toBe(true);
+    expect(api.matchesRowFilter({ title: "今天天气真好随便聊聊", replyCount: 5 }, "水军|💦|浒", 0)).toBe(false);
+    expect(api.matchesRowFilter({ title: "我好像被买水了💦", replyCount: 49 }, "水军|💦|浒", 60)).toBe(false);
+
+    const panel = api.bootstrap({
+      document: dom.window.document,
+      window: dom.window,
+      initialArchivedIds: ["507109462"],
+      skipInitialSync: true,
+    }) as HTMLElement;
+    expect(panel).not.toBeNull();
+    expect(panel.textContent).toContain("v0.3.0 (搜索页)");
+
+    // Click water_pr preset -> should select 507875114 & 507909904, skip already-archived 507109462 & unrelated 507999001
+    const waterPresetBtn = panel.querySelector(
+      '.feiology-preset-btn[data-preset-id="water_pr"]'
+    ) as HTMLButtonElement;
+    expect(waterPresetBtn).not.toBeNull();
+    waterPresetBtn.click();
+
+    const checkedIds = Array.from(
+      dom.window.document.querySelectorAll(".feiology-row-checkbox:checked")
+    ).map((el) => el.getAttribute("data-topic-id"));
+    expect(checkedIds).toEqual(["507875114", "507909904"]);
+
+    const catSelect = dom.window.document.getElementById(
+      "feiology-batch-category"
+    ) as HTMLSelectElement;
+    expect(catSelect.value).toBe("pr_watch");
+
+    // Apply min replies = 100 and re-click 勾选命中项 -> only 507875114 (129 replies) remains checked
+    const minRepliesInput = dom.window.document.getElementById(
+      "feiology-batch-min-replies"
+    ) as HTMLInputElement;
+    minRepliesInput.value = "100";
+    const selectMatchedBtn = dom.window.document.getElementById(
+      "feiology-select-matched-btn"
+    ) as HTMLButtonElement;
+    selectMatchedBtn.click();
+
+    const highReplyChecked = Array.from(
+      dom.window.document.querySelectorAll(".feiology-row-checkbox:checked")
+    ).map((el) => el.getAttribute("data-topic-id"));
+    expect(highReplyChecked).toEqual(["507875114"]);
   });
 });
