@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-07T10:00:49+08:00",
+  "updated_at": "2026-12-14T17:05:03+08:00",
   "assets": {
     "003445a94825.webp": {
       "sha256_12": "003445a94825",
@@ -31,6 +31,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:02+08:00"
     },
+    "01e04c15559c.webp": {
+      "sha256_12": "01e04c15559c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1304,
+      "bytes": 89682,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1215382030.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
+    "0218093807e4.webp": {
+      "sha256_12": "0218093807e4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 452,
+      "bytes": 14404,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1210320425.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
+    "02796171be26.webp": {
+      "sha256_12": "02796171be26",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1920,
+      "height": 1019,
+      "bytes": 279096,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532959.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
+    },
     "030007240a9a.webp": {
       "sha256_12": "030007240a9a",
       "ext": "webp",
@@ -59,6 +101,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:18+08:00"
     },
+    "0340373eca3b.webp": {
+      "sha256_12": "0340373eca3b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 935,
+      "height": 1683,
+      "bytes": 268680,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756961139.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
     "037e1432d274.webp": {
       "sha256_12": "037e1432d274",
       "ext": "webp",
@@ -72,6 +128,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
+    },
+    "0385e727cefc.webp": {
+      "sha256_12": "0385e727cefc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 17568,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1206538981.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
+    "03bbf59de233.webp": {
+      "sha256_12": "03bbf59de233",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1687,
+      "height": 1024,
+      "bytes": 146954,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532940.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "03dfc08de4d5.webp": {
+      "sha256_12": "03dfc08de4d5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 155,
+      "height": 155,
+      "bytes": 4918,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1067382355.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
     },
     "04625291626c.webp": {
       "sha256_12": "04625291626c",
@@ -128,6 +226,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:31+08:00"
+    },
+    "057164bf881a.webp": {
+      "sha256_12": "057164bf881a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 607,
+      "bytes": 75302,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217773448.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "0631142f23ad.webp": {
       "sha256_12": "0631142f23ad",
@@ -227,6 +339,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
     },
+    "083b88443c97.webp": {
+      "sha256_12": "083b88443c97",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 6976,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1006244914.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
     "08b4d3f39753.webp": {
       "sha256_12": "08b4d3f39753",
       "ext": "webp",
@@ -254,6 +380,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:38+08:00"
+    },
+    "08db1b9af857.webp": {
+      "sha256_12": "08db1b9af857",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 126,
+      "height": 116,
+      "bytes": 1562,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1073888744.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
+    },
+    "08e4d7e2b256.webp": {
+      "sha256_12": "08e4d7e2b256",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1077,
+      "bytes": 28406,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216644017.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
     },
     "08ed4072afea.webp": {
       "sha256_12": "08ed4072afea",
@@ -283,6 +437,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:30+08:00"
     },
+    "0a099fe82bd7.webp": {
+      "sha256_12": "0a099fe82bd7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 336,
+      "bytes": 20538,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207650480.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "0a8c9d856f04.webp": {
       "sha256_12": "0a8c9d856f04",
       "ext": "webp",
@@ -311,6 +479,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:19+08:00"
     },
+    "0b741f3665cf.webp": {
+      "sha256_12": "0b741f3665cf",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 597,
+      "bytes": 64734,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217583042.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "0baa459eb3dd.webp": {
+      "sha256_12": "0baa459eb3dd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1095,
+      "height": 1056,
+      "bytes": 93756,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756670171.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "0be2dd2c89e9.webp": {
+      "sha256_12": "0be2dd2c89e9",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 5718,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p967360492.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
     "0c0b9a764e79.webp": {
       "sha256_12": "0c0b9a764e79",
       "ext": "webp",
@@ -324,6 +534,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:46+08:00"
+    },
+    "0c9ed6c4e3a2.webp": {
+      "sha256_12": "0c9ed6c4e3a2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1850,
+      "bytes": 120100,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975167.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
     },
     "0d844132331e.webp": {
       "sha256_12": "0d844132331e",
@@ -339,6 +563,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:37:06+08:00"
     },
+    "0dbb1a972ce3.webp": {
+      "sha256_12": "0dbb1a972ce3",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 852,
+      "height": 926,
+      "bytes": 135336,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756903637.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
     "0dfa3262eec5.webp": {
       "sha256_12": "0dfa3262eec5",
       "ext": "webp",
@@ -353,6 +591,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:30:27+08:00"
     },
+    "0e149b8067d9.webp": {
+      "sha256_12": "0e149b8067d9",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 442,
+      "height": 332,
+      "bytes": 12052,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1205002044.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "0e268c85711e.webp": {
+      "sha256_12": "0e268c85711e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 336,
+      "bytes": 12000,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757204708.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
     "0e3309723387.webp": {
       "sha256_12": "0e3309723387",
       "ext": "webp",
@@ -366,6 +632,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:46+08:00"
+    },
+    "0e533c9b4a3b.webp": {
+      "sha256_12": "0e533c9b4a3b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 653,
+      "bytes": 19478,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1206541855.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
     },
     "0e5f2f3f3f50.webp": {
       "sha256_12": "0e5f2f3f3f50",
@@ -394,6 +674,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
+    },
+    "0f6e01861ccc.webp": {
+      "sha256_12": "0f6e01861ccc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 273,
+      "bytes": 13710,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757204714.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
     },
     "0fa7e282160d.webp": {
       "sha256_12": "0fa7e282160d",
@@ -437,6 +731,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:23+08:00"
     },
+    "1053b97fe24c.webp": {
+      "sha256_12": "1053b97fe24c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 9784,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1095515849.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
     "107150cccca4.gif": {
       "sha256_12": "107150cccca4",
       "ext": "gif",
@@ -450,6 +758,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:49+08:00"
+    },
+    "11b53ae764ea.webp": {
+      "sha256_12": "11b53ae764ea",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1470,
+      "height": 772,
+      "bytes": 94054,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755880790.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
     },
     "11d659acacd7.webp": {
       "sha256_12": "11d659acacd7",
@@ -465,6 +787,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
     },
+    "120a26d41268.webp": {
+      "sha256_12": "120a26d41268",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 572,
+      "bytes": 26740,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1209105992.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "125e6bfdfe99.webp": {
+      "sha256_12": "125e6bfdfe99",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 392,
+      "bytes": 11452,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1210498833.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "130d1cc4edd3.webp": {
       "sha256_12": "130d1cc4edd3",
       "ext": "webp",
@@ -478,6 +828,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:37+08:00"
+    },
+    "1314845406a5.webp": {
+      "sha256_12": "1314845406a5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1136,
+      "bytes": 87930,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1215228469.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
     },
     "1339d41b3e6a.webp": {
       "sha256_12": "1339d41b3e6a",
@@ -493,6 +857,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:21+08:00"
     },
+    "13525eba7957.webp": {
+      "sha256_12": "13525eba7957",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 164964,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975169.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
     "1389d21ea076.webp": {
       "sha256_12": "1389d21ea076",
       "ext": "webp",
@@ -507,6 +885,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:29+08:00"
     },
+    "13ea740d06c5.webp": {
+      "sha256_12": "13ea740d06c5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 238,
+      "bytes": 15382,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1216455272.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
     "13ed60911018.webp": {
       "sha256_12": "13ed60911018",
       "ext": "webp",
@@ -520,6 +912,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:40+08:00"
+    },
+    "1406cd935074.webp": {
+      "sha256_12": "1406cd935074",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 547,
+      "bytes": 6534,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p994864834.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "146bb7a9d8d1.webp": {
+      "sha256_12": "146bb7a9d8d1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 375,
+      "bytes": 18156,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1217601236.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
+    "14ca9ea6aa2c.webp": {
+      "sha256_12": "14ca9ea6aa2c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 62962,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443998.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
     },
     "15400fa688f1.webp": {
       "sha256_12": "15400fa688f1",
@@ -563,6 +997,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:18+08:00"
     },
+    "167c0578befb.webp": {
+      "sha256_12": "167c0578befb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1844,
+      "bytes": 123576,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975128.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
     "174db741cf5c.webp": {
       "sha256_12": "174db741cf5c",
       "ext": "webp",
@@ -577,6 +1025,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:43+08:00"
     },
+    "177460cf5a39.webp": {
+      "sha256_12": "177460cf5a39",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 5814,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1194984405.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "183d00e76e8a.webp": {
       "sha256_12": "183d00e76e8a",
       "ext": "webp",
@@ -590,6 +1052,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:26:55+08:00"
+    },
+    "1850bd6bab56.webp": {
+      "sha256_12": "1850bd6bab56",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 119118,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975146.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
+    "1889c698e756.webp": {
+      "sha256_12": "1889c698e756",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 960,
+      "height": 1830,
+      "bytes": 109766,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756903634.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
+    "188ffa210114.webp": {
+      "sha256_12": "188ffa210114",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1179,
+      "height": 872,
+      "bytes": 39046,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757048211.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "18e79e4a5820.webp": {
+      "sha256_12": "18e79e4a5820",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 26666,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1205822591.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
     },
     "18f8e37d558a.webp": {
       "sha256_12": "18f8e37d558a",
@@ -618,6 +1136,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:15:22+08:00"
+    },
+    "196d96ff7fee.webp": {
+      "sha256_12": "196d96ff7fee",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 899,
+      "height": 1920,
+      "bytes": 78934,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443955.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
     },
     "1996bcc7422a.webp": {
       "sha256_12": "1996bcc7422a",
@@ -661,6 +1193,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:30:36+08:00"
     },
+    "1a6dbd459593.webp": {
+      "sha256_12": "1a6dbd459593",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 265,
+      "bytes": 7932,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217264748.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
     "1aaff4b0f6c1.webp": {
       "sha256_12": "1aaff4b0f6c1",
       "ext": "webp",
@@ -703,6 +1249,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
     },
+    "1bfdf8f87465.webp": {
+      "sha256_12": "1bfdf8f87465",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 195,
+      "bytes": 14470,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1208419684.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
     "1c1aed8de2c4.webp": {
       "sha256_12": "1c1aed8de2c4",
       "ext": "webp",
@@ -716,6 +1276,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:42+08:00"
+    },
+    "1c85290a4004.webp": {
+      "sha256_12": "1c85290a4004",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1072,
+      "height": 362,
+      "bytes": 15172,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757204712.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
     },
     "1cc4d1e952d0.webp": {
       "sha256_12": "1cc4d1e952d0",
@@ -759,6 +1333,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:42+08:00"
     },
+    "1d187eff2061.webp": {
+      "sha256_12": "1d187eff2061",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 310,
+      "height": 274,
+      "bytes": 16990,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216455272.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
     "1d28c0168b9f.webp": {
       "sha256_12": "1d28c0168b9f",
       "ext": "webp",
@@ -773,6 +1361,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:28+08:00"
     },
+    "1d9132f7f1c0.webp": {
+      "sha256_12": "1d9132f7f1c0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 162504,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975118.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
     "1d9250f43094.webp": {
       "sha256_12": "1d9250f43094",
       "ext": "webp",
@@ -786,6 +1388,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:50+08:00"
+    },
+    "1ddebc79da1e.webp": {
+      "sha256_12": "1ddebc79da1e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 67590,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443971.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "1e0273807347.webp": {
+      "sha256_12": "1e0273807347",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 3892,
+      "bytes": 396836,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756892880.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
+    },
+    "1e37e4ff9bf3.webp": {
+      "sha256_12": "1e37e4ff9bf3",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 155,
+      "height": 170,
+      "bytes": 3206,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1141533300.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "1e89ca1c2547.webp": {
+      "sha256_12": "1e89ca1c2547",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 813,
+      "height": 1920,
+      "bytes": 147486,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755754130.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
     },
     "1e8c01606bfa.webp": {
       "sha256_12": "1e8c01606bfa",
@@ -815,6 +1473,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:10+08:00"
     },
+    "1f73ce5cce0c.webp": {
+      "sha256_12": "1f73ce5cce0c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 10966,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p987604951.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "1fc1f7bbd22b.webp": {
+      "sha256_12": "1fc1f7bbd22b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 299,
+      "bytes": 5022,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1196086466.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "201b38e853b1.webp": {
       "sha256_12": "201b38e853b1",
       "ext": "webp",
@@ -842,6 +1528,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:02:53+08:00"
+    },
+    "208d1592c6d5.webp": {
+      "sha256_12": "208d1592c6d5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 496,
+      "height": 3000,
+      "bytes": 192168,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756794707.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "215192181971.webp": {
+      "sha256_12": "215192181971",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 221,
+      "bytes": 27922,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1214925683.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "218195d07019.webp": {
+      "sha256_12": "218195d07019",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 344,
+      "bytes": 17360,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217642526.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "218daf57e496.webp": {
+      "sha256_12": "218daf57e496",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 496,
+      "height": 3000,
+      "bytes": 177428,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217419254.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
     },
     "219a68a42cfc.webp": {
       "sha256_12": "219a68a42cfc",
@@ -871,6 +1613,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:44+08:00"
     },
+    "22f7ef36ee44.webp": {
+      "sha256_12": "22f7ef36ee44",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1610,
+      "height": 1024,
+      "bytes": 121180,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532947.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "2367a5637934.webp": {
+      "sha256_12": "2367a5637934",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 19318,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1200043999.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "240ac633c172.webp": {
       "sha256_12": "240ac633c172",
       "ext": "webp",
@@ -884,6 +1654,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:23+08:00"
+    },
+    "24131172d215.webp": {
+      "sha256_12": "24131172d215",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 578,
+      "bytes": 10312,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p965340018.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "24cd6d5fdc59.webp": {
+      "sha256_12": "24cd6d5fdc59",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1310,
+      "height": 1080,
+      "bytes": 142222,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975153.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
     },
     "253d4c2a8ce4.webp": {
       "sha256_12": "253d4c2a8ce4",
@@ -927,6 +1725,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
     },
+    "26233cc1f496.webp": {
+      "sha256_12": "26233cc1f496",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 771,
+      "bytes": 40562,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216653448.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "267e9b6eeb3d.webp": {
       "sha256_12": "267e9b6eeb3d",
       "ext": "webp",
@@ -940,6 +1752,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
+    },
+    "26ae5468816a.webp": {
+      "sha256_12": "26ae5468816a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 18436,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756670352.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "2757e18f6c65.webp": {
+      "sha256_12": "2757e18f6c65",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1048,
+      "bytes": 41454,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217752400.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "2783bd0f0d5f.webp": {
       "sha256_12": "2783bd0f0d5f",
@@ -997,6 +1837,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:10+08:00"
     },
+    "281980d96f1e.webp": {
+      "sha256_12": "281980d96f1e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 370,
+      "bytes": 42738,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217771559.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
     "281ad6b680b6.webp": {
       "sha256_12": "281ad6b680b6",
       "ext": "webp",
@@ -1010,6 +1864,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:51+08:00"
+    },
+    "29494c46e279.webp": {
+      "sha256_12": "29494c46e279",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 497,
+      "height": 482,
+      "bytes": 9546,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207143292.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
     },
     "29815a1a56ef.webp": {
       "sha256_12": "29815a1a56ef",
@@ -1081,6 +1949,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:30:36+08:00"
     },
+    "2b105d11f0d4.webp": {
+      "sha256_12": "2b105d11f0d4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 265,
+      "bytes": 9300,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217263620.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
     "2cbb42fb773c.webp": {
       "sha256_12": "2cbb42fb773c",
       "ext": "webp",
@@ -1094,6 +1976,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:38+08:00"
+    },
+    "2d19dbea6102.webp": {
+      "sha256_12": "2d19dbea6102",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 701,
+      "height": 1009,
+      "bytes": 106228,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756903639.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
+    "2d3e3ee1ce68.webp": {
+      "sha256_12": "2d3e3ee1ce68",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 516,
+      "bytes": 11814,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1203799056.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
+    "2d3ffaa06d5b.webp": {
+      "sha256_12": "2d3ffaa06d5b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 690,
+      "bytes": 43710,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1214929228.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
     },
     "2d6cda6beec5.webp": {
       "sha256_12": "2d6cda6beec5",
@@ -1109,6 +2033,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:02+08:00"
     },
+    "2e03f566b1dc.webp": {
+      "sha256_12": "2e03f566b1dc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 884,
+      "height": 1516,
+      "bytes": 101898,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755754132.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
+    "2e713a0c45eb.webp": {
+      "sha256_12": "2e713a0c45eb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1375,
+      "height": 605,
+      "bytes": 47050,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p755880783.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
+    "2e81d8a52051.webp": {
+      "sha256_12": "2e81d8a52051",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 13846,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1049230897.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
     "2e98ba618945.webp": {
       "sha256_12": "2e98ba618945",
       "ext": "webp",
@@ -1122,6 +2088,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
+    },
+    "2ecf377317cd.webp": {
+      "sha256_12": "2ecf377317cd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 126040,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975112.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "2f689d2f063a.webp": {
+      "sha256_12": "2f689d2f063a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1319,
+      "bytes": 49260,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1215747045.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:02+08:00"
+    },
+    "2f779b25126b.webp": {
+      "sha256_12": "2f779b25126b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1047,
+      "height": 1920,
+      "bytes": 56482,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443970.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
     },
     "2fb531dfff85.webp": {
       "sha256_12": "2fb531dfff85",
@@ -1150,6 +2158,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:05+08:00"
+    },
+    "2fc296be4990.webp": {
+      "sha256_12": "2fc296be4990",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 17620,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p965472284.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "2fdcc4d0f3ff.webp": {
       "sha256_12": "2fdcc4d0f3ff",
@@ -1193,6 +2215,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
     },
+    "300c236df2ec.webp": {
+      "sha256_12": "300c236df2ec",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 234,
+      "height": 234,
+      "bytes": 5730,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1200509600.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "309d354b397d.webp": {
       "sha256_12": "309d354b397d",
       "ext": "webp",
@@ -1206,6 +2242,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:10+08:00"
+    },
+    "30c34c50e357.webp": {
+      "sha256_12": "30c34c50e357",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 219,
+      "bytes": 10000,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1209655285.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
+    "30c6cfedcc2a.webp": {
+      "sha256_12": "30c6cfedcc2a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 566,
+      "bytes": 23598,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207372202.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "30e6b218d403.webp": {
+      "sha256_12": "30e6b218d403",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 784,
+      "height": 1048,
+      "bytes": 119246,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755256326.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
     },
     "30f60a25dab0.webp": {
       "sha256_12": "30f60a25dab0",
@@ -1249,6 +2327,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:28+08:00"
     },
+    "310e83577a44.webp": {
+      "sha256_12": "310e83577a44",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1775,
+      "bytes": 105536,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757048214.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "31ec9287ce00.webp": {
+      "sha256_12": "31ec9287ce00",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 310,
+      "bytes": 16142,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1214929228.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "321d6cd3a5b7.webp": {
+      "sha256_12": "321d6cd3a5b7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 8624,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1173238414.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "323958ae971c.webp": {
       "sha256_12": "323958ae971c",
       "ext": "webp",
@@ -1277,6 +2397,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:28+08:00"
     },
+    "32b0c2cf5096.webp": {
+      "sha256_12": "32b0c2cf5096",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 150,
+      "height": 150,
+      "bytes": 4850,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p982521283.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "3332b75b58a2.webp": {
       "sha256_12": "3332b75b58a2",
       "ext": "webp",
@@ -1290,6 +2424,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:59+08:00"
+    },
+    "341213af1eb5.webp": {
+      "sha256_12": "341213af1eb5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 271,
+      "bytes": 6128,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1112816970.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
     },
     "34521901e6c0.webp": {
       "sha256_12": "34521901e6c0",
@@ -1305,6 +2453,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:00+08:00"
     },
+    "346b835980c8.webp": {
+      "sha256_12": "346b835980c8",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 899,
+      "height": 1920,
+      "bytes": 80728,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443992.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
     "34ad73019801.webp": {
       "sha256_12": "34ad73019801",
       "ext": "webp",
@@ -1318,6 +2480,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
+    },
+    "34b7ad80bdfd.webp": {
+      "sha256_12": "34b7ad80bdfd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 269,
+      "bytes": 3696,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p975729294.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "34c245d8f999.webp": {
+      "sha256_12": "34c245d8f999",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 144750,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756892878.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
     },
     "34fd105944a6.webp": {
       "sha256_12": "34fd105944a6",
@@ -1375,6 +2565,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:37:15+08:00"
     },
+    "352e6ef6cd09.webp": {
+      "sha256_12": "352e6ef6cd09",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 834,
+      "height": 1920,
+      "bytes": 260156,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756532944.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "356b7dc24f54.webp": {
+      "sha256_12": "356b7dc24f54",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 690,
+      "bytes": 39552,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207251788.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "35d076cea328.webp": {
+      "sha256_12": "35d076cea328",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1864,
+      "bytes": 165606,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975122.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "360e2f9038e6.webp": {
+      "sha256_12": "360e2f9038e6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 51560,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443985.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
     "362882629812.webp": {
       "sha256_12": "362882629812",
       "ext": "webp",
@@ -1431,6 +2677,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
     },
+    "37904bdbb250.webp": {
+      "sha256_12": "37904bdbb250",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1861,
+      "bytes": 167312,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975143.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
     "37aec8f4a244.webp": {
       "sha256_12": "37aec8f4a244",
       "ext": "webp",
@@ -1458,6 +2718,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
+    },
+    "38abb7808c1a.webp": {
+      "sha256_12": "38abb7808c1a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 11874,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1205987564.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "38c125b4b0a4.webp": {
+      "sha256_12": "38c125b4b0a4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 635,
+      "bytes": 17664,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1210061832.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
+    "38c2f0a5531e.webp": {
+      "sha256_12": "38c2f0a5531e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1149,
+      "height": 1080,
+      "bytes": 166098,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975149.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
     },
     "3983eb198f28.webp": {
       "sha256_12": "3983eb198f28",
@@ -1487,6 +2789,118 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:37+08:00"
     },
+    "39defdf32077.webp": {
+      "sha256_12": "39defdf32077",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 929,
+      "height": 4096,
+      "bytes": 269904,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756903635.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
+    "3a44008214f2.webp": {
+      "sha256_12": "3a44008214f2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 996,
+      "height": 1920,
+      "bytes": 166300,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975147.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "3a596f2fceb9.webp": {
+      "sha256_12": "3a596f2fceb9",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 604,
+      "bytes": 8500,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1211482738.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "3aaa32933388.webp": {
+      "sha256_12": "3aaa32933388",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 175678,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975152.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "3af266551cc0.webp": {
+      "sha256_12": "3af266551cc0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 340,
+      "height": 319,
+      "bytes": 4804,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1040238230.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "3b01d48c77ba.webp": {
+      "sha256_12": "3b01d48c77ba",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1074,
+      "height": 192,
+      "bytes": 7090,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757204709.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "3b26c2e2c7a8.webp": {
+      "sha256_12": "3b26c2e2c7a8",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 452,
+      "height": 3000,
+      "bytes": 50618,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1213299118.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "3b271a4f23eb.webp": {
+      "sha256_12": "3b271a4f23eb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1066,
+      "bytes": 112960,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1215228411.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
     "3b43199baea9.webp": {
       "sha256_12": "3b43199baea9",
       "ext": "webp",
@@ -1514,6 +2928,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
+    },
+    "3c40798db29a.webp": {
+      "sha256_12": "3c40798db29a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1802,
+      "bytes": 176808,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975158.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
     },
     "3c456c09f28c.webp": {
       "sha256_12": "3c456c09f28c",
@@ -1571,6 +2999,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:42+08:00"
     },
+    "3da7fb004ec1.webp": {
+      "sha256_12": "3da7fb004ec1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 2139,
+      "bytes": 114928,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217419427.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "3df4d1f31c45.webp": {
+      "sha256_12": "3df4d1f31c45",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 140066,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975163.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "3e3e0c137b38.webp": {
+      "sha256_12": "3e3e0c137b38",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 924,
+      "bytes": 174136,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532938.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
+    },
     "3e4b0c410ed9.webp": {
       "sha256_12": "3e4b0c410ed9",
       "ext": "webp",
@@ -1627,6 +3097,76 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:07+08:00"
     },
+    "3eb2240fd111.webp": {
+      "sha256_12": "3eb2240fd111",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 154,
+      "bytes": 6352,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1217642526.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "3ed8a38c3d9f.webp": {
+      "sha256_12": "3ed8a38c3d9f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 12624,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1194984405.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
+    "3f774510231a.webp": {
+      "sha256_12": "3f774510231a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1136,
+      "bytes": 55402,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217765063.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
+    "3fbda63bba66.webp": {
+      "sha256_12": "3fbda63bba66",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1731,
+      "bytes": 74440,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757048210.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "3ffd154f5a83.webp": {
+      "sha256_12": "3ffd154f5a83",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 471,
+      "bytes": 12302,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1215763602.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
     "40844ab3d5c5.webp": {
       "sha256_12": "40844ab3d5c5",
       "ext": "webp",
@@ -1669,6 +3209,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:12+08:00"
     },
+    "415f6c777904.webp": {
+      "sha256_12": "415f6c777904",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1733,
+      "bytes": 182698,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p755533554.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
     "41d6c5f28739.webp": {
       "sha256_12": "41d6c5f28739",
       "ext": "webp",
@@ -1682,6 +3236,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:57:49+08:00"
+    },
+    "440b40b290b7.webp": {
+      "sha256_12": "440b40b290b7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 736,
+      "height": 2938,
+      "bytes": 248128,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190776.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
     },
     "44f0a5e87e79.webp": {
       "sha256_12": "44f0a5e87e79",
@@ -1697,6 +3265,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
     },
+    "45282d95fdb0.webp": {
+      "sha256_12": "45282d95fdb0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 3728,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1161220943.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "4591ad108ed4.webp": {
+      "sha256_12": "4591ad108ed4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1123,
+      "height": 432,
+      "bytes": 23556,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755755416.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
+    "45bfacb720c9.webp": {
+      "sha256_12": "45bfacb720c9",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 238,
+      "bytes": 13172,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1217679779.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "468c13c12d9a.webp": {
+      "sha256_12": "468c13c12d9a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 896,
+      "height": 1304,
+      "bytes": 172152,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756803059.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
     "46a95524a313.webp": {
       "sha256_12": "46a95524a313",
       "ext": "webp",
@@ -1710,6 +3334,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:12+08:00"
+    },
+    "4706912fed1d.webp": {
+      "sha256_12": "4706912fed1d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 825,
+      "height": 1920,
+      "bytes": 74956,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532956.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
     },
     "474a9e244aae.webp": {
       "sha256_12": "474a9e244aae",
@@ -1753,6 +3391,76 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:25+08:00"
     },
+    "481d7aef0953.webp": {
+      "sha256_12": "481d7aef0953",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1592,
+      "bytes": 111894,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532950.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
+    },
+    "489328a6b2e1.webp": {
+      "sha256_12": "489328a6b2e1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 251,
+      "bytes": 15258,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1217576837.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "4893f4b36040.webp": {
+      "sha256_12": "4893f4b36040",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 400,
+      "bytes": 99558,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756821505.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
+    "48ebb0a9fd07.webp": {
+      "sha256_12": "48ebb0a9fd07",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 590,
+      "bytes": 12214,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1076013933.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
+    "48f98e54ee40.webp": {
+      "sha256_12": "48f98e54ee40",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 299,
+      "bytes": 6406,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1196086537.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "48fca814e63a.webp": {
       "sha256_12": "48fca814e63a",
       "ext": "webp",
@@ -1766,6 +3474,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:10+08:00"
+    },
+    "492c17bd1bbd.webp": {
+      "sha256_12": "492c17bd1bbd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 212,
+      "height": 212,
+      "bytes": 5768,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1053265866.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "4958414cd4ff.webp": {
       "sha256_12": "4958414cd4ff",
@@ -1823,6 +3545,76 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:39+08:00"
     },
+    "49ff84fa6246.webp": {
+      "sha256_12": "49ff84fa6246",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 207,
+      "bytes": 16102,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1217663588.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
+    "4a035a33be5f.webp": {
+      "sha256_12": "4a035a33be5f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 19564,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1201820297.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "4a3ccc54c510.webp": {
+      "sha256_12": "4a3ccc54c510",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 95236,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975119.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "4a79513232d1.webp": {
+      "sha256_12": "4a79513232d1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 151,
+      "bytes": 7848,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1207650480.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "4abac976b997.webp": {
+      "sha256_12": "4abac976b997",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 4194,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p977821094.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
     "4b3fc60445f9.webp": {
       "sha256_12": "4b3fc60445f9",
       "ext": "webp",
@@ -1837,6 +3629,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:37:06+08:00"
     },
+    "4c2b17cd890a.webp": {
+      "sha256_12": "4c2b17cd890a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1312,
+      "bytes": 47342,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244180.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "4c848ec862fa.webp": {
       "sha256_12": "4c848ec862fa",
       "ext": "webp",
@@ -1850,6 +3656,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:59:35+08:00"
+    },
+    "4caa27b17d95.webp": {
+      "sha256_12": "4caa27b17d95",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 536,
+      "bytes": 13302,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757258001.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
     },
     "4caeb4d680c1.webp": {
       "sha256_12": "4caeb4d680c1",
@@ -1906,6 +3726,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:37+08:00"
+    },
+    "4eb4f50bb4c6.webp": {
+      "sha256_12": "4eb4f50bb4c6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1298,
+      "bytes": 25688,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216654419.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
+    "4ebf1a8f5923.webp": {
+      "sha256_12": "4ebf1a8f5923",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1324,
+      "bytes": 61918,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975135.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
     },
     "4ed4e89e6c56.webp": {
       "sha256_12": "4ed4e89e6c56",
@@ -2006,6 +3854,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:43+08:00"
     },
+    "522896100746.webp": {
+      "sha256_12": "522896100746",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1596,
+      "bytes": 124198,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756875366.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
     "522d01b012c9.webp": {
       "sha256_12": "522d01b012c9",
       "ext": "webp",
@@ -2048,6 +3910,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:43+08:00"
     },
+    "53c5334b40a4.webp": {
+      "sha256_12": "53c5334b40a4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 3176,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/s/public/p1182222671.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
     "54405a3c6acc.webp": {
       "sha256_12": "54405a3c6acc",
       "ext": "webp",
@@ -2062,6 +3938,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:20:20+08:00"
     },
+    "544245a2378f.webp": {
+      "sha256_12": "544245a2378f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 30816,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1205774795.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
     "54b986868a60.webp": {
       "sha256_12": "54b986868a60",
       "ext": "webp",
@@ -2075,6 +3965,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
+    },
+    "54d1d7413adc.webp": {
+      "sha256_12": "54d1d7413adc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1470,
+      "bytes": 44194,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217419169.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
     },
     "54f264f3f3bf.webp": {
       "sha256_12": "54f264f3f3bf",
@@ -2103,6 +4007,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
+    },
+    "553969a56b2d.webp": {
+      "sha256_12": "553969a56b2d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 530,
+      "height": 604,
+      "bytes": 16660,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1204900730.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "5672398411da.webp": {
+      "sha256_12": "5672398411da",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1259,
+      "bytes": 127526,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p755256323.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
     },
     "568ab611ad78.webp": {
       "sha256_12": "568ab611ad78",
@@ -2160,6 +4092,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:02+08:00"
     },
+    "578b8490ebe1.webp": {
+      "sha256_12": "578b8490ebe1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 630,
+      "bytes": 35566,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217654624.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
     "57921c7d3eff.webp": {
       "sha256_12": "57921c7d3eff",
       "ext": "webp",
@@ -2215,6 +4161,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:00+08:00"
+    },
+    "5862414ccb82.webp": {
+      "sha256_12": "5862414ccb82",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 490,
+      "bytes": 18492,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1216491988.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
     },
     "589599d6f3fc.webp": {
       "sha256_12": "589599d6f3fc",
@@ -2272,6 +4232,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:00+08:00"
     },
+    "5aaacc138686.webp": {
+      "sha256_12": "5aaacc138686",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 597,
+      "height": 594,
+      "bytes": 7662,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1155809664.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
+    "5ab827289e5f.webp": {
+      "sha256_12": "5ab827289e5f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 422,
+      "bytes": 10004,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757257993.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
     "5ae4fa51a78d.webp": {
       "sha256_12": "5ae4fa51a78d",
       "ext": "webp",
@@ -2300,6 +4288,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:21+08:00"
     },
+    "5c26e7b2f83d.webp": {
+      "sha256_12": "5c26e7b2f83d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 749,
+      "bytes": 46592,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207372088.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "5c405e29ce63.webp": {
+      "sha256_12": "5c405e29ce63",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 816,
+      "height": 2385,
+      "bytes": 247786,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532939.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
     "5c4437a410fa.webp": {
       "sha256_12": "5c4437a410fa",
       "ext": "webp",
@@ -2313,6 +4329,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
+    },
+    "5c4ed2e2ce93.webp": {
+      "sha256_12": "5c4ed2e2ce93",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 28772,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1216649081.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
+    "5cebf45451ca.webp": {
+      "sha256_12": "5cebf45451ca",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 152882,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975126.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
     },
     "5d71e0e3836a.webp": {
       "sha256_12": "5d71e0e3836a",
@@ -2341,6 +4385,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:24+08:00"
+    },
+    "5d7e14cd45f2.webp": {
+      "sha256_12": "5d7e14cd45f2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 311,
+      "bytes": 32648,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1209692769.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
+    "5d84d9a5e057.webp": {
+      "sha256_12": "5d84d9a5e057",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 736,
+      "height": 2348,
+      "bytes": 183658,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757190775.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
+    "5d85f0326f8d.webp": {
+      "sha256_12": "5d85f0326f8d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 828,
+      "height": 1650,
+      "bytes": 165840,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756070254.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "5d86920b6e26.webp": {
       "sha256_12": "5d86920b6e26",
@@ -2383,6 +4469,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
+    },
+    "5eb495c1b673.webp": {
+      "sha256_12": "5eb495c1b673",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 252,
+      "bytes": 15258,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244182.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
     },
     "5ec00e95b25b.webp": {
       "sha256_12": "5ec00e95b25b",
@@ -2440,6 +4540,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
     },
+    "601036c6dd12.webp": {
+      "sha256_12": "601036c6dd12",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 582,
+      "bytes": 11830,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1016594366.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
+    "601d9271ffd7.webp": {
+      "sha256_12": "601d9271ffd7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 550,
+      "bytes": 24446,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1215748595.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
+    },
     "60c96359a455.webp": {
       "sha256_12": "60c96359a455",
       "ext": "webp",
@@ -2468,6 +4596,104 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:02+08:00"
     },
+    "613d1e8ce1e6.webp": {
+      "sha256_12": "613d1e8ce1e6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 140,
+      "height": 140,
+      "bytes": 2408,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1161761988.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "621873f61982.webp": {
+      "sha256_12": "621873f61982",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 283,
+      "bytes": 11296,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1217654624.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "62939a471e6c.webp": {
+      "sha256_12": "62939a471e6c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 6400,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1103529130.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "639d124ef548.webp": {
+      "sha256_12": "639d124ef548",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 378,
+      "height": 352,
+      "bytes": 6182,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p998215289.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "64be8cff3fc0.webp": {
+      "sha256_12": "64be8cff3fc0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 325,
+      "height": 50,
+      "bytes": 1194,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1213297701.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "6503e44062c1.webp": {
+      "sha256_12": "6503e44062c1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 558,
+      "bytes": 51356,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217576837.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "655f0b2ee7e3.webp": {
+      "sha256_12": "655f0b2ee7e3",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 262,
+      "bytes": 10312,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1013693470.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
     "663d12b23b18.webp": {
       "sha256_12": "663d12b23b18",
       "ext": "webp",
@@ -2481,6 +4707,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:20:31+08:00"
+    },
+    "6648570d24ad.webp": {
+      "sha256_12": "6648570d24ad",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 592,
+      "bytes": 11528,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1048813798.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
     },
     "66bd0a3d3a46.webp": {
       "sha256_12": "66bd0a3d3a46",
@@ -2524,6 +4764,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
     },
+    "674d57b88237.webp": {
+      "sha256_12": "674d57b88237",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 530,
+      "bytes": 35364,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757257998.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:04+08:00"
+    },
+    "681e4355ded7.webp": {
+      "sha256_12": "681e4355ded7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 133488,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975154.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
     "68b4ae65815b.webp": {
       "sha256_12": "68b4ae65815b",
       "ext": "webp",
@@ -2565,6 +4833,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
+    },
+    "68ec3271d89f.webp": {
+      "sha256_12": "68ec3271d89f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1090,
+      "bytes": 53176,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216491988.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "68f1dc7721db.webp": {
+      "sha256_12": "68f1dc7721db",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 346,
+      "bytes": 12130,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1216653448.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
+    "690726e0b63f.webp": {
+      "sha256_12": "690726e0b63f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1545,
+      "bytes": 203552,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756821503.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
     },
     "6982f54dcada.webp": {
       "sha256_12": "6982f54dcada",
@@ -2608,6 +4918,76 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:59+08:00"
     },
+    "69db1cdc320c.webp": {
+      "sha256_12": "69db1cdc320c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 241,
+      "bytes": 6114,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1106386613.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "6a5285302edd.webp": {
+      "sha256_12": "6a5285302edd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 267,
+      "bytes": 6050,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1109395694.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "6a5c576d5294.webp": {
+      "sha256_12": "6a5c576d5294",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1498,
+      "bytes": 88728,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217760656.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "6a5fee3dc681.webp": {
+      "sha256_12": "6a5fee3dc681",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1079,
+      "height": 4320,
+      "bytes": 395596,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190770.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
+    "6af0c41332e3.webp": {
+      "sha256_12": "6af0c41332e3",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 31598,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757244185.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "6b6a6b6660be.webp": {
       "sha256_12": "6b6a6b6660be",
       "ext": "webp",
@@ -2621,6 +5001,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:44+08:00"
+    },
+    "6b6aea895331.webp": {
+      "sha256_12": "6b6aea895331",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 3498,
+      "bytes": 262670,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532946.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
     },
     "6bdf4de524d5.webp": {
       "sha256_12": "6bdf4de524d5",
@@ -2636,6 +5030,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
     },
+    "6c4abc93473c.webp": {
+      "sha256_12": "6c4abc93473c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1076,
+      "height": 472,
+      "bytes": 28220,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757071178.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "6c57a810130f.webp": {
       "sha256_12": "6c57a810130f",
       "ext": "webp",
@@ -2649,6 +5057,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:30+08:00"
+    },
+    "6c97b7fdc9d7.webp": {
+      "sha256_12": "6c97b7fdc9d7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 540,
+      "height": 1071,
+      "bytes": 77892,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532951.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
     },
     "6d1408d79def.webp": {
       "sha256_12": "6d1408d79def",
@@ -2664,6 +5086,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:24+08:00"
     },
+    "6d98b9637da4.webp": {
+      "sha256_12": "6d98b9637da4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 960,
+      "height": 1920,
+      "bytes": 77628,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757205783.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
     "6e1ecb1280ff.webp": {
       "sha256_12": "6e1ecb1280ff",
       "ext": "webp",
@@ -2677,6 +5113,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:28:35+08:00"
+    },
+    "6e9645d3341e.webp": {
+      "sha256_12": "6e9645d3341e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 593,
+      "bytes": 13792,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1034101786.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
     },
     "6ebe262e3136.webp": {
       "sha256_12": "6ebe262e3136",
@@ -2720,6 +5170,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:23+08:00"
     },
+    "709ab7288fdb.webp": {
+      "sha256_12": "709ab7288fdb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 48916,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443989.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
     "72053bb3af8e.webp": {
       "sha256_12": "72053bb3af8e",
       "ext": "webp",
@@ -2762,6 +5226,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
     },
+    "72366206c926.webp": {
+      "sha256_12": "72366206c926",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 896,
+      "height": 1304,
+      "bytes": 124016,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756803061.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
     "7282f03c35d1.webp": {
       "sha256_12": "7282f03c35d1",
       "ext": "webp",
@@ -2790,6 +5268,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:07+08:00"
+    },
+    "730cb3b5c7c4.webp": {
+      "sha256_12": "730cb3b5c7c4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 954,
+      "height": 4320,
+      "bytes": 450868,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190778.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
     },
     "73e26ff58490.webp": {
       "sha256_12": "73e26ff58490",
@@ -2832,6 +5324,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:17+08:00"
+    },
+    "745c24121c02.webp": {
+      "sha256_12": "745c24121c02",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 943,
+      "height": 1920,
+      "bytes": 217932,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532942.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
+    },
+    "749fdd382b57.webp": {
+      "sha256_12": "749fdd382b57",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 203,
+      "bytes": 9552,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1205090350.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
     },
     "74ed09fb7432.webp": {
       "sha256_12": "74ed09fb7432",
@@ -2917,6 +5437,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:23+08:00"
     },
+    "75e6cd1bf5bf.webp": {
+      "sha256_12": "75e6cd1bf5bf",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 321,
+      "bytes": 13692,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757204710.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "760770c87698.webp": {
+      "sha256_12": "760770c87698",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 452,
+      "bytes": 46192,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757274933.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "7660936e36a1.webp": {
       "sha256_12": "7660936e36a1",
       "ext": "webp",
@@ -2959,6 +5507,104 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:28+08:00"
     },
+    "77b1853cb903.webp": {
+      "sha256_12": "77b1853cb903",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 863,
+      "height": 1920,
+      "bytes": 80714,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755929320.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "77e448074e8d.webp": {
+      "sha256_12": "77e448074e8d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1832,
+      "bytes": 223818,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975130.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "77f12f3a513a.webp": {
+      "sha256_12": "77f12f3a513a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 191914,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975133.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "77f1676919e2.webp": {
+      "sha256_12": "77f1676919e2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 358,
+      "height": 353,
+      "bytes": 4528,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1177121700.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "7802e7e09648.webp": {
+      "sha256_12": "7802e7e09648",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1301,
+      "bytes": 60280,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757244184.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "7895ed1e0afc.webp": {
+      "sha256_12": "7895ed1e0afc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 260,
+      "bytes": 5354,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1192814316.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
+    "78b88120c195.webp": {
+      "sha256_12": "78b88120c195",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 409,
+      "bytes": 13584,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1217582655.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "78deb8f73261.webp": {
       "sha256_12": "78deb8f73261",
       "ext": "webp",
@@ -2987,6 +5633,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:59:35+08:00"
     },
+    "79597d021382.webp": {
+      "sha256_12": "79597d021382",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 171,
+      "height": 126,
+      "bytes": 2682,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1084258174.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "79659e4f8b34.webp": {
+      "sha256_12": "79659e4f8b34",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 13048,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1205990435.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "79826cbece70.webp": {
+      "sha256_12": "79826cbece70",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 402,
+      "bytes": 36056,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757258003.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:04+08:00"
+    },
     "79888542547f.webp": {
       "sha256_12": "79888542547f",
       "ext": "webp",
@@ -3000,6 +5688,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
+    },
+    "79a84db268e5.webp": {
+      "sha256_12": "79a84db268e5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 569,
+      "height": 3000,
+      "bytes": 149836,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217419503.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
     },
     "7ac92d882102.webp": {
       "sha256_12": "7ac92d882102",
@@ -3015,6 +5717,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:43+08:00"
     },
+    "7b1878bbe8d2.webp": {
+      "sha256_12": "7b1878bbe8d2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1846,
+      "bytes": 85896,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975160.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
     "7b3c6b5e42e8.webp": {
       "sha256_12": "7b3c6b5e42e8",
       "ext": "webp",
@@ -3028,6 +5744,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:30+08:00"
+    },
+    "7c5ae9f16698.webp": {
+      "sha256_12": "7c5ae9f16698",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1749,
+      "bytes": 120596,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757048215.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
     },
     "7c67c5cbefdb.webp": {
       "sha256_12": "7c67c5cbefdb",
@@ -3084,6 +5814,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
+    },
+    "7e7ede2a0e2a.webp": {
+      "sha256_12": "7e7ede2a0e2a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 911,
+      "bytes": 50768,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217582655.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "7f457005981c.webp": {
+      "sha256_12": "7f457005981c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1057,
+      "bytes": 88680,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1214932665.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
     },
     "7f4a980da9a7.webp": {
       "sha256_12": "7f4a980da9a7",
@@ -3169,6 +5927,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:31:48+08:00"
     },
+    "817e88337b63.webp": {
+      "sha256_12": "817e88337b63",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 899,
+      "height": 1920,
+      "bytes": 79016,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443965.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "81967c81db7b.webp": {
+      "sha256_12": "81967c81db7b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 832,
+      "height": 1920,
+      "bytes": 127044,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756780039.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "8203cb286737.webp": {
+      "sha256_12": "8203cb286737",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1300,
+      "bytes": 49528,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217705119.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
+    "821ac485bd37.webp": {
+      "sha256_12": "821ac485bd37",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1298,
+      "bytes": 24748,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1216664536.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:02+08:00"
+    },
     "8228d158e18a.webp": {
       "sha256_12": "8228d158e18a",
       "ext": "webp",
@@ -3182,6 +5996,35 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
+    },
+    "8289781c43c3.webp": {
+      "sha256_12": "8289781c43c3",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 270,
+      "bytes": 15206,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207252352.webp",
+        "https://img3.doubanio.com/view/richtext/large/public/p1210169212.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "82c49a06bd38.webp": {
+      "sha256_12": "82c49a06bd38",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 963,
+      "bytes": 48780,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1216881695.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
     },
     "84345c438df8.webp": {
       "sha256_12": "84345c438df8",
@@ -3211,6 +6054,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:57:48+08:00"
     },
+    "84f59934129d.webp": {
+      "sha256_12": "84f59934129d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1048,
+      "bytes": 55392,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244179.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "85485930c1cf.webp": {
       "sha256_12": "85485930c1cf",
       "ext": "webp",
@@ -3224,6 +6081,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:44+08:00"
+    },
+    "855fd3d2eafd.webp": {
+      "sha256_12": "855fd3d2eafd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 497,
+      "height": 482,
+      "bytes": 9568,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1205525346.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
     },
     "86215823d328.webp": {
       "sha256_12": "86215823d328",
@@ -3281,6 +6152,76 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:28:23+08:00"
     },
+    "8681d39a30a3.webp": {
+      "sha256_12": "8681d39a30a3",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 16062,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206544248.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "86af8c5038af.webp": {
+      "sha256_12": "86af8c5038af",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 357644,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756961151.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "86e94a829ff6.webp": {
+      "sha256_12": "86e94a829ff6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 440,
+      "height": 330,
+      "bytes": 20146,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756670355.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "86f69aca7dfe.webp": {
+      "sha256_12": "86f69aca7dfe",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 389,
+      "height": 430,
+      "bytes": 8132,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1057927152.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "872b453fed7c.webp": {
+      "sha256_12": "872b453fed7c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 432,
+      "bytes": 16456,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206666638.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
     "873d2424e639.webp": {
       "sha256_12": "873d2424e639",
       "ext": "webp",
@@ -3294,6 +6235,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
+    },
+    "8785c811d172.webp": {
+      "sha256_12": "8785c811d172",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 51806,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443994.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
     },
     "87d62f1d99c8.webp": {
       "sha256_12": "87d62f1d99c8",
@@ -3309,6 +6264,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
     },
+    "87dfcf4a0fbe.webp": {
+      "sha256_12": "87dfcf4a0fbe",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 358,
+      "bytes": 22544,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755884240.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
+    "87ed3bb9a3fc.webp": {
+      "sha256_12": "87ed3bb9a3fc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 835,
+      "bytes": 22440,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1215710194.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
+    },
+    "885948017deb.webp": {
+      "sha256_12": "885948017deb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 264,
+      "bytes": 5804,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1207123469.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
     "8873d2b5d4b2.webp": {
       "sha256_12": "8873d2b5d4b2",
       "ext": "webp",
@@ -3322,6 +6319,160 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:23+08:00"
+    },
+    "88a85ea912ea.webp": {
+      "sha256_12": "88a85ea912ea",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 530,
+      "bytes": 32092,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217679779.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "8972f9f14350.webp": {
+      "sha256_12": "8972f9f14350",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 18136,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1206266901.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
+    "89969c4363ac.webp": {
+      "sha256_12": "89969c4363ac",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 123,
+      "bytes": 13074,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1214925577.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "89a7f4104d1b.webp": {
+      "sha256_12": "89a7f4104d1b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 55,
+      "bytes": 4790,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1214925577.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "89d78ea91d4e.webp": {
+      "sha256_12": "89d78ea91d4e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 863,
+      "bytes": 20072,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1213298793.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "8aa53867773b.webp": {
+      "sha256_12": "8aa53867773b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 147,
+      "bytes": 2498,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216479857.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "8b56fcc52e41.webp": {
+      "sha256_12": "8b56fcc52e41",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1541,
+      "height": 718,
+      "bytes": 57110,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p755880764.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
+    "8b66c35f870b.webp": {
+      "sha256_12": "8b66c35f870b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 484,
+      "bytes": 10194,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1216644017.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "8bd0105f374d.webp": {
+      "sha256_12": "8bd0105f374d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 520,
+      "bytes": 10392,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1064409573.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "8bdaa01c4ad0.webp": {
+      "sha256_12": "8bdaa01c4ad0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 401,
+      "bytes": 51590,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756892882.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "8c9d121b80c0.webp": {
+      "sha256_12": "8c9d121b80c0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 608,
+      "height": 812,
+      "bytes": 24592,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244187.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
     },
     "8cc567e2990f.webp": {
       "sha256_12": "8cc567e2990f",
@@ -3351,6 +6502,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:24+08:00"
     },
+    "8d5471748e96.webp": {
+      "sha256_12": "8d5471748e96",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1362,
+      "bytes": 28874,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217418920.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
     "8eb2a41cca26.webp": {
       "sha256_12": "8eb2a41cca26",
       "ext": "webp",
@@ -3364,6 +6529,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:45+08:00"
+    },
+    "8ec7b4b97929.webp": {
+      "sha256_12": "8ec7b4b97929",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 17236,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1147691296.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
     },
     "8f33617c6bda.webp": {
       "sha256_12": "8f33617c6bda",
@@ -3393,6 +6572,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:07+08:00"
     },
+    "8f9c70cad113.webp": {
+      "sha256_12": "8f9c70cad113",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 234392,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975132.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "8fa852df6857.webp": {
+      "sha256_12": "8fa852df6857",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 13116,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1205987597.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
     "9101836dd748.webp": {
       "sha256_12": "9101836dd748",
       "ext": "webp",
@@ -3406,6 +6613,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:18+08:00"
+    },
+    "91ba0d352fd1.webp": {
+      "sha256_12": "91ba0d352fd1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 582,
+      "height": 564,
+      "bytes": 19306,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1083778860.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
     },
     "91da1ad7b080.webp": {
       "sha256_12": "91da1ad7b080",
@@ -3434,6 +6655,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:15:22+08:00"
+    },
+    "920ab98fc45b.webp": {
+      "sha256_12": "920ab98fc45b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1784,
+      "bytes": 98626,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757048216.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "924f77f8de1c.webp": {
+      "sha256_12": "924f77f8de1c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1856,
+      "bytes": 135980,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975111.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
     },
     "92c2ec39205d.webp": {
       "sha256_12": "92c2ec39205d",
@@ -3478,6 +6727,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:08+08:00"
     },
+    "9407fb97fb67.webp": {
+      "sha256_12": "9407fb97fb67",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 586,
+      "bytes": 13304,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1199416915.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
     "94f05e571d61.webp": {
       "sha256_12": "94f05e571d61",
       "ext": "webp",
@@ -3505,6 +6768,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:38+08:00"
+    },
+    "95358766351e.webp": {
+      "sha256_12": "95358766351e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1290,
+      "height": 566,
+      "bytes": 64162,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975151.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "954f93451ff0.webp": {
+      "sha256_12": "954f93451ff0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 128,
+      "height": 128,
+      "bytes": 3658,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1013237794.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "95611b8e3f91.webp": {
+      "sha256_12": "95611b8e3f91",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 172,
+      "bytes": 3378,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1207650096.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "95d980246ec2.webp": {
+      "sha256_12": "95d980246ec2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 590,
+      "bytes": 23748,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1202204401.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
     },
     "9618ade13759.webp": {
       "sha256_12": "9618ade13759",
@@ -3534,6 +6853,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:51+08:00"
     },
+    "965326bb41b8.webp": {
+      "sha256_12": "965326bb41b8",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 882,
+      "height": 1920,
+      "bytes": 170804,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755754129.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
     "978218f3de9f.webp": {
       "sha256_12": "978218f3de9f",
       "ext": "webp",
@@ -3548,6 +6881,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
     },
+    "97bf6028f70b.webp": {
+      "sha256_12": "97bf6028f70b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 380,
+      "height": 359,
+      "bytes": 11882,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p966151303.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
     "97e639256239.webp": {
       "sha256_12": "97e639256239",
       "ext": "webp",
@@ -3561,6 +6908,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:21:48+08:00"
+    },
+    "987c50ae97c0.webp": {
+      "sha256_12": "987c50ae97c0",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1199,
+      "bytes": 84550,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756532953.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
     },
     "98875abd8226.webp": {
       "sha256_12": "98875abd8226",
@@ -3604,6 +6965,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:44+08:00"
     },
+    "992b272e761a.webp": {
+      "sha256_12": "992b272e761a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1241,
+      "bytes": 83422,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756780025.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "994eeed8140a.webp": {
+      "sha256_12": "994eeed8140a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 320,
+      "bytes": 24796,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1202668700.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:02+08:00"
+    },
+    "99affcad8e34.webp": {
+      "sha256_12": "99affcad8e34",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 17654,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206270957.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "9a06c5c971af.webp": {
+      "sha256_12": "9a06c5c971af",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 602,
+      "bytes": 13978,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1112816970.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "9ad72e29c9b0.webp": {
       "sha256_12": "9ad72e29c9b0",
       "ext": "webp",
@@ -3645,6 +7062,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
+    },
+    "9b8e288ba2ea.webp": {
+      "sha256_12": "9b8e288ba2ea",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 736,
+      "height": 1157,
+      "bytes": 131466,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757190755.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
     },
     "9bae28798d44.webp": {
       "sha256_12": "9bae28798d44",
@@ -3702,6 +7133,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:10+08:00"
     },
+    "9c54749ddc8c.webp": {
+      "sha256_12": "9c54749ddc8c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1649,
+      "bytes": 91670,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757048218.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "9c822d8041ed.webp": {
+      "sha256_12": "9c822d8041ed",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 265,
+      "bytes": 5210,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/s/public/p1212381371.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "9ccb3b57097e.webp": {
       "sha256_12": "9ccb3b57097e",
       "ext": "webp",
@@ -3729,6 +7188,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:23+08:00"
+    },
+    "9d02581ee343.webp": {
+      "sha256_12": "9d02581ee343",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 850,
+      "height": 1920,
+      "bytes": 83824,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443980.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "9df1cdb319b1.webp": {
+      "sha256_12": "9df1cdb319b1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1224,
+      "bytes": 59950,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1215748595.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
     },
     "9e03f85a5f96.webp": {
       "sha256_12": "9e03f85a5f96",
@@ -3772,6 +7259,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
     },
+    "9f5fa5fab71a.webp": {
+      "sha256_12": "9f5fa5fab71a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 4730,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1082406392.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "a056838ea91b.webp": {
+      "sha256_12": "a056838ea91b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 247,
+      "height": 247,
+      "bytes": 12094,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1024582958.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
     "a07edb5b0bfa.webp": {
       "sha256_12": "a07edb5b0bfa",
       "ext": "webp",
@@ -3785,6 +7300,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
+    },
+    "a0883d13c0db.webp": {
+      "sha256_12": "a0883d13c0db",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 631,
+      "bytes": 23174,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1213865306.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "a15d9abdfc63.webp": {
+      "sha256_12": "a15d9abdfc63",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1304,
+      "bytes": 37872,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217779284.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "a18aced5ba97.webp": {
       "sha256_12": "a18aced5ba97",
@@ -3828,6 +7371,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:30:27+08:00"
     },
+    "a299e99ca0cb.webp": {
+      "sha256_12": "a299e99ca0cb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 553,
+      "height": 902,
+      "bytes": 62662,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756903636.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
     "a2f176ade752.webp": {
       "sha256_12": "a2f176ade752",
       "ext": "webp",
@@ -3855,6 +7412,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:29+08:00"
+    },
+    "a3e5043a4f55.webp": {
+      "sha256_12": "a3e5043a4f55",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1081,
+      "height": 1080,
+      "bytes": 129952,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p755256324.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "a3f388e3d2ce.webp": {
+      "sha256_12": "a3f388e3d2ce",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 251,
+      "bytes": 6678,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1213440473.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
     },
     "a4489989b6c0.gif": {
       "sha256_12": "a4489989b6c0",
@@ -3926,6 +7511,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:38+08:00"
     },
+    "a5e39a6dffdb.webp": {
+      "sha256_12": "a5e39a6dffdb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 544,
+      "bytes": 14958,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1208277133.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
+    "a5e75450f89d.webp": {
+      "sha256_12": "a5e75450f89d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 2005,
+      "bytes": 80166,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217772933.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "a6a92ef5b82c.webp": {
+      "sha256_12": "a6a92ef5b82c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 552,
+      "height": 343,
+      "bytes": 5056,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206015473.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
     "a72c6c9cd57e.webp": {
       "sha256_12": "a72c6c9cd57e",
       "ext": "webp",
@@ -3953,6 +7580,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
+    },
+    "a86087efc50f.webp": {
+      "sha256_12": "a86087efc50f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 453,
+      "height": 386,
+      "bytes": 14306,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207601849.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
     },
     "a88c1ea0bb43.webp": {
       "sha256_12": "a88c1ea0bb43",
@@ -3982,6 +7623,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
     },
+    "a9c2b2e47d5f.webp": {
+      "sha256_12": "a9c2b2e47d5f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 274,
+      "bytes": 4392,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1097517026.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
     "aa95bc8d5e82.webp": {
       "sha256_12": "aa95bc8d5e82",
       "ext": "webp",
@@ -3995,6 +7650,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
+    },
+    "aa9e8a653760.webp": {
+      "sha256_12": "aa9e8a653760",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 599,
+      "bytes": 10800,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p975729294.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "aaaa01095b83.webp": {
+      "sha256_12": "aaaa01095b83",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 771,
+      "bytes": 34116,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216651050.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "aaeef3ec7497.webp": {
+      "sha256_12": "aaeef3ec7497",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1066,
+      "bytes": 77570,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755256328.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "ab5ecb9cdd62.webp": {
+      "sha256_12": "ab5ecb9cdd62",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 960,
+      "height": 2795,
+      "bytes": 246294,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756903638.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
     },
     "ac5ca1aa2a8b.webp": {
       "sha256_12": "ac5ca1aa2a8b",
@@ -4052,6 +7763,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:38+08:00"
     },
+    "ad6a7cb404a4.webp": {
+      "sha256_12": "ad6a7cb404a4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1280,
+      "bytes": 84494,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755387670.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "ad7a5fa74407.webp": {
+      "sha256_12": "ad7a5fa74407",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 736,
+      "height": 2908,
+      "bytes": 280494,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190758.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
+    "adbc230a847a.webp": {
+      "sha256_12": "adbc230a847a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1488,
+      "bytes": 149098,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975161.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
     "adffd1deffa7.webp": {
       "sha256_12": "adffd1deffa7",
       "ext": "webp",
@@ -4065,6 +7818,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:34+08:00"
+    },
+    "ae77d74d3da8.webp": {
+      "sha256_12": "ae77d74d3da8",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 583,
+      "bytes": 17024,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1041163506.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "aea6cd4790eb.webp": {
+      "sha256_12": "aea6cd4790eb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 469,
+      "bytes": 9010,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1049407599.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
     },
     "aeb54e851480.webp": {
       "sha256_12": "aeb54e851480",
@@ -4108,6 +7889,118 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:28+08:00"
     },
+    "b0d0c52a8d61.webp": {
+      "sha256_12": "b0d0c52a8d61",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 828,
+      "height": 1792,
+      "bytes": 142518,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755256327.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "b154865db9f6.webp": {
+      "sha256_12": "b154865db9f6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 963,
+      "bytes": 46006,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216877760.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
+    "b161832c8bf7.webp": {
+      "sha256_12": "b161832c8bf7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 307,
+      "bytes": 9310,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1204900730.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "b16f6977c086.webp": {
+      "sha256_12": "b16f6977c086",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 147574,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975157.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "b1a34d4e1a94.webp": {
+      "sha256_12": "b1a34d4e1a94",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 376,
+      "bytes": 8902,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1215710194.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
+    },
+    "b232ac087315.webp": {
+      "sha256_12": "b232ac087315",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 319,
+      "bytes": 19910,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217583343.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
+    },
+    "b237f3d7d422.webp": {
+      "sha256_12": "b237f3d7d422",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 611,
+      "height": 4320,
+      "bytes": 217338,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190766.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
+    "b23fb467297c.webp": {
+      "sha256_12": "b23fb467297c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1349,
+      "bytes": 69364,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244188.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "b2900851614d.gif": {
       "sha256_12": "b2900851614d",
       "ext": "gif",
@@ -4135,6 +8028,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:30:27+08:00"
+    },
+    "b2cdbcb6dc22.webp": {
+      "sha256_12": "b2cdbcb6dc22",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1043,
+      "height": 1920,
+      "bytes": 282596,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757023896.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "b2fbc6ecffeb.webp": {
+      "sha256_12": "b2fbc6ecffeb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 833,
+      "bytes": 49320,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757252141.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "b377745e4c1a.webp": {
+      "sha256_12": "b377745e4c1a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 16926,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1087931474.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
     },
     "b47524980e63.webp": {
       "sha256_12": "b47524980e63",
@@ -4263,6 +8198,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
     },
+    "b72487531647.webp": {
+      "sha256_12": "b72487531647",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 9984,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p982734310.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "b7e8d476a603.webp": {
+      "sha256_12": "b7e8d476a603",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 772,
+      "height": 2252,
+      "bytes": 132856,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532941.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
+    "b80f8463441a.webp": {
+      "sha256_12": "b80f8463441a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1299,
+      "bytes": 51264,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p755280052.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
+    },
+    "b816998206c7.webp": {
+      "sha256_12": "b816998206c7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 480,
+      "bytes": 17994,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206232842.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
     "b89798f68001.webp": {
       "sha256_12": "b89798f68001",
       "ext": "webp",
@@ -4290,6 +8281,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:22+08:00"
+    },
+    "b9ff8775279f.webp": {
+      "sha256_12": "b9ff8775279f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 224838,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975125.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "bb4d315b12c5.webp": {
+      "sha256_12": "bb4d315b12c5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1856,
+      "bytes": 290750,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975131.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
     },
     "bb6b0f0f4096.webp": {
       "sha256_12": "bb6b0f0f4096",
@@ -4403,6 +8422,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:00+08:00"
     },
+    "be2c0b2b8e26.webp": {
+      "sha256_12": "be2c0b2b8e26",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 510,
+      "height": 146,
+      "bytes": 6854,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1008981768.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
+    "be635bab0a50.webp": {
+      "sha256_12": "be635bab0a50",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 487,
+      "bytes": 41046,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1209655285.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
+    },
     "bec365b84a37.webp": {
       "sha256_12": "bec365b84a37",
       "ext": "webp",
@@ -4416,6 +8463,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:59:35+08:00"
+    },
+    "bf1baca50e0a.webp": {
+      "sha256_12": "bf1baca50e0a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 5268,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1181862302.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
     },
     "bf5fdb46427d.webp": {
       "sha256_12": "bf5fdb46427d",
@@ -4444,6 +8505,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:32:07+08:00"
+    },
+    "c00a2aaaf9aa.webp": {
+      "sha256_12": "c00a2aaaf9aa",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 956,
+      "height": 1920,
+      "bytes": 65850,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443984.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
     },
     "c012ed6c656e.webp": {
       "sha256_12": "c012ed6c656e",
@@ -4486,6 +8561,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:42+08:00"
+    },
+    "c1714051cb6f.webp": {
+      "sha256_12": "c1714051cb6f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 24206,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206176332.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
     },
     "c1ce36e9ef51.webp": {
       "sha256_12": "c1ce36e9ef51",
@@ -4543,6 +8632,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:42+08:00"
     },
+    "c3c0b052b8bb.webp": {
+      "sha256_12": "c3c0b052b8bb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 19782,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1198407725.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
+    "c3d9cd3ba7b1.webp": {
+      "sha256_12": "c3d9cd3ba7b1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 510,
+      "height": 146,
+      "bytes": 6408,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1008957078.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
     "c451b7fbe620.webp": {
       "sha256_12": "c451b7fbe620",
       "ext": "webp",
@@ -4584,6 +8701,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:50+08:00"
+    },
+    "c484f7ae8f58.webp": {
+      "sha256_12": "c484f7ae8f58",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1707,
+      "bytes": 160328,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975159.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "c4e45ff4361c.webp": {
+      "sha256_12": "c4e45ff4361c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 216,
+      "height": 216,
+      "bytes": 3264,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1058951889.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
     },
     "c50803be5b83.webp": {
       "sha256_12": "c50803be5b83",
@@ -4627,6 +8772,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:44+08:00"
     },
+    "c67139614773.webp": {
+      "sha256_12": "c67139614773",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 6986,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p967142156.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
     "c6c6357f085c.webp": {
       "sha256_12": "c6c6357f085c",
       "ext": "webp",
@@ -4640,6 +8799,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:36+08:00"
+    },
+    "c72d48b2f5ce.webp": {
+      "sha256_12": "c72d48b2f5ce",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 103086,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975150.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
+    "c75fb46ef60e.webp": {
+      "sha256_12": "c75fb46ef60e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 89286,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1207251951.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
     },
     "c7cadb7a1c28.webp": {
       "sha256_12": "c7cadb7a1c28",
@@ -4669,6 +8856,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:28+08:00"
     },
+    "c825c70d3d02.webp": {
+      "sha256_12": "c825c70d3d02",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 149338,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975148.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
     "c854f4291579.webp": {
       "sha256_12": "c854f4291579",
       "ext": "webp",
@@ -4697,6 +8898,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:37+08:00"
     },
+    "c8a521298a32.webp": {
+      "sha256_12": "c8a521298a32",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1858,
+      "bytes": 112072,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975137.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
     "c8c52bf9b6e0.webp": {
       "sha256_12": "c8c52bf9b6e0",
       "ext": "webp",
@@ -4710,6 +8925,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:19:38+08:00"
+    },
+    "c91683f12ff5.webp": {
+      "sha256_12": "c91683f12ff5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 218,
+      "height": 218,
+      "bytes": 3884,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1160852507.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
     },
     "c9297b53eb5b.webp": {
       "sha256_12": "c9297b53eb5b",
@@ -4739,6 +8968,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:11+08:00"
     },
+    "c99a520dfa28.webp": {
+      "sha256_12": "c99a520dfa28",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 565,
+      "bytes": 11176,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1030325674.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "c9c915bf2979.webp": {
+      "sha256_12": "c9c915bf2979",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 119,
+      "bytes": 3290,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1217263620.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
+    },
+    "c9e1e7d7da5e.webp": {
+      "sha256_12": "c9e1e7d7da5e",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 73484,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757244183.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "c9e308d0657a.webp": {
+      "sha256_12": "c9e308d0657a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 896,
+      "height": 1204,
+      "bytes": 136594,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756803064.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
     "cb2271dceea2.webp": {
       "sha256_12": "cb2271dceea2",
       "ext": "webp",
@@ -4766,6 +9051,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:07+08:00"
+    },
+    "cc1f9e576beb.webp": {
+      "sha256_12": "cc1f9e576beb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1592,
+      "bytes": 43002,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757257826.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "cc54e69545b2.gif": {
       "sha256_12": "cc54e69545b2",
@@ -4795,6 +9094,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:28+08:00"
     },
+    "cc76c2e86b66.webp": {
+      "sha256_12": "cc76c2e86b66",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 800,
+      "bytes": 33664,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p755256325.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "cc832b4e8532.webp": {
+      "sha256_12": "cc832b4e8532",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 736,
+      "height": 1421,
+      "bytes": 90996,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757190764.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
     "ccb0c2e37f22.webp": {
       "sha256_12": "ccb0c2e37f22",
       "ext": "webp",
@@ -4808,6 +9135,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:23+08:00"
+    },
+    "ce23d4a3c499.webp": {
+      "sha256_12": "ce23d4a3c499",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 19032,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1194206085.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "ce2882246b51.webp": {
+      "sha256_12": "ce2882246b51",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1638,
+      "bytes": 33744,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217419073.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "ce2d3a07a105.webp": {
+      "sha256_12": "ce2d3a07a105",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 902,
+      "height": 1920,
+      "bytes": 63880,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443975.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "ce70f7b35d8f.webp": {
+      "sha256_12": "ce70f7b35d8f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 16250,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p967708512.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:07+08:00"
     },
     "ce7d4d792e27.webp": {
       "sha256_12": "ce7d4d792e27",
@@ -4850,6 +9233,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:26:55+08:00"
+    },
+    "cf0d838d9266.webp": {
+      "sha256_12": "cf0d838d9266",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 79798,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443953.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "cf30fbb21cc1.webp": {
+      "sha256_12": "cf30fbb21cc1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 868,
+      "height": 1920,
+      "bytes": 211492,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190921.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
     },
     "cf3c45e67a06.webp": {
       "sha256_12": "cf3c45e67a06",
@@ -4906,6 +9317,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:31:48+08:00"
+    },
+    "d0ac6e23a0b4.webp": {
+      "sha256_12": "d0ac6e23a0b4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1035,
+      "height": 1920,
+      "bytes": 242972,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532952.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:59+08:00"
     },
     "d0cbb1735b86.webp": {
       "sha256_12": "d0cbb1735b86",
@@ -4977,6 +9402,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:02:53+08:00"
     },
+    "d218c56a653a.webp": {
+      "sha256_12": "d218c56a653a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 584,
+      "bytes": 8128,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1212365888.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "d25d527e99a6.webp": {
+      "sha256_12": "d25d527e99a6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 3607,
+      "bytes": 277654,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757190762.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:23+08:00"
+    },
     "d264201b8835.webp": {
       "sha256_12": "d264201b8835",
       "ext": "webp",
@@ -4990,6 +9443,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:01:10+08:00"
+    },
+    "d2bc74788917.webp": {
+      "sha256_12": "d2bc74788917",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 896,
+      "height": 1008,
+      "bytes": 92194,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756803065.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
+    "d336935d0aa9.webp": {
+      "sha256_12": "d336935d0aa9",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 358,
+      "bytes": 22332,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1210336103.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
     },
     "d38ea576abe4.webp": {
       "sha256_12": "d38ea576abe4",
@@ -5005,6 +9486,48 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:02:52+08:00"
     },
+    "d3cb1eb606ff.webp": {
+      "sha256_12": "d3cb1eb606ff",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 480,
+      "bytes": 15122,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1207143275.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "d3f5b296ca0f.webp": {
+      "sha256_12": "d3f5b296ca0f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 764,
+      "height": 2041,
+      "bytes": 163318,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756532943.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
+    "d414972b7a93.webp": {
+      "sha256_12": "d414972b7a93",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 98612,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975145.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
     "d463156e836b.webp": {
       "sha256_12": "d463156e836b",
       "ext": "webp",
@@ -5018,6 +9541,118 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
+    },
+    "d471d7ef6510.webp": {
+      "sha256_12": "d471d7ef6510",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1315,
+      "bytes": 50584,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757244193.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "d4c17314f249.webp": {
+      "sha256_12": "d4c17314f249",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 590,
+      "bytes": 25882,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1191301225.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
+    "d4e6022d74b6.webp": {
+      "sha256_12": "d4e6022d74b6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 51148,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443976.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "d54864905544.webp": {
+      "sha256_12": "d54864905544",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 256,
+      "height": 256,
+      "bytes": 10110,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/s/public/p1000719521.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "d566f816566d.webp": {
+      "sha256_12": "d566f816566d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 17938,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1196272932.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "d5c6f8ac9235.webp": {
+      "sha256_12": "d5c6f8ac9235",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 693,
+      "bytes": 24622,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206540963.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "d67849353db4.webp": {
+      "sha256_12": "d67849353db4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 571,
+      "bytes": 13948,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1217768681.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "d679a501a8a6.webp": {
+      "sha256_12": "d679a501a8a6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 340,
+      "bytes": 13818,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757204713.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:15+08:00"
     },
     "d7fa68c56cbe.webp": {
       "sha256_12": "d7fa68c56cbe",
@@ -5061,6 +9696,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:09+08:00"
     },
+    "d8b24f104ba2.webp": {
+      "sha256_12": "d8b24f104ba2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 768,
+      "bytes": 35276,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244192.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
     "d8d16ff64176.webp": {
       "sha256_12": "d8d16ff64176",
       "ext": "webp",
@@ -5074,6 +9723,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:37+08:00"
+    },
+    "d8d8a60e9548.webp": {
+      "sha256_12": "d8d8a60e9548",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1290,
+      "height": 971,
+      "bytes": 85828,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975166.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "d94f41e0a2d1.webp": {
+      "sha256_12": "d94f41e0a2d1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 3664,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1130735963.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "d9e2dd09a15b.webp": {
+      "sha256_12": "d9e2dd09a15b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 951,
+      "height": 1920,
+      "bytes": 205814,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532949.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
     },
     "d9f8c85af6a9.webp": {
       "sha256_12": "d9f8c85af6a9",
@@ -5102,6 +9793,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:02+08:00"
+    },
+    "da1847f746da.webp": {
+      "sha256_12": "da1847f746da",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1047,
+      "height": 1920,
+      "bytes": 57542,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756443954.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "da5815187999.webp": {
+      "sha256_12": "da5815187999",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 586,
+      "bytes": 18700,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1215653045.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
     },
     "da7fe822de64.webp": {
       "sha256_12": "da7fe822de64",
@@ -5145,6 +9864,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:30:27+08:00"
     },
+    "db6dcba9c600.webp": {
+      "sha256_12": "db6dcba9c600",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 253,
+      "height": 253,
+      "bytes": 5420,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1029950939.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
     "db862be398d1.webp": {
       "sha256_12": "db862be398d1",
       "ext": "webp",
@@ -5173,6 +9906,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:53+08:00"
     },
+    "dbb6b6a4ea9b.webp": {
+      "sha256_12": "dbb6b6a4ea9b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 899,
+      "height": 1920,
+      "bytes": 77304,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443990.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
     "dc12750cc8e2.webp": {
       "sha256_12": "dc12750cc8e2",
       "ext": "webp",
@@ -5187,6 +9934,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:18+08:00"
     },
+    "dc2ff8c7ba69.webp": {
+      "sha256_12": "dc2ff8c7ba69",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 956,
+      "height": 1920,
+      "bytes": 68204,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443977.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
     "dc3987074540.webp": {
       "sha256_12": "dc3987074540",
       "ext": "webp",
@@ -5200,6 +9961,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
+    },
+    "dcb78a94d919.webp": {
+      "sha256_12": "dcb78a94d919",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1300,
+      "bytes": 44298,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1213289148.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
     },
     "dd268e977851.webp": {
       "sha256_12": "dd268e977851",
@@ -5229,6 +10004,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:28+08:00"
     },
+    "ddd476994e8b.webp": {
+      "sha256_12": "ddd476994e8b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 2353,
+      "bytes": 265574,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1213865282.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:00+08:00"
+    },
+    "de1e68b16f15.webp": {
+      "sha256_12": "de1e68b16f15",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1876,
+      "bytes": 172126,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975138.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "de2461a22ba5.webp": {
+      "sha256_12": "de2461a22ba5",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 592,
+      "height": 588,
+      "bytes": 13566,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1206497869.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
+    },
+    "de45756133a8.webp": {
+      "sha256_12": "de45756133a8",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 434,
+      "height": 426,
+      "bytes": 7976,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1025942214.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
     "de4ea7d5f407.webp": {
       "sha256_12": "de4ea7d5f407",
       "ext": "webp",
@@ -5242,6 +10073,76 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:37+08:00"
+    },
+    "deacc4163f76.webp": {
+      "sha256_12": "deacc4163f76",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 11592,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207603093.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "dfd421110376.webp": {
+      "sha256_12": "dfd421110376",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 202,
+      "bytes": 5988,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1206544248.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "e00d293d9cc4.webp": {
+      "sha256_12": "e00d293d9cc4",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 13948,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1205989778.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
+    "e010e77a1755.webp": {
+      "sha256_12": "e010e77a1755",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 2723,
+      "bytes": 260380,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757023426.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "e03b8d06148b.webp": {
+      "sha256_12": "e03b8d06148b",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 2484,
+      "bytes": 53676,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1217418845.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
     },
     "e0887afd9157.webp": {
       "sha256_12": "e0887afd9157",
@@ -5272,6 +10173,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:58+08:00"
     },
+    "e1c6862ce1f2.webp": {
+      "sha256_12": "e1c6862ce1f2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 781,
+      "bytes": 23984,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/large/public/p1215749374.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:03+08:00"
+    },
+    "e1dedec7d2ff.webp": {
+      "sha256_12": "e1dedec7d2ff",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 674,
+      "bytes": 30686,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1215641679.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
     "e201df84d5c8.webp": {
       "sha256_12": "e201df84d5c8",
       "ext": "webp",
@@ -5300,6 +10229,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:35+08:00"
     },
+    "e26efcdb1361.webp": {
+      "sha256_12": "e26efcdb1361",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 822,
+      "bytes": 60864,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757257997.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:04+08:00"
+    },
     "e2942709b404.webp": {
       "sha256_12": "e2942709b404",
       "ext": "webp",
@@ -5314,6 +10257,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:58:17+08:00"
     },
+    "e2cc9619a07c.webp": {
+      "sha256_12": "e2cc9619a07c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 585,
+      "bytes": 16524,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1217705119.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:05+08:00"
+    },
     "e325e4a5dee4.webp": {
       "sha256_12": "e325e4a5dee4",
       "ext": "webp",
@@ -5327,6 +10284,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:17:30+08:00"
+    },
+    "e329ed05b7a6.webp": {
+      "sha256_12": "e329ed05b7a6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 2623,
+      "bytes": 121734,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757205782.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "e3d2378be629.webp": {
+      "sha256_12": "e3d2378be629",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 1633,
+      "bytes": 75832,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1214936557.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
     },
     "e453d40fab3d.webp": {
       "sha256_12": "e453d40fab3d",
@@ -5398,6 +10383,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:43+08:00"
     },
+    "e527d2ff41dc.webp": {
+      "sha256_12": "e527d2ff41dc",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 18668,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1204585987.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
     "e565eeeae6cf.webp": {
       "sha256_12": "e565eeeae6cf",
       "ext": "webp",
@@ -5426,6 +10425,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:01+08:00"
     },
+    "e5ae8eb87d13.webp": {
+      "sha256_12": "e5ae8eb87d13",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 471,
+      "bytes": 29148,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1216478293.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
     "e5c0fd0511d6.webp": {
       "sha256_12": "e5c0fd0511d6",
       "ext": "webp",
@@ -5453,6 +10466,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:37:15+08:00"
+    },
+    "e6a02e4a0aa7.webp": {
+      "sha256_12": "e6a02e4a0aa7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1613,
+      "bytes": 104270,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p757048213.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
     },
     "e7700122b6d5.webp": {
       "sha256_12": "e7700122b6d5",
@@ -5510,6 +10537,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:36:45+08:00"
     },
+    "eac7b399d92d.webp": {
+      "sha256_12": "eac7b399d92d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 784,
+      "height": 1920,
+      "bytes": 122188,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756532957.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
     "eb418dde1b00.webp": {
       "sha256_12": "eb418dde1b00",
       "ext": "webp",
@@ -5551,6 +10592,48 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:31:58+08:00"
+    },
+    "ebf4752e247f.webp": {
+      "sha256_12": "ebf4752e247f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 53178,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443981.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
+    "ec6363ff08cb.webp": {
+      "sha256_12": "ec6363ff08cb",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1302,
+      "bytes": 113222,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975142.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "ed0cdb58a594.webp": {
+      "sha256_12": "ed0cdb58a594",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 2006,
+      "bytes": 82822,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217784823.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "ed33af4c1fee.webp": {
       "sha256_12": "ed33af4c1fee",
@@ -5594,6 +10677,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:43+08:00"
     },
+    "ee4c7ccdcdf1.webp": {
+      "sha256_12": "ee4c7ccdcdf1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 427,
+      "height": 420,
+      "bytes": 17388,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1197420240.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:25+08:00"
+    },
     "eea5da17cb23.gif": {
       "sha256_12": "eea5da17cb23",
       "ext": "gif",
@@ -5607,6 +10704,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:44+08:00"
+    },
+    "eec147d121d1.webp": {
+      "sha256_12": "eec147d121d1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 540,
+      "height": 540,
+      "bytes": 8716,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1068436331.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "eec8af63674f.webp": {
+      "sha256_12": "eec8af63674f",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 450,
+      "bytes": 18734,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1207602073.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:56+08:00"
     },
     "ef0e40f3c521.webp": {
       "sha256_12": "ef0e40f3c521",
@@ -5636,6 +10761,34 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:43+08:00"
     },
+    "ef35fa82fdf7.webp": {
+      "sha256_12": "ef35fa82fdf7",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 266916,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756961084.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
+    "ef383b36a5a2.webp": {
+      "sha256_12": "ef383b36a5a2",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 596,
+      "height": 585,
+      "bytes": 11680,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1212381371.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
     "efb3fb998d32.webp": {
       "sha256_12": "efb3fb998d32",
       "ext": "webp",
@@ -5649,6 +10802,34 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-07T10:00:28+08:00"
+    },
+    "f0278044ac45.webp": {
+      "sha256_12": "f0278044ac45",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1843,
+      "bytes": 231438,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975115.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:18+08:00"
+    },
+    "f17feced7e6a.webp": {
+      "sha256_12": "f17feced7e6a",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 578,
+      "height": 539,
+      "bytes": 18436,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1213440473.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
     },
     "f21ed4d0e392.gif": {
       "sha256_12": "f21ed4d0e392",
@@ -5721,6 +10902,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:16:08+08:00"
     },
+    "f41ec6561fee.webp": {
+      "sha256_12": "f41ec6561fee",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 294,
+      "bytes": 8454,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1206541855.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:54+08:00"
+    },
     "f46bdef9493e.webp": {
       "sha256_12": "f46bdef9493e",
       "ext": "webp",
@@ -5749,6 +10944,21 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:00:26+08:00"
     },
+    "f4c28b011786.webp": {
+      "sha256_12": "f4c28b011786",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1168,
+      "bytes": 239342,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756821504.jpg",
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756892883.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:58+08:00"
+    },
     "f4c2dbc3abcb.webp": {
       "sha256_12": "f4c2dbc3abcb",
       "ext": "webp",
@@ -5763,6 +10973,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T10:03:28+08:00"
     },
+    "f542037ebee8.webp": {
+      "sha256_12": "f542037ebee8",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1107,
+      "bytes": 86898,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975155.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
     "f5b0848578cd.webp": {
       "sha256_12": "f5b0848578cd",
       "ext": "webp",
@@ -5776,6 +11000,62 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:27:31+08:00"
+    },
+    "f6053ecf37f6.webp": {
+      "sha256_12": "f6053ecf37f6",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 598,
+      "bytes": 16532,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1193192017.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:24+08:00"
+    },
+    "f619047761ea.webp": {
+      "sha256_12": "f619047761ea",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 600,
+      "bytes": 10268,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1195988619.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
+    "f6587eb7f219.webp": {
+      "sha256_12": "f6587eb7f219",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 388,
+      "bytes": 7276,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1213298793.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
+    },
+    "f6b413ffca73.webp": {
+      "sha256_12": "f6b413ffca73",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 585,
+      "bytes": 14358,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1213289148.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:22+08:00"
     },
     "f6cf39d0ae8d.webp": {
       "sha256_12": "f6cf39d0ae8d",
@@ -5819,6 +11099,62 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:20:12+08:00"
     },
+    "f71d72d25bcd.webp": {
+      "sha256_12": "f71d72d25bcd",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1319,
+      "bytes": 75562,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p757244190.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "f76efd38b2e1.webp": {
+      "sha256_12": "f76efd38b2e1",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1803,
+      "bytes": 153250,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975127.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "f7d7c6f19623.webp": {
+      "sha256_12": "f7d7c6f19623",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 4814,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1076567757.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:05:01+08:00"
+    },
+    "f865d918fb71.webp": {
+      "sha256_12": "f865d918fb71",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1300,
+      "bytes": 86690,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1215807170.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
+    },
     "f8c63b78732e.webp": {
       "sha256_12": "f8c63b78732e",
       "ext": "webp",
@@ -5847,6 +11183,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:17:24+08:00"
     },
+    "f97ae0dbd91d.webp": {
+      "sha256_12": "f97ae0dbd91d",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 150,
+      "height": 150,
+      "bytes": 2090,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p969684710.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:50:06+08:00"
+    },
     "f97c2b6105ad.webp": {
       "sha256_12": "f97c2b6105ad",
       "ext": "webp",
@@ -5860,6 +11210,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:38+08:00"
+    },
+    "f98356e87637.webp": {
+      "sha256_12": "f98356e87637",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1803,
+      "bytes": 144088,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya3.doubanio.com/view/group_topic/l/public/p756975123.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
     },
     "f9cd28a25e68.webp": {
       "sha256_12": "f9cd28a25e68",
@@ -5889,6 +11253,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:31:58+08:00"
     },
+    "faf2c73be456.webp": {
+      "sha256_12": "faf2c73be456",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 433,
+      "bytes": 16320,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p1216877760.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:20+08:00"
+    },
     "fb48781f699a.webp": {
       "sha256_12": "fb48781f699a",
       "ext": "webp",
@@ -5902,6 +11280,76 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:18:02+08:00"
+    },
+    "fbc435187b2c.webp": {
+      "sha256_12": "fbc435187b2c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1835,
+      "bytes": 118874,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756975162.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:19+08:00"
+    },
+    "fbc6d02f06ce.webp": {
+      "sha256_12": "fbc6d02f06ce",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 240,
+      "height": 240,
+      "bytes": 4494,
+      "is_animated": false,
+      "source_keys": [
+        "https://img9.doubanio.com/view/richtext/s/public/p1190891444.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:16+08:00"
+    },
+    "fbef45e86870.webp": {
+      "sha256_12": "fbef45e86870",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 1266,
+      "bytes": 61736,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/large/public/p1217582843.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:55+08:00"
+    },
+    "fc1527e4634c.webp": {
+      "sha256_12": "fc1527e4634c",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 270,
+      "height": 270,
+      "bytes": 6072,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/s/public/p1215944801.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:57+08:00"
+    },
+    "fc505e785d36.webp": {
+      "sha256_12": "fc505e785d36",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 269,
+      "height": 275,
+      "bytes": 11240,
+      "is_animated": false,
+      "source_keys": [
+        "https://img3.doubanio.com/view/richtext/s/public/p978104459.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:26+08:00"
     },
     "fd31fd7af8ad.webp": {
       "sha256_12": "fd31fd7af8ad",
@@ -5931,6 +11379,21 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:37:15+08:00"
     },
+    "fe9723b17d46.webp": {
+      "sha256_12": "fe9723b17d46",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 600,
+      "height": 586,
+      "bytes": 13200,
+      "is_animated": false,
+      "source_keys": [
+        "https://img2.doubanio.com/view/richtext/large/public/p1205758101.webp",
+        "https://img3.doubanio.com/view/richtext/large/public/p1205944147.webp"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T17:04:53+08:00"
+    },
     "febe294768f6.webp": {
       "sha256_12": "febe294768f6",
       "ext": "webp",
@@ -5945,6 +11408,20 @@
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T14:57:48+08:00"
     },
+    "ff3b96c38786.webp": {
+      "sha256_12": "ff3b96c38786",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 53018,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756443967.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:21+08:00"
+    },
     "ff6659da9ca1.webp": {
       "sha256_12": "ff6659da9ca1",
       "ext": "webp",
@@ -5958,6 +11435,20 @@
       ],
       "synced_to_r2": false,
       "first_seen_at": "2026-12-03T15:29:38+08:00"
+    },
+    "ffc48621b223.webp": {
+      "sha256_12": "ffc48621b223",
+      "ext": "webp",
+      "mime": "image/webp",
+      "width": 1080,
+      "height": 1396,
+      "bytes": 142520,
+      "is_animated": false,
+      "source_keys": [
+        "https://nenya.doubanio.com/view/group_topic/l/public/p756812828.jpg"
+      ],
+      "synced_to_r2": false,
+      "first_seen_at": "2026-12-14T16:58:17+08:00"
     }
   }
 }
