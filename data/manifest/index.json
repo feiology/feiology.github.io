@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-14T17:05:03+08:00",
+  "updated_at": "2026-12-14T17:44:21+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -612,6 +612,16 @@
       "last_archived_at": "2026-12-14T16:58:25+08:00",
       "capture_count": 1
     },
+    "douban_topic_507024944": {
+      "doc_code": "DOC-DB-507024944",
+      "file": "data/corpus/douban/2026-11/db-507024944.md",
+      "source_url": "https://www.douban.com/group/topic/507024944/",
+      "title": "我觉得撮合ltp和支持ltp遣词都太轻了，这叫歌颂ltp。宣传的时候请划重点《歌颂ltp》",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:15+08:00",
+      "last_archived_at": "2026-12-14T17:44:15+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507025434": {
       "doc_code": "DOC-DB-507025434",
       "file": "data/corpus/douban/2026-11/db-507025434.md",
@@ -620,6 +630,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T15:18:23+08:00",
       "last_archived_at": "2026-12-03T15:18:23+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507025744": {
+      "doc_code": "DOC-DB-507025744",
+      "file": "data/corpus/douban/2026-11/db-507025744.md",
+      "source_url": "https://www.douban.com/group/topic/507025744/",
+      "title": "未成年写歌的采访链接谁有呀找不到了",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:16+08:00",
+      "last_archived_at": "2026-12-14T17:44:16+08:00",
       "capture_count": 1
     },
     "douban_topic_507027593": {
@@ -710,6 +730,26 @@
       "status": "active",
       "first_archived_at": "2026-12-03T15:17:40+08:00",
       "last_archived_at": "2026-12-03T15:17:40+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507057683": {
+      "doc_code": "DOC-DB-507057683",
+      "file": "data/corpus/douban/2026-11/db-507057683.md",
+      "source_url": "https://www.douban.com/group/topic/507057683/",
+      "title": "1219创作故事中国新闻网原报道。",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:14+08:00",
+      "last_archived_at": "2026-12-14T17:44:14+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507058510": {
+      "doc_code": "DOC-DB-507058510",
+      "file": "data/corpus/douban/2026-11/db-507058510.md",
+      "source_url": "https://www.douban.com/group/topic/507058510/",
+      "title": "飞学王道｜许飞和她的朋友们",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:16+08:00",
+      "last_archived_at": "2026-12-14T17:44:16+08:00",
       "capture_count": 1
     },
     "douban_topic_507060421": {
@@ -842,6 +882,16 @@
       "last_archived_at": "2026-12-03T15:15:35+08:00",
       "capture_count": 1
     },
+    "douban_topic_507128628": {
+      "doc_code": "DOC-DB-507128628",
+      "file": "data/corpus/douban/2026-11/db-507128628.md",
+      "source_url": "https://www.douban.com/group/topic/507128628/",
+      "title": "飞学王道｜飞飞你的歌到底是写给谁的？",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:17+08:00",
+      "last_archived_at": "2026-12-14T17:44:17+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507136467": {
       "doc_code": "DOC-DB-507136467",
       "file": "data/corpus/douban/2026-11/db-507136467.md",
@@ -850,6 +900,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T15:15:13+08:00",
       "last_archived_at": "2026-12-03T15:15:13+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507138231": {
+      "doc_code": "DOC-DB-507138231",
+      "file": "data/corpus/douban/2026-11/db-507138231.md",
+      "source_url": "https://www.douban.com/group/topic/507138231/",
+      "title": "碟言碟语｜为郑渊洁洗dy",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:19+08:00",
+      "last_archived_at": "2026-12-14T17:44:19+08:00",
       "capture_count": 1
     },
     "douban_topic_507153890": {
@@ -1082,6 +1142,16 @@
       "last_archived_at": "2026-12-03T14:18:03+08:00",
       "capture_count": 1
     },
+    "douban_topic_507247030": {
+      "doc_code": "DOC-DB-507247030",
+      "file": "data/corpus/douban/2026-11/db-507247030.md",
+      "source_url": "https://www.douban.com/group/topic/507247030/",
+      "title": "飞学王道｜大学名额和ltp可以放一起铺",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:17+08:00",
+      "last_archived_at": "2026-12-14T17:44:17+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507248690": {
       "doc_code": "DOC-DB-507248690",
       "file": "data/corpus/douban/2026-11/db-507248690.md",
@@ -1110,6 +1180,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:59:25+08:00",
       "last_archived_at": "2026-12-03T14:59:25+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507261459": {
+      "doc_code": "DOC-DB-507261459",
+      "file": "data/corpus/douban/2026-11/db-507261459.md",
+      "source_url": "https://www.douban.com/group/topic/507261459/",
+      "title": "碟言碟语｜我觉得现在最需要铺的还是ltp和家暴娱乐化两则丑闻",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:18+08:00",
+      "last_archived_at": "2026-12-14T17:44:18+08:00",
       "capture_count": 1
     },
     "douban_topic_507267001": {
@@ -1180,6 +1260,16 @@
       "status": "active",
       "first_archived_at": "2026-12-07T10:00:29+08:00",
       "last_archived_at": "2026-12-07T10:00:29+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507314918": {
+      "doc_code": "DOC-DB-507314918",
+      "file": "data/corpus/douban/2026-12/db-507314918.md",
+      "source_url": "https://www.douban.com/group/topic/507314918/",
+      "title": "碟言碟语｜警惕共沉沦论：辟谣娜娜未成年时期与黄某恋情传言",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:19+08:00",
+      "last_archived_at": "2026-12-14T17:44:19+08:00",
       "capture_count": 1
     },
     "douban_topic_507394659": {
@@ -1522,6 +1612,16 @@
       "last_archived_at": "2026-12-14T16:58:17+08:00",
       "capture_count": 1
     },
+    "douban_topic_508282992": {
+      "doc_code": "DOC-DB-508282992",
+      "file": "data/corpus/douban/2026-12/db-508282992.md",
+      "source_url": "https://www.douban.com/group/topic/508282992/",
+      "title": "飞学王道｜新课件，1219男女主移居海外结婚生子幸福美满",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:15+08:00",
+      "last_archived_at": "2026-12-14T17:44:15+08:00",
+      "capture_count": 1
+    },
     "douban_topic_508293108": {
       "doc_code": "DOC-DB-508293108",
       "file": "data/corpus/douban/2026-12/db-508293108.md",
@@ -1570,6 +1670,16 @@
       "status": "active",
       "first_archived_at": "2026-12-14T17:05:02+08:00",
       "last_archived_at": "2026-12-14T17:05:02+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508372134": {
+      "doc_code": "DOC-DB-508372134",
+      "file": "data/corpus/douban/2026-12/db-508372134.md",
+      "source_url": "https://www.douban.com/group/topic/508372134/",
+      "title": "当大家说到飞飞给她的中年ltp朋友写歌追小孩，支持ltp朋友，一定要根据实际情况说那个孩子是初中生小孩，好吗！",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:19+08:00",
+      "last_archived_at": "2026-12-14T17:44:19+08:00",
       "capture_count": 1
     },
     "douban_topic_508386629": {
@@ -1630,6 +1740,16 @@
       "status": "active",
       "first_archived_at": "2026-12-14T17:04:56+08:00",
       "last_archived_at": "2026-12-14T17:04:56+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508589341": {
+      "doc_code": "DOC-DB-508589341",
+      "file": "data/corpus/douban/2026-12/db-508589341.md",
+      "source_url": "https://www.douban.com/group/topic/508589341/",
+      "title": "碟言碟语｜谁敢看CP粉想让上家接盘帮丑恢带小孩",
+      "status": "active",
+      "first_archived_at": "2026-12-14T17:44:20+08:00",
+      "last_archived_at": "2026-12-14T17:44:20+08:00",
       "capture_count": 1
     },
     "douban_topic_508606690": {
