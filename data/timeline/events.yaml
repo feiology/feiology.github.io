@@ -154,6 +154,20 @@ events:
       - "动态履历"
       - "学历核查"
 
+  - id: "evt-2016-08-ig-buxiangxin"
+    date: "2016-08-22"
+    date_precision: "day"
+    track: "history"
+    title: "认证 Instagram 账号摘发龙应台《不相信》并长期留存，涉役期退役口径前后冲突"
+    summary: "许飞蓝标认证 IG 账号（@xufei__feixu）摘发台湾作家龙应台《不相信》并刻意省略中间涉爱国定义敏感段，近期评论显示直至 2026 年底仍未删除；同期 2015–2016 年公开媒体对其退役时间表述相互冲突（2016-11-28《北京青年报》仍称战旗文工团干部）。"
+    evidence_docs:
+      - "DOC-DB-508765276"
+      - "DOC-DB-508771105"
+      - "DOC-DB-508766178"
+    tags:
+      - "公共言行"
+      - "服役核查"
+
   - id: "evt-2017-06-three-debt-lawsuits-lost"
     date: "2017-06-05"
     date_precision: "day"
@@ -265,3 +279,18 @@ events:
     tags:
       - "水军矩阵"
       - "公关反噬"
+
+  - id: "evt-2026-12-15-ig-hotsearch-and-mango"
+    date: "2026-12-15"
+    date_precision: "day"
+    track: "hhyq"
+    title: "2016 IG《不相信》原档与退役时间线曝光，同日现「年均 200 场」热搜与芒果补更花絮"
+    summary: "12 月 15 日午间，2016-08-22 认证 IG 摘发龙应台《不相信》原图及 2011–2016 退役口径冲突在豆瓣引发集中留档；同日微博现「#许飞年均200场为边疆战士慰问演出#」热搜，芒果 TV SVIP 亦同步补更两段《后会友期》双人花絮，央视文艺抖音置顶状态随之变动。"
+    evidence_docs:
+      - "DOC-DB-508765276"
+      - "DOC-DB-508766178"
+      - "DOC-DB-508767282"
+      - "DOC-DB-508773496"
+    tags:
+      - "公共言行"
+      - "舆情观察"
