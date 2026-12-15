@@ -48,55 +48,58 @@ for (const key of ARCHIVE_THEME_KEYS) {
   themeCounts[key] = entries.filter((e) => e.data.tags.includes(key)).length;
 }
 
-const unassignedCount = entries.filter(
-  (e) => (docToTopics.get(e.data.doc_code) || []).length === 0
-).length;
-const citedCount = entries.length - unassignedCount;
-
 const categoryKeys = ["evidence", "discourse", "show_clip", "pr_watch"] as const;
-const categoryCounts: Record<string, number> = {};
-for (const key of categoryKeys) {
-  categoryCounts[key] = entries.filter((e) => e.data.category === key).length;
-}
 ---
 
 <BaseLayout title="证据检索库" activeNav="corpus">
-  <header class="func-head">
-    <div class="fh-left">
-      <div class="kicker-mono">
-        FEIOLOGY CORPUS · STRUCTURED PUBLIC EVIDENCE DATABASE
-      </div>
-      <h1 class="fh-title">证据检索库</h1>
-      <p class="fh-desc">
-        经 A 级隐私脱敏与离线原图防炸固化的公共讨论与一手史料全库。全部 {entries.length} 份原件均已完成七大核查议题归类与白话摘要编目，支持按议题、分类、卷宗引证、关键词与热度多维组合检索。
-      </p>
-    </div>
-
-    <div class="fh-stats" aria-label="检索库统计">
-      <div class="fhs-cell">
-        <span class="fhs-label">TOTAL ARCHIVED</span>
-        <span class="fhs-val">{entries.length}</span>
-      </div>
-      <div class="fhs-cell">
-        <span class="fhs-label">THEMES · 核查议题</span>
-        <span class="fhs-val">{ARCHIVE_THEMES.length}</span>
-      </div>
-      <div class="fhs-cell">
-        <span class="fhs-label">CITED IN DOSSIERS</span>
-        <span class="fhs-val">{citedCount}</span>
-      </div>
-      <div class="fhs-cell">
-        <span class="fhs-label">OFFLINE MEDIA</span>
-        <span class="fhs-val">{mediaStats.totalCount}</span>
+  <header class="func-head is-compact">
+    <div class="fh-compact-row">
+      <div>
+        <h1 class="fh-title-sm">证据检索库</h1>
+        <p class="fh-desc-sm">
+          共收录 <b>{entries.length}</b> 份隐私脱敏原件与 <b>{mediaStats.totalCount}</b> 份离线图证，默认优先展示白话摘要，点击任意条目可核验完整原帖与截图。
+        </p>
       </div>
     </div>
   </header>
 
-  <section class="archive-toolbar" aria-label="档案库多维筛选与排序">
-    <div class="tb-themes" role="group" aria-label="按七大核查议题筛选">
-      <span class="tb-themes-label">THEMES · 按议题</span>
+  <section class="archive-toolbar is-v31" aria-label="档案库检索与议题筛选">
+    <div class="tb-search-row">
+      <input
+        id="corpus-filter-input"
+        class="arch-input"
+        type="search"
+        placeholder="搜索摘要、原帖标题、标签或编号（如：建党日、拉萨、1219、裁判文书）..."
+        aria-label="关键词筛选档案"
+      />
+
+      <div class="sort-controls">
+        <select
+          id="corpus-sort-select"
+          class="arch-select"
+          aria-label="排序方式"
+        >
+          <option value="published">最新发帖</option>
+          <option value="likes">点赞最高</option>
+          <option value="media">原图最多</option>
+          <option value="archived">最新入库</option>
+        </select>
+
+        <button
+          id="toggle-adv-filter"
+          class="adv-toggle-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="adv-filter-panel"
+        >
+          高级筛选 <span id="adv-badge" class="adv-badge" style="display:none;"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tb-themes is-compact" role="group" aria-label="按七大核查议题筛选">
       <button class="theme-btn is-active" type="button" data-theme="all">
-        全部议题 ({entries.length})
+        全部 ({entries.length})
       </button>
       {
         ARCHIVE_THEMES.map((theme) => (
@@ -107,72 +110,47 @@ for (const key of categoryKeys) {
       }
     </div>
 
-    <div class="tb-row" role="group" aria-label="按编入状态与内容分类筛选">
-      <button class="f-btn is-active" type="button" data-filter="all">
-        全部分类 ({entries.length})
-      </button>
-      {
-        categoryKeys.map((cat) => (
-          <button class="f-btn" type="button" data-filter={`cat:${cat}`}>
-            {CATEGORY_LABELS[cat]} ({categoryCounts[cat] || 0})
-          </button>
-        ))
-      }
-      <button
-        class="f-btn is-new-filter"
-        type="button"
-        data-filter="unassigned"
-      >
-        扩展原件 · 尚未正文引证 ({unassignedCount})
-      </button>
-    </div>
-
-    <div class="tb-row">
-      <input
-        id="corpus-filter-input"
-        class="arch-input"
-        type="search"
-        placeholder="检索标题、白话摘要、议题标签或编号（如：建党日、拉萨、1219、裁判文书、飞瓜）..."
-        aria-label="关键词筛选档案"
-      />
-
-      <div class="sort-controls">
-        <select
-          id="corpus-topic-select"
-          class="arch-select"
-          aria-label="按核心引证卷宗筛选"
-        >
-          <option value="all">核心引证卷宗：全部</option>
-          {
-            topics.map((t) => (
-              <option value={t.data.id}>
-                第 {String(t.data.order).padStart(2, "0")} 卷宗（
-                {t.data.evidence_docs.length}）
-              </option>
-            ))
-          }
-        </select>
-
-        <select
-          id="corpus-sort-select"
-          class="arch-select"
-          aria-label="排序方式"
-        >
-          <option value="published">排序：发布时间（新→旧）</option>
-          <option value="likes">排序：点赞最高</option>
-          <option value="media">排序：原图最多</option>
-          <option value="archived">排序：归档最新</option>
-        </select>
+    <div id="adv-filter-panel" class="tb-adv-panel" hidden>
+      <div class="tb-adv-group" role="group" aria-label="按内容分类筛选">
+        <button class="f-btn is-active" type="button" data-filter="all">
+          全部分类 <span class="f-cnt" data-cat-count="all"></span>
+        </button>
+        {
+          categoryKeys.map((cat) => (
+            <button class="f-btn" type="button" data-filter={`cat:${cat}`}>
+              {CATEGORY_LABELS[cat]}{" "}
+              <span class="f-cnt" data-cat-count={`cat:${cat}`}></span>
+            </button>
+          ))
+        }
+        <button class="f-btn" type="button" data-filter="unassigned">
+          扩展原件 <span class="f-cnt" data-cat-count="unassigned"></span>
+        </button>
       </div>
+
+      <select
+        id="corpus-topic-select"
+        class="arch-select"
+        aria-label="按核心引证卷宗筛选"
+      >
+        <option value="all">核心引证卷宗：全部</option>
+        {
+          topics.map((t) => (
+            <option value={t.data.id}>
+              第 {String(t.data.order).padStart(2, "0")} 卷宗（
+              {t.data.evidence_docs.length}）
+            </option>
+          ))
+        }
+      </select>
     </div>
   </section>
 
-  <div class="arch-table-head" aria-hidden="true">
-    <span>DOC_CODE</span>
-    <span>案卷标题、白话摘要与议题索引</span>
+  <div class="arch-table-head is-v31" aria-hidden="true">
+    <span>编号</span>
+    <span>白话摘要与原帖标题</span>
     <span>分类</span>
-    <span>图证 / 评论</span>
-    <span>点赞</span>
+    <span>图证 / 热度</span>
     <span style="text-align: right;">发布日期</span>
   </div>
 
@@ -185,13 +163,19 @@ for (const key of categoryKeys) {
         const docThemes = entry.data.tags.filter((t) =>
           ARCHIVE_THEME_KEYS.includes(t)
         );
+        const primaryTheme = docThemes[0];
+        const primaryTopic = linkedTopics[0];
         const likes = entry.data.metrics.like_count ?? 0;
         const mediaCount = entry.data.media_hashes.length;
         const commentCount = entry.data.metrics.archived_comments;
+        const hasSummary = Boolean(entry.data.summary && entry.data.summary.trim());
+        const primaryText = hasSummary ? entry.data.summary : entry.data.title;
+        const catLabel =
+          CATEGORY_LABELS[entry.data.category] || entry.data.category;
 
         return (
           <a
-            class="arch-row"
+            class="arch-row is-v31"
             href={withBase(`/corpus/${slug}`)}
             data-category={entry.data.category}
             data-unassigned={isUnassigned ? "1" : "0"}
@@ -203,40 +187,51 @@ for (const key of categoryKeys) {
             data-likes={String(likes)}
             data-media={String(mediaCount)}
           >
-            <span class="ar-code">{entry.data.doc_code}</span>
+            <span class="ar-code ar-desktop-only">{entry.data.doc_code}</span>
 
-            <div>
-              <div class="ar-title">{entry.data.title}</div>
-              {entry.data.summary && (
-                <div class="ar-summary">{entry.data.summary}</div>
+            <div class="ar-main-col">
+              <div class="ar-title is-plain">{primaryText}</div>
+              {hasSummary && (
+                <div class="ar-orig-title">原帖：{entry.data.title}</div>
               )}
-              <div class="ar-chips">
-                {docThemes.map((th) => (
-                  <span class={`theme-chip v${themeVolumeMap.get(th) || 1}`}>
-                    {th}
+              <div class="ar-chips is-compact">
+                {primaryTheme && (
+                  <span
+                    class={`theme-chip v${themeVolumeMap.get(primaryTheme) || 1}`}
+                  >
+                    {primaryTheme}
                   </span>
-                ))}
-                {linkedTopics.map((t) => (
-                  <span class={`ref-chip v${t.volume}`}>
-                    第 {String(t.order).padStart(2, "0")} 卷宗引证
+                )}
+                {primaryTopic && (
+                  <span class={`ref-chip v${primaryTopic.volume}`}>
+                    卷宗 {String(primaryTopic.order).padStart(2, "0")} 引证
                   </span>
-                ))}
+                )}
+              </div>
+              <div class="ar-mobile-meta">
+                <span>{catLabel}</span>
+                <span>·</span>
+                <span>{mediaCount} 图</span>
+                <span>·</span>
+                <span>{likes} 赞</span>
+                <span>·</span>
+                <span>{entry.data.published_at.slice(0, 10)}</span>
               </div>
             </div>
 
-            <div>
+            <div class="ar-desktop-only">
               <span class={`cat-badge cat-${entry.data.category}`}>
-                {CATEGORY_LABELS[entry.data.category] || entry.data.category}
+                {catLabel}
               </span>
             </div>
 
-            <span class="ar-mono">
-              {mediaCount} 图 · {commentCount} 评
+            <span class="ar-mono ar-desktop-only">
+              {mediaCount} 图 · {likes} 赞
             </span>
 
-            <span class="ar-mono">{likes} 赞</span>
-
-            <span class="ar-date">{entry.data.published_at.slice(0, 10)}</span>
+            <span class="ar-date ar-desktop-only">
+              {entry.data.published_at.slice(0, 10)}
+            </span>
           </a>
         );
       })
@@ -245,9 +240,9 @@ for (const key of categoryKeys) {
 
   <div
     id="corpus-empty"
-    style="display:none; padding: 42px 46px; color: var(--ink-muted); font-size: 14.5px;"
+    style="display:none; padding: 42px 24px; text-align: center; color: var(--ink-muted); font-size: 14px;"
   >
-    没有符合当前筛选条件的归档案卷，请尝试放宽关键词或切换议题与分类。
+    没有符合当前筛选条件的归档案卷，请尝试放宽关键词或切换议题。
   </div>
 
   <nav class="arch-pager" id="corpus-pager" aria-label="档案列表分页">
@@ -268,9 +263,15 @@ for (const key of categoryKeys) {
       const filterBtns = Array.from(
         document.querySelectorAll(".f-btn[data-filter]")
       );
+      const catCountEls = Array.from(
+        document.querySelectorAll("[data-cat-count]")
+      );
       const input = document.getElementById("corpus-filter-input");
       const topicSelect = document.getElementById("corpus-topic-select");
       const sortSelect = document.getElementById("corpus-sort-select");
+      const advToggle = document.getElementById("toggle-adv-filter");
+      const advPanel = document.getElementById("adv-filter-panel");
+      const advBadge = document.getElementById("adv-badge");
 
       if (!listEl) return;
       const allRows = Array.from(listEl.querySelectorAll(".arch-row"));
@@ -303,6 +304,8 @@ for (const key of categoryKeys) {
           for (const b of filterBtns) {
             b.classList.toggle("is-active", b === matchBtn);
           }
+          if (advPanel) advPanel.hidden = false;
+          if (advToggle) advToggle.setAttribute("aria-expanded", "true");
         }
       }
 
@@ -314,6 +317,30 @@ for (const key of categoryKeys) {
       const urlTopic = params.get("topic");
       if (urlTopic && topicSelect) {
         topicSelect.value = urlTopic;
+        if (advPanel) advPanel.hidden = false;
+        if (advToggle) advToggle.setAttribute("aria-expanded", "true");
+      }
+
+      advToggle?.addEventListener("click", () => {
+        if (!advPanel) return;
+        const willOpen = advPanel.hidden;
+        advPanel.hidden = !willOpen;
+        advToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+
+      function syncUrl() {
+        const next = new URLSearchParams();
+        if (activeTheme !== "all") next.set("theme", activeTheme);
+        if (activeFilter !== "all") next.set("filter", activeFilter);
+        const q = (input?.value || "").trim();
+        if (q) next.set("q", q);
+        const topicVal = topicSelect?.value || "all";
+        if (topicVal !== "all") next.set("topic", topicVal);
+        const qs = next.toString();
+        const targetUrl = qs
+          ? `${window.location.pathname}?${qs}`
+          : window.location.pathname;
+        window.history.replaceState(null, "", targetUrl);
       }
 
       function sortRows(rows, mode) {
@@ -341,24 +368,27 @@ for (const key of categoryKeys) {
         });
       }
 
-      function render(resetPage) {
+      function render(resetPage, shouldSyncUrl) {
         if (resetPage) currentPage = 1;
         const q = (input?.value || "").trim().toLowerCase();
         const topicFilter = topicSelect?.value || "all";
         const sortMode = sortSelect?.value || "published";
 
-        const matched = allRows.filter((row) => {
+        // Update advanced filter indicator badge
+        const advCount =
+          (activeFilter !== "all" ? 1 : 0) + (topicFilter !== "all" ? 1 : 0);
+        if (advBadge) {
+          advBadge.style.display = advCount > 0 ? "inline-flex" : "none";
+          advBadge.textContent = String(advCount);
+        }
+
+        // First filter by theme + query + topic to compute live category counts
+        const baseMatched = allRows.filter((row) => {
           if (activeTheme !== "all") {
             const themeList = (row.getAttribute("data-themes") || "")
               .split(",")
               .filter(Boolean);
             if (!themeList.includes(activeTheme)) return false;
-          }
-          if (activeFilter === "unassigned") {
-            if (row.getAttribute("data-unassigned") !== "1") return false;
-          } else if (activeFilter.startsWith("cat:")) {
-            const cat = activeFilter.slice(4);
-            if (row.getAttribute("data-category") !== cat) return false;
           }
           if (topicFilter !== "all") {
             const topicList = (row.getAttribute("data-topics") || "")
@@ -370,6 +400,34 @@ for (const key of categoryKeys) {
             const hay = row.getAttribute("data-search") || "";
             const terms = q.split(/\s+/).filter(Boolean);
             if (!terms.every((t) => hay.includes(t))) return false;
+          }
+          return true;
+        });
+
+        // Update dynamic category pill counts inside Advanced Filters
+        for (const el of catCountEls) {
+          const key = el.getAttribute("data-cat-count") || "all";
+          let cnt = baseMatched.length;
+          if (key === "unassigned") {
+            cnt = baseMatched.filter(
+              (r) => r.getAttribute("data-unassigned") === "1"
+            ).length;
+          } else if (key.startsWith("cat:")) {
+            const cat = key.slice(4);
+            cnt = baseMatched.filter(
+              (r) => r.getAttribute("data-category") === cat
+            ).length;
+          }
+          el.textContent = `(${cnt})`;
+        }
+
+        // Apply active category filter
+        const matched = baseMatched.filter((row) => {
+          if (activeFilter === "unassigned") {
+            return row.getAttribute("data-unassigned") === "1";
+          }
+          if (activeFilter.startsWith("cat:")) {
+            return row.getAttribute("data-category") === activeFilter.slice(4);
           }
           return true;
         });
@@ -402,8 +460,8 @@ for (const key of categoryKeys) {
         if (pagerSummary) {
           pagerSummary.textContent =
             total === 0
-              ? "共 0 份匹配案卷"
-              : `显示第 ${startIdx + 1}–${endIdx} 份 · 共 ${total} 份匹配案卷（第 ${currentPage}/${totalPages} 页）`;
+              ? "共 0 份匹配原件"
+              : `显示第 ${startIdx + 1}–${endIdx} 份 · 共 ${total} 份（第 ${currentPage}/${totalPages} 页）`;
         }
 
         if (pagerBtns) {
@@ -418,7 +476,7 @@ for (const key of categoryKeys) {
               if (!disabled && !isCur) {
                 btn.addEventListener("click", () => {
                   currentPage = page;
-                  render(false);
+                  render(false, false);
                   window.scrollTo({ top: 0, behavior: "smooth" });
                 });
               }
@@ -432,27 +490,29 @@ for (const key of categoryKeys) {
             addBtn("下一页 →", currentPage + 1, currentPage >= totalPages, false);
           }
         }
+
+        if (shouldSyncUrl) syncUrl();
       }
 
       for (const btn of themeBtns) {
         btn.addEventListener("click", () => {
           activeTheme = btn.getAttribute("data-theme") || "all";
           for (const b of themeBtns) b.classList.toggle("is-active", b === btn);
-          render(true);
+          render(true, true);
         });
       }
       for (const btn of filterBtns) {
         btn.addEventListener("click", () => {
           activeFilter = btn.getAttribute("data-filter") || "all";
           for (const b of filterBtns) b.classList.toggle("is-active", b === btn);
-          render(true);
+          render(true, true);
         });
       }
-      input?.addEventListener("input", () => render(true));
-      topicSelect?.addEventListener("change", () => render(true));
-      sortSelect?.addEventListener("change", () => render(true));
+      input?.addEventListener("input", () => render(true, true));
+      topicSelect?.addEventListener("change", () => render(true, true));
+      sortSelect?.addEventListener("change", () => render(true, false));
 
-      render(false);
+      render(false, false);
     })();
   </script>
 </BaseLayout>

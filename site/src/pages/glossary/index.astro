@@ -3,27 +3,43 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { GLOSSARY_KIND_LABELS, withBase } from "../../lib/archive";
 
-const entries = await getCollection("glossary");
-const kindKeys = ["rhetoric", "concept", "slang"] as const;
+const rawEntries = await getCollection("glossary");
+// Pin the high-frequency abbreviation decoder ("ufo") first so newcomers see it immediately
+const entries = rawEntries.slice().sort((a, b) => {
+  if (a.data.id === "ufo") return -1;
+  if (b.data.id === "ufo") return 1;
+  return a.data.id.localeCompare(b.data.id);
+});
+const kindKeys = ["slang", "rhetoric", "concept"] as const;
 const kindCounts: Record<string, number> = {};
 for (const k of kindKeys) {
   kindCounts[k] = entries.filter((e) => e.data.kind === k).length;
 }
 ---
 
-<BaseLayout title="术语索引" activeNav="glossary">
-  <header class="func-head is-single">
-    <div class="fh-left">
-      <div class="kicker-mono">TERMINOLOGY &amp; SLANG DECODER · {entries.length} ENTRIES</div>
-      <h1 class="fh-title">术语索引与社区代称解码</h1>
-      <p class="fh-desc">
-        为非社区读者整理的分析概念、话术范式与论坛缩写/代称对照表。每个词条均标注始见时间、常见别名及可溯源的一手原件编号，便于无障碍阅读原始归档。
-      </p>
+<BaseLayout title="术语与缩写解码" activeNav="glossary">
+  <header class="func-head is-compact">
+    <div class="fh-compact-row">
+      <div>
+        <h1 class="fh-title-sm">术语与社区缩写解码</h1>
+        <p class="fh-desc-sm">
+          共收录 <b>{entries.length}</b> 条常见缩写、社区代称与分析概念，帮助外部读者无障碍核验原始归档。
+        </p>
+      </div>
     </div>
   </header>
 
-  <section class="archive-toolbar" aria-label="词条类型筛选">
-    <div class="tb-row" role="group" aria-label="按词条类别筛选">
+  <section class="archive-toolbar is-v31" aria-label="术语检索与分类筛选">
+    <div class="tb-search-row">
+      <input
+        id="glossary-filter-input"
+        class="arch-input"
+        type="search"
+        placeholder="速查缩写或术语（如：qc、ltp、hhyq、zzlc、50w、禁反言、堡垒）..."
+        aria-label="检索术语或缩写"
+      />
+    </div>
+    <div class="tb-row is-left" role="group" aria-label="按词条类别筛选">
       <button class="f-btn is-active" type="button" data-kind="all">
         全部词条 ({entries.length})
       </button>
@@ -44,6 +60,7 @@ for (const k of kindKeys) {
           class="gloss-cell"
           href={withBase(`/glossary/${entry.data.id}`)}
           data-kind={entry.data.kind}
+          data-search={`${entry.data.term} ${entry.data.aliases.join(" ")} ${entry.data.short_def} ${entry.data.tags.join(" ")}`.toLowerCase()}
         >
           <div>
             <div class="gloss-kind">
@@ -65,22 +82,46 @@ for (const k of kindKeys) {
     }
   </div>
 
+  <div
+    id="glossary-empty"
+    style="display:none; padding: 36px 24px; text-align: center; color: var(--ink-muted); font-size: 14px;"
+  >
+    未找到匹配的术语或缩写。
+  </div>
+
   <script is:inline>
     (() => {
       const buttons = Array.from(document.querySelectorAll(".f-btn[data-kind]"));
       const cards = Array.from(
         document.querySelectorAll("#glossary-grid .gloss-cell")
       );
+      const input = document.getElementById("glossary-filter-input");
+      const emptyEl = document.getElementById("glossary-empty");
+      let activeKind = "all";
+
+      function apply() {
+        const q = (input?.value || "").trim().toLowerCase();
+        let shown = 0;
+        for (const card of cards) {
+          const k = card.getAttribute("data-kind") || "";
+          const hay = card.getAttribute("data-search") || "";
+          const matchKind = activeKind === "all" || k === activeKind;
+          const matchQ = !q || hay.includes(q);
+          const vis = matchKind && matchQ;
+          card.style.display = vis ? "" : "none";
+          if (vis) shown++;
+        }
+        if (emptyEl) emptyEl.style.display = shown === 0 ? "block" : "none";
+      }
+
       for (const btn of buttons) {
         btn.addEventListener("click", () => {
-          const kind = btn.getAttribute("data-kind") || "all";
+          activeKind = btn.getAttribute("data-kind") || "all";
           for (const b of buttons) b.classList.toggle("is-active", b === btn);
-          for (const card of cards) {
-            const k = card.getAttribute("data-kind") || "";
-            card.style.display = kind === "all" || k === kind ? "" : "none";
-          }
+          apply();
         });
       }
+      input?.addEventListener("input", apply);
     })();
   </script>
 </BaseLayout>

@@ -43,7 +43,7 @@ const docThemes = entry.data.tags
   <header class="func-head is-single">
     <div class="fh-left">
       <div class="kicker-mono">
-        <a href={withBase("/corpus")}>← 返回证据检索库</a> · {entry.data.doc_code} ·{" "}
+        <a id="corpus-back-link" href={withBase("/corpus")}>← 返回证据库</a> · {entry.data.doc_code} ·{" "}
         {CATEGORY_LABELS[entry.data.category] || entry.data.category} · A 级隐私脱敏
       </div>
       <h1
@@ -145,6 +145,9 @@ const docThemes = entry.data.tags
   </div>
 
   <div class="detail-body-wrap">
+    <div id="comments-notice" class="comments-notice" hidden>
+      以下为原帖脱敏留存的社区高赞讨论，可能包含论坛缩写或口语表达；如需速查缩写含义，请参阅<a href={withBase("/glossary/ufo")}>社区缩写解码表</a>。
+    </div>
     <article class="prose" id="corpus-prose">
       <Content />
     </article>
@@ -152,12 +155,23 @@ const docThemes = entry.data.tags
 
   <script is:inline>
     (() => {
+      const backLink = document.getElementById("corpus-back-link");
+      backLink?.addEventListener("click", (e) => {
+        try {
+          if (document.referrer && new URL(document.referrer).pathname.includes("/corpus")) {
+            e.preventDefault();
+            window.history.back();
+          }
+        } catch {}
+      });
+
       const buttons = Array.from(
         document.querySelectorAll(".tab-btn[data-tab-target]")
       );
       const panels = Array.from(
         document.querySelectorAll("#corpus-prose .tab-panel[data-tab-panel]")
       );
+      const commentsNotice = document.getElementById("comments-notice");
       if (buttons.length === 0 || panels.length === 0) return;
 
       function activate(name) {
@@ -171,6 +185,9 @@ const docThemes = entry.data.tags
             "is-active",
             panel.getAttribute("data-tab-panel") === name
           );
+        }
+        if (commentsNotice) {
+          commentsNotice.hidden = name !== "comments";
         }
       }
 
