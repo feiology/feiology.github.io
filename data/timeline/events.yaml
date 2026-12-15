@@ -90,6 +90,32 @@ events:
       - "11年告密门"
       - "当日反手取关"
 
+  - id: "evt-2012-05-tibet-geotag"
+    date: "2012-05-20"
+    date_precision: "day"
+    track: "history"
+    title: "确定现役期内穿军装在拉萨边防部队发带精准地理定位微博"
+    summary: "2012 年 5 月 20 日 12:10（确定在役期间），许飞身着带「中国人民解放军 成都军区」臂章迷彩服发微博称正在拉萨边防部队为战士唱完歌，并公开开启精确至「西藏自治区 拉萨市 堆龙德庆县 318国道 · 显示地图」的定位，由 2012-06-01 贴吧原帖完整留档。"
+    evidence_docs:
+      - "DOC-DB-508162989"
+    tags:
+      - "服役合规"
+      - "边防定位"
+
+  - id: "evt-2012-08-1219-interview"
+    date: "2012-08-09"
+    date_precision: "day"
+    track: "history"
+    title: "中国新闻网与网易娱乐报道《1219》创作背景，2015 年公众号再度追更"
+    summary: "2012 年公开专访中，许飞讲述原创歌曲《1219》系为 70 后男性好友追求 90 后初中女生所作并赞叹「好浪漫」；2015 年 3 月 25 日其在个人微信公众号问答中再次正面追更称男女主「已移居海外结婚生子，幸福美满」。"
+    evidence_docs:
+      - "DOC-DB-507057683"
+      - "DOC-DB-508282992"
+      - "DOC-DB-507025744"
+    tags:
+      - "1219争议"
+      - "公共言行"
+
   - id: "evt-2012-arbitration-lawyer-attempt"
     date: "2012"
     date_precision: "year"
@@ -101,6 +127,19 @@ events:
     tags:
       - "选择性哮喘"
       - "春秋笔法"
+
+  - id: "evt-2016-07-pku-nondegree"
+    date: "2016-07"
+    date_precision: "month"
+    track: "history"
+    title: "北大艺术学院发布非学历研修班简章，后被公开自述表述为「考上在职研究生」"
+    summary: "北京大学艺术学院官网 2016 年 7 月发布的《高级专门人才研修班招生简章》明确注明系「非学历教育」、学制一年半、学费 38,000 元、结业颁发结业证书；许飞则在公开自述长文中称「顺利考上北大艺术学院在职研究生」。"
+    evidence_docs:
+      - "DOC-DB-507029050"
+      - "DOC-DB-508483292"
+    tags:
+      - "动态履历"
+      - "学历核查"
 
   - id: "evt-2017-06-three-debt-lawsuits-lost"
     date: "2017-06-05"
@@ -128,6 +167,19 @@ events:
       - "王牌对王牌"
       - "话术复刻"
 
+  - id: "evt-2020-07-july1-weibo-blunder"
+    date: "2020-07-01"
+    date_precision: "day"
+    track: "history"
+    title: "4 月关注方方、7 月 1 日转发建党 99 周年微博配文「祖国母亲 99 岁生日快乐」"
+    summary: "2020 年 4 月 15 日微博超话名人动态记录其关注方方；7 月 1 日转发央视新闻建党 99 周年微博时自行配文混淆为「祖国母亲 99 岁生日快乐」，粉丝群连发提醒仍未及时修正。"
+    evidence_docs:
+      - "DOC-DB-507685784"
+      - "DOC-DB-508667616"
+    tags:
+      - "公共言行"
+      - "常识乌龙"
+
   - id: "evt-2022-batch-portrait-lawsuits"
     date: "2022"
     date_precision: "year"
@@ -141,6 +193,21 @@ events:
     tags:
       - "飞法学"
       - "批量诉讼"
+
+  - id: "evt-2024-10-qiuchen-travel"
+    date: "2024-10-29"
+    date_precision: "day"
+    track: "history"
+    title: "微博公开晒出与曾被官媒点名批评人员邱晨多次同游及年会同排合照"
+    summary: "2024 年 10 月许飞个人微博主动晒出与前《奇葩说》辩手邱晨等人同行出游照片，同年理想国年会现场亦有二人并排坐前排近景合影留档。"
+    evidence_docs:
+      - "DOC-DB-508667616"
+      - "DOC-DB-508686726"
+      - "DOC-DB-508732079"
+      - "DOC-DB-508752946"
+    tags:
+      - "公共言行"
+      - "涉争议人物"
 
   - id: "evt-2026-11-hhyq-backlash-and-refunds"
     date: "2026-11-27"
@@ -169,3 +236,19 @@ events:
     tags:
       - "后会友期"
       - "如日中天"
+
+  - id: "evt-2026-12-water-army-and-ai-backlash"
+    date: "2026-12-15"
+    date_precision: "day"
+    track: "hhyq"
+    title: "跨平台水军矩阵接连翻车，营销号反称自晒合照为「AI 合成」引发深度汇总"
+    summary: "12 月上中旬先后曝光 B 站双百万粉 UP 主共用同一 11 位商务手机号、抖音飞瓜受众精准四等分 25%、水军误入漫画「许飞在」超话及路人未关注异常连签两天；12 月 14–15 日营销号称 2024 自晒合照系 AI 合成，反而引发组内整理近景合影与完整立场原档汇总。"
+    evidence_docs:
+      - "DOC-DB-507811895"
+      - "DOC-DB-507857131"
+      - "DOC-DB-507909904"
+      - "DOC-DB-508728266"
+      - "DOC-DB-508752946"
+    tags:
+      - "水军矩阵"
+      - "公关反噬"

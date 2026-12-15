@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-14T17:44:21+08:00",
+  "updated_at": "2026-12-15T10:32:25+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -1542,6 +1542,16 @@
       "last_archived_at": "2026-12-14T17:04:56+08:00",
       "capture_count": 1
     },
+    "douban_topic_507857131": {
+      "doc_code": "DOC-DB-507857131",
+      "file": "data/corpus/douban/2026-12/db-507857131.md",
+      "source_url": "https://www.douban.com/group/topic/507857131/",
+      "title": "飞飞这个dy太幽默了 没啥sw原来很正常",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:20+08:00",
+      "last_archived_at": "2026-12-15T10:32:20+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507875114": {
       "doc_code": "DOC-DB-507875114",
       "file": "data/corpus/douban/2026-12/db-507875114.md",
@@ -1590,6 +1600,16 @@
       "status": "active",
       "first_archived_at": "2026-12-14T17:04:58+08:00",
       "last_archived_at": "2026-12-14T17:04:58+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508162989": {
+      "doc_code": "DOC-DB-508162989",
+      "file": "data/corpus/douban/2026-12/db-508162989.md",
+      "source_url": "https://www.douban.com/group/topic/508162989/",
+      "title": "飞学王道｜飞飞和她最爱的姐姐时间线",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:19+08:00",
+      "last_archived_at": "2026-12-15T10:32:19+08:00",
       "capture_count": 1
     },
     "douban_topic_508183557": {
@@ -1742,6 +1762,16 @@
       "last_archived_at": "2026-12-14T17:04:56+08:00",
       "capture_count": 1
     },
+    "douban_topic_508536780": {
+      "doc_code": "DOC-DB-508536780",
+      "file": "data/corpus/douban/2026-12/db-508536780.md",
+      "source_url": "https://www.douban.com/group/topic/508536780/",
+      "title": "一个小发现🫶不排除工作室有很多人的情况哈~",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:21+08:00",
+      "last_archived_at": "2026-12-15T10:32:21+08:00",
+      "capture_count": 1
+    },
     "douban_topic_508589341": {
       "doc_code": "DOC-DB-508589341",
       "file": "data/corpus/douban/2026-12/db-508589341.md",
@@ -1840,6 +1870,76 @@
       "status": "active",
       "first_archived_at": "2026-12-14T16:50:05+08:00",
       "last_archived_at": "2026-12-14T16:50:05+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508712313": {
+      "doc_code": "DOC-DB-508712313",
+      "file": "data/corpus/douban/2026-12/db-508712313.md",
+      "source_url": "https://www.douban.com/group/topic/508712313/",
+      "title": "一场以深情为名的权力倾轧",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:23+08:00",
+      "last_archived_at": "2026-12-15T10:32:23+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508724442": {
+      "doc_code": "DOC-DB-508724442",
+      "file": "data/corpus/douban/2026-12/db-508724442.md",
+      "source_url": "https://www.douban.com/group/topic/508724442/",
+      "title": "不得不看｜qc的辩论风格与老飞在hhyq中的话术对比",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:22+08:00",
+      "last_archived_at": "2026-12-15T10:32:22+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508728266": {
+      "doc_code": "DOC-DB-508728266",
+      "file": "data/corpus/douban/2026-12/db-508728266.md",
+      "source_url": "https://www.douban.com/group/topic/508728266/",
+      "title": "夏江南啊营销号又出来了 说是照片是ai合成的",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:23+08:00",
+      "last_archived_at": "2026-12-15T10:32:23+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508732079": {
+      "doc_code": "DOC-DB-508732079",
+      "file": "data/corpus/douban/2026-12/db-508732079.md",
+      "source_url": "https://www.douban.com/group/topic/508732079/",
+      "title": "补一张和qc的近距离合影",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:23+08:00",
+      "last_archived_at": "2026-12-15T10:32:23+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508751584": {
+      "doc_code": "DOC-DB-508751584",
+      "file": "data/corpus/douban/2026-12/db-508751584.md",
+      "source_url": "https://www.douban.com/group/topic/508751584/",
+      "title": "他置顶了评论区",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:22+08:00",
+      "last_archived_at": "2026-12-15T10:32:22+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508751770": {
+      "doc_code": "DOC-DB-508751770",
+      "file": "data/corpus/douban/2026-12/db-508751770.md",
+      "source_url": "https://www.douban.com/group/topic/508751770/",
+      "title": "碟言碟语｜连qc都敢洗了",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:24+08:00",
+      "last_archived_at": "2026-12-15T10:32:24+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508752946": {
+      "doc_code": "DOC-DB-508752946",
+      "file": "data/corpus/douban/2026-12/db-508752946.md",
+      "source_url": "https://www.douban.com/group/topic/508752946/",
+      "title": "立场从来不是被造yao出来的，而是自己做出来的（汇总楼）",
+      "status": "active",
+      "first_archived_at": "2026-12-15T10:32:24+08:00",
+      "last_archived_at": "2026-12-15T10:32:24+08:00",
       "capture_count": 1
     }
   }
