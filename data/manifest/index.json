@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-15T15:53:06+08:00",
+  "updated_at": "2026-12-15T16:30:03+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -1352,6 +1352,16 @@
       "last_archived_at": "2026-12-03T14:17:42+08:00",
       "capture_count": 1
     },
+    "douban_topic_507479785": {
+      "doc_code": "DOC-DB-507479785",
+      "file": "data/corpus/douban/2026-12/db-507479785.md",
+      "source_url": "https://www.douban.com/group/topic/507479785/",
+      "title": "飞学王道｜飞飞：我在文工团工作了8年",
+      "status": "active",
+      "first_archived_at": "2026-12-15T16:30:03+08:00",
+      "last_archived_at": "2026-12-15T16:30:03+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507481844": {
       "doc_code": "DOC-DB-507481844",
       "file": "data/corpus/douban/2026-12/db-507481844.md",
@@ -1390,6 +1400,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T14:17:33+08:00",
       "last_archived_at": "2026-12-03T14:17:33+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507511197": {
+      "doc_code": "DOC-DB-507511197",
+      "file": "data/corpus/douban/2026-12/db-507511197.md",
+      "source_url": "https://www.douban.com/group/topic/507511197/",
+      "title": "服yi时间",
+      "status": "active",
+      "first_archived_at": "2026-12-15T16:30:01+08:00",
+      "last_archived_at": "2026-12-15T16:30:01+08:00",
       "capture_count": 1
     },
     "douban_topic_507511361": {
@@ -1570,6 +1590,16 @@
       "status": "active",
       "first_archived_at": "2026-12-14T16:58:24+08:00",
       "last_archived_at": "2026-12-14T16:58:24+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507882728": {
+      "doc_code": "DOC-DB-507882728",
+      "file": "data/corpus/douban/2026-12/db-507882728.md",
+      "source_url": "https://www.douban.com/group/topic/507882728/",
+      "title": "飞学王道｜2016、2017飞飞马拉松",
+      "status": "active",
+      "first_archived_at": "2026-12-15T16:29:59+08:00",
+      "last_archived_at": "2026-12-15T16:29:59+08:00",
       "capture_count": 1
     },
     "douban_topic_507909904": {
