@@ -2,6 +2,9 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {
+  ARCHIVE_THEMES,
+  ARCHIVE_THEME_KEYS,
+  TOPIC_AUTO_THEMES,
   TOPIC_DIMENSION_LABELS,
   VOLUME_META,
   corpusSlugFromId,
@@ -25,8 +28,15 @@ for (const topic of topics) {
   }
 }
 
-const unassignedCount = corpusEntries.filter(
-  (entry) => !citedCodes.has(entry.data.doc_code)
+const themeCounts: Record<string, number> = {};
+for (const key of ARCHIVE_THEME_KEYS) {
+  themeCounts[key] = corpusEntries.filter((e) =>
+    e.data.tags.includes(key)
+  ).length;
+}
+
+const themedCount = corpusEntries.filter((e) =>
+  e.data.tags.some((t) => ARCHIVE_THEME_KEYS.includes(t))
 ).length;
 
 const recentDocs = corpusEntries.slice(0, 6);
@@ -35,44 +45,83 @@ const volumeNumbers = Array.from(new Set(topics.map((t) => t.data.volume))).sort
   (a, b) => a - b
 );
 const firstTopic = topics[0];
+
+const quickKeywords = [
+  "建党日",
+  "拉萨边防",
+  "1219",
+  "裁判文书",
+  "军艺",
+  "水军控评",
+  "如日中天",
+];
 ---
 
-<BaseLayout title="《飞学王道》完全手册" activeNav="home">
+<BaseLayout title="公共文献检索档案馆" activeNav="home">
   <section class="home-hero">
     <div class="hero-left">
       <div class="kicker-mono">
-        FEIOLOGY HANDBOOK · PUBLIC TEXT ARCHIVE · V2.0
+        FEIOLOGY PUBLIC ARCHIVE · FACT-CHECK &amp; EVIDENCE INDEX · V3.0
       </div>
-      <h1 class="hero-title is-bracket-lead">《飞学王道》完全手册</h1>
+      <h1 class="hero-title">FEIOLOGY · 公共文献检索档案馆</h1>
       <p class="hero-lead">
-        基于 {corpusEntries.length} 篇一线小组防炸档案编纂的「飞学」通识教材与公共文本观察档案：先拆动态履历与反内耗主体性，再学三大高频实战技法，再把二十年大案放回同一根时间轴，最后附普通人关系清醒自测清单。每条心法底下，都钉着可逐条核验的一手节目原片、旧帖记录与生效裁判文书。
+        面向公众开放的客观、可核验公共文献索引库。收录 {corpusEntries.length} 份完成 A 级隐私脱敏与原图离线固化的一手公开讨论、媒体原稿、司法裁判文书及跨平台舆情留档，按七大核查议题与四卷专题卷宗结构化编目，所有条目均提供白话摘要与原始图证溯源。
       </p>
+
+      <form
+        class="hero-search-form"
+        action={withBase("/corpus")}
+        method="get"
+        role="search"
+        aria-label="检索全部归档案卷"
+      >
+        <input
+          class="hero-search-input"
+          type="search"
+          name="q"
+          placeholder="输入关键词、时间、事件或档案编号检索全库（如：建党日、裁判文书、1219、拉萨、飞瓜）..."
+          aria-label="检索关键词"
+        />
+        <button class="hero-search-btn" type="submit">检索全库 →</button>
+      </form>
+
+      <div class="hero-quick-tags" aria-label="高频核查词快捷入口">
+        <span class="hero-qtag-label">HOT QUERIES · 快捷核查</span>
+        {
+          quickKeywords.map((kw) => (
+            <a
+              class="hero-qtag"
+              href={withBase(`/corpus?q=${encodeURIComponent(kw)}`)}
+            >
+              {kw}
+            </a>
+          ))
+        }
+      </div>
     </div>
 
-    <aside class="hero-colophon" aria-label="档案总览">
+    <aside class="hero-colophon" aria-label="档案馆藏概览">
       <div>
         <div class="colophon-stamp">
           <span>ARCHIVE COLOPHON</span>
-          <span>REV. 2026</span>
+          <span>REV. 2026.12</span>
         </div>
         <div class="colophon-rows">
           <div class="colophon-row">
-            <span>全书体例</span>
-            <b>{volumeNumbers.length} 卷 · {topics.length} 课</b>
+            <span>专题编目</span>
+            <b>{volumeNumbers.length} 卷 · {topics.length} 份卷宗</b>
           </div>
           <div class="colophon-row">
-            <span>防炸案卷</span>
-            <b>{corpusEntries.length} 篇</b>
+            <span>脱敏案卷</span>
+            <b>{corpusEntries.length} 份</b>
           </div>
           <div class="colophon-row">
-            <span>离线原图</span>
+            <span>离线图证</span>
             <b>{mediaStats.totalCount} 份</b>
           </div>
           <div class="colophon-row">
-            <span>
-              <span class="signal-dot" aria-hidden="true"></span>待编入新帖
-            </span>
-            <b>{unassignedCount} 篇</b>
+            <span>议题归类覆盖</span>
+            <b>{themedCount} / {corpusEntries.length}（7 大议题）</b>
           </div>
         </div>
       </div>
@@ -80,7 +129,7 @@ const firstTopic = topics[0];
       {
         firstTopic && (
           <a class="btn-ink" href={withBase(`/topics/${firstTopic.data.id}`)}>
-            <span>从第 01 课开始阅读</span>
+            <span>查阅第 01 卷宗 · 公共言行与底线核查</span>
             <span>→</span>
           </a>
         )
@@ -88,10 +137,80 @@ const firstTopic = topics[0];
     </aside>
   </section>
 
-  <div class="vol-jump-bar" role="group" aria-label="按卷次筛选全书目录">
-    <span class="vol-jump-label">SYLLABUS · 按卷筛选</span>
+  <section class="theme-hub" aria-label="七大核查议题速览">
+    <div class="theme-hub-bar">
+      <span class="vol-tag">INDEX · 07</span>
+      <h2 class="theme-hub-title">七大核查议题 · 事实速览</h2>
+      <span class="theme-hub-sub">
+        全部 {corpusEntries.length} 份一手原件均已完成议题打标与白话摘要，支持一键直达专题综述或全量原件检索
+      </span>
+      <a class="theme-hub-all" href={withBase("/corpus")}>
+        进入完整证据检索库 ({corpusEntries.length}) →
+      </a>
+    </div>
+
+    <div class="theme-grid">
+      {
+        ARCHIVE_THEMES.map((theme) => {
+          const cnt = themeCounts[theme.key] || 0;
+          return (
+            <article class="theme-card">
+              <div>
+                <div class="tc-head">
+                  <span class={`tc-code v${theme.volume}`}>{theme.code}</span>
+                  <span class="tc-count">{cnt} 份原件</span>
+                </div>
+                <h3 class="tc-title">{theme.label}</h3>
+                <p class="tc-desc">{theme.summary}</p>
+              </div>
+              <div class="tc-actions">
+                <a
+                  class="tc-link"
+                  href={withBase(`/topics/${theme.topicId}`)}
+                >
+                  专题卷宗 →
+                </a>
+                <a
+                  class="tc-link-sec"
+                  href={withBase(
+                    `/corpus?theme=${encodeURIComponent(theme.key)}`
+                  )}
+                >
+                  全部原件 ({cnt}) →
+                </a>
+              </div>
+            </article>
+          );
+        })
+      }
+
+      <article class="theme-card is-all-card">
+        <div>
+          <div class="tc-head">
+            <span class="tc-code">ALL</span>
+            <span class="tc-count">{corpusEntries.length} 份总库</span>
+          </div>
+          <h3 class="tc-title">全库多维检索与时间线</h3>
+          <p class="tc-desc">
+            支持按议题、分类、点赞热度、原图数量与关键词组合筛选全部 {corpusEntries.length} 份脱敏原件，或在 2004–2026 双轨时间轴中跨年核验。
+          </p>
+        </div>
+        <div class="tc-actions">
+          <a class="tc-link" href={withBase("/corpus")}>
+            证据检索库 →
+          </a>
+          <a class="tc-link-sec" href={withBase("/timeline")}>
+            20 年时间线 →
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="vol-jump-bar" role="group" aria-label="按卷次筛选专题卷宗">
+    <span class="vol-jump-label">DOSSIERS · 按卷浏览</span>
     <button class="vol-jump-pill is-active" type="button" data-vol-filter="all">
-      全部四卷 ({topics.length} 课)
+      全部四卷 ({topics.length} 份卷宗)
     </button>
     {
       volumeNumbers.map((vol) => {
@@ -122,22 +241,31 @@ const firstTopic = topics[0];
         };
         const volTopics = topics.filter((t) => t.data.volume === vol);
         const isFinale = volTopics.length === 1;
-        const gridColsClass =
-          volTopics.length === 2 ? "cols-2" : "cols-3";
+        const gridColsClass = volTopics.length === 2 ? "cols-2" : "cols-3";
 
         return (
-          <section class="vol-band" data-vol={String(vol)} data-vol-section={String(vol)}>
+          <section
+            class="vol-band"
+            data-vol={String(vol)}
+            data-vol-section={String(vol)}
+          >
             <div class="vol-bar">
               <span class="vol-tag">{meta.code}</span>
-              <h2 class="vol-title">{meta.cn} · {meta.title}</h2>
+              <h2 class="vol-title">
+                {meta.cn} · {meta.title}
+              </h2>
               {meta.subtitle && <span class="vol-sub">{meta.subtitle}</span>}
-              <span class="vol-cnt">{volTopics.length} 课</span>
+              <span class="vol-cnt">{volTopics.length} 份卷宗</span>
             </div>
 
             {isFinale ? (
               (() => {
                 const topic = volTopics[0];
                 const num = String(topic.data.order).padStart(2, "0");
+                const autoThemes = TOPIC_AUTO_THEMES[topic.data.id] || [];
+                const autoMatchedCount = corpusEntries.filter((e) =>
+                  e.data.tags.some((tag) => autoThemes.includes(tag))
+                ).length;
                 return (
                   <div class="finale-grid">
                     <a
@@ -149,17 +277,20 @@ const firstTopic = topics[0];
                         <span class="lc-meta">
                           {TOPIC_DIMENSION_LABELS[topic.data.dimension] ||
                             topic.data.dimension}{" "}
-                          · {topic.data.evidence_docs.length} 篇引证
+                          · {topic.data.evidence_docs.length} 核心引证
+                          {autoMatchedCount > topic.data.evidence_docs.length
+                            ? ` / ${autoMatchedCount} 同议题案卷`
+                            : ""}
                         </span>
                       </div>
                       <h3 class="lc-title">{topic.data.title}</h3>
                       <p class="lc-desc">{topic.data.thesis}</p>
                       <div class="lc-cta" style="margin-top: 14px;">
-                        进入本课学习 <span>→</span>
+                        查阅本篇卷宗 <span>→</span>
                       </div>
                     </a>
 
-                    <div class="finale-chips" aria-label="收官课程要点">
+                    <div class="finale-chips" aria-label="卷宗核查要点">
                       {topic.data.key_beats.map((beat) => (
                         <span class="beat-pill">{beat.label}</span>
                       ))}
@@ -171,6 +302,10 @@ const firstTopic = topics[0];
               <div class={`vol-grid ${gridColsClass}`}>
                 {volTopics.map((topic) => {
                   const num = String(topic.data.order).padStart(2, "0");
+                  const autoThemes = TOPIC_AUTO_THEMES[topic.data.id] || [];
+                  const autoMatchedCount = corpusEntries.filter((e) =>
+                    e.data.tags.some((tag) => autoThemes.includes(tag))
+                  ).length;
                   return (
                     <a
                       class="lesson-cell"
@@ -182,14 +317,17 @@ const firstTopic = topics[0];
                           <span class="lc-meta">
                             {TOPIC_DIMENSION_LABELS[topic.data.dimension] ||
                               topic.data.dimension}{" "}
-                            · {topic.data.evidence_docs.length} 篇引证
+                            · {topic.data.evidence_docs.length} 引证
+                            {autoMatchedCount > topic.data.evidence_docs.length
+                              ? ` · ${autoMatchedCount} 关联原件`
+                              : ""}
                           </span>
                         </div>
                         <h3 class="lc-title">{topic.data.title}</h3>
                         <p class="lc-desc">{topic.data.thesis}</p>
                       </div>
                       <div class="lc-cta">
-                        进入本课学习 <span>→</span>
+                        查阅本篇卷宗 <span>→</span>
                       </div>
                     </a>
                   );
@@ -205,9 +343,9 @@ const firstTopic = topics[0];
   <section class="home-lower">
     <div class="lower-col">
       <div class="band-head">
-        <h2>高频黑话速查</h2>
+        <h2>社区术语与暗语解码</h2>
         <a href={withBase("/glossary")}>
-          全部 {glossaryEntries.length} 条词典 →
+          全部 {glossaryEntries.length} 条术语索引 →
         </a>
       </div>
       <div class="gloss-mini-grid">
@@ -224,9 +362,9 @@ const firstTopic = topics[0];
 
     <div class="lower-col">
       <div class="band-head">
-        <h2>最近入库案卷</h2>
+        <h2>最新入库案卷</h2>
         <a href={withBase("/corpus")}>
-          进入 {corpusEntries.length} 篇档案库 →
+          检索全部 {corpusEntries.length} 份原件 →
         </a>
       </div>
       <div class="recent-list">
@@ -234,14 +372,22 @@ const firstTopic = topics[0];
           recentDocs.map((entry) => {
             const slug = corpusSlugFromId(entry.id);
             const isCited = citedCodes.has(entry.data.doc_code);
+            const primaryTheme = entry.data.tags.find((t) =>
+              ARCHIVE_THEME_KEYS.includes(t)
+            );
             return (
-              <a class="recent-row" href={withBase(`/corpus/${slug}`)}>
+              <a class="recent-row is-rich" href={withBase(`/corpus/${slug}`)}>
                 <span class="rec-code">{entry.data.doc_code}</span>
-                <span class="rec-title">{entry.data.title}</span>
+                <div class="rec-main">
+                  <span class="rec-title">{entry.data.title}</span>
+                  {entry.data.summary && (
+                    <span class="rec-sub">{entry.data.summary}</span>
+                  )}
+                </div>
                 <span
                   class={`status-badge ${isCited ? "is-cited" : "is-new"}`}
                 >
-                  {isCited ? "已引证" : "待编入"}
+                  {primaryTheme || (isCited ? "卷宗引证" : "已归档")}
                 </span>
               </a>
             );

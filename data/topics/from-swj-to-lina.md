@@ -1,6 +1,6 @@
 ---
 id: "from-swj-to-lina"
-order: 7
+order: 6
 volume: 3
 dimension: "history"
 status: "published"

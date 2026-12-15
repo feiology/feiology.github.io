@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
+  ARCHIVE_THEMES,
+  ARCHIVE_THEME_KEYS,
   CATEGORY_LABELS,
   corpusSlugFromId,
   loadMediaStats,
@@ -37,6 +39,15 @@ for (const t of topics) {
   }
 }
 
+const themeVolumeMap = new Map<string, number>(
+  ARCHIVE_THEMES.map((t) => [t.key, t.volume])
+);
+
+const themeCounts: Record<string, number> = {};
+for (const key of ARCHIVE_THEME_KEYS) {
+  themeCounts[key] = entries.filter((e) => e.data.tags.includes(key)).length;
+}
+
 const unassignedCount = entries.filter(
   (e) => (docToTopics.get(e.data.doc_code) || []).length === 0
 ).length;
@@ -49,29 +60,29 @@ for (const key of categoryKeys) {
 }
 ---
 
-<BaseLayout title="证据档案库" activeNav="corpus">
+<BaseLayout title="证据检索库" activeNav="corpus">
   <header class="func-head">
     <div class="fh-left">
       <div class="kicker-mono">
-        FEIOLOGY CORPUS · ANTI-CENSORSHIP EVIDENCE ARCHIVE
+        FEIOLOGY CORPUS · STRUCTURED PUBLIC EVIDENCE DATABASE
       </div>
-      <h1 class="fh-title">证据档案库</h1>
+      <h1 class="fh-title">证据检索库</h1>
       <p class="fh-desc">
-        经 A 级强脱敏清洗与离线原图防炸留存的豆瓣小组一手讨论全库。支持按「待编入新帖」、分类、所属课程、关键词与多维指标排序检索，面向未来 500–1000+ 篇持续扩容设计。
+        经 A 级隐私脱敏与离线原图防炸固化的公共讨论与一手史料全库。全部 {entries.length} 份原件均已完成七大核查议题归类与白话摘要编目，支持按议题、分类、卷宗引证、关键词与热度多维组合检索。
       </p>
     </div>
 
-    <div class="fh-stats" aria-label="档案库统计">
+    <div class="fh-stats" aria-label="检索库统计">
       <div class="fhs-cell">
         <span class="fhs-label">TOTAL ARCHIVED</span>
         <span class="fhs-val">{entries.length}</span>
       </div>
-      <div class="fhs-cell is-signal">
-        <span class="fhs-label">UNASSIGNED · 待编入新帖</span>
-        <span class="fhs-val">{unassignedCount}</span>
+      <div class="fhs-cell">
+        <span class="fhs-label">THEMES · 核查议题</span>
+        <span class="fhs-val">{ARCHIVE_THEMES.length}</span>
       </div>
       <div class="fhs-cell">
-        <span class="fhs-label">CITED IN HANDBOOK</span>
+        <span class="fhs-label">CITED IN DOSSIERS</span>
         <span class="fhs-val">{citedCount}</span>
       </div>
       <div class="fhs-cell">
@@ -81,17 +92,24 @@ for (const key of categoryKeys) {
     </div>
   </header>
 
-  <section class="archive-toolbar" aria-label="档案库筛选与排序">
-    <div class="tb-row" role="group" aria-label="按编入状态与分类筛选">
-      <button class="f-btn is-active" type="button" data-filter="all">
-        全部 ({entries.length})
+  <section class="archive-toolbar" aria-label="档案库多维筛选与排序">
+    <div class="tb-themes" role="group" aria-label="按七大核查议题筛选">
+      <span class="tb-themes-label">THEMES · 按议题</span>
+      <button class="theme-btn is-active" type="button" data-theme="all">
+        全部议题 ({entries.length})
       </button>
-      <button
-        class="f-btn is-new-filter"
-        type="button"
-        data-filter="unassigned"
-      >
-        ● 待编入新帖 ({unassignedCount})
+      {
+        ARCHIVE_THEMES.map((theme) => (
+          <button class="theme-btn" type="button" data-theme={theme.key}>
+            {theme.label} ({themeCounts[theme.key] || 0})
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="tb-row" role="group" aria-label="按编入状态与内容分类筛选">
+      <button class="f-btn is-active" type="button" data-filter="all">
+        全部分类 ({entries.length})
       </button>
       {
         categoryKeys.map((cat) => (
@@ -100,6 +118,13 @@ for (const key of categoryKeys) {
           </button>
         ))
       }
+      <button
+        class="f-btn is-new-filter"
+        type="button"
+        data-filter="unassigned"
+      >
+        扩展原件 · 尚未正文引证 ({unassignedCount})
+      </button>
     </div>
 
     <div class="tb-row">
@@ -107,7 +132,7 @@ for (const key of categoryKeys) {
         id="corpus-filter-input"
         class="arch-input"
         type="search"
-        placeholder="筛选标题、标签或档案编号（如 507464478、雪山、二专）..."
+        placeholder="检索标题、白话摘要、议题标签或编号（如：建党日、拉萨、1219、裁判文书、飞瓜）..."
         aria-label="关键词筛选档案"
       />
 
@@ -115,13 +140,13 @@ for (const key of categoryKeys) {
         <select
           id="corpus-topic-select"
           class="arch-select"
-          aria-label="按引用课程筛选"
+          aria-label="按核心引证卷宗筛选"
         >
-          <option value="all">引用课程：全部</option>
+          <option value="all">核心引证卷宗：全部</option>
           {
             topics.map((t) => (
               <option value={t.data.id}>
-                第 {String(t.data.order).padStart(2, "0")} 课（
+                第 {String(t.data.order).padStart(2, "0")} 卷宗（
                 {t.data.evidence_docs.length}）
               </option>
             ))
@@ -144,7 +169,7 @@ for (const key of categoryKeys) {
 
   <div class="arch-table-head" aria-hidden="true">
     <span>DOC_CODE</span>
-    <span>档案标题与教材引用状态</span>
+    <span>案卷标题、白话摘要与议题索引</span>
     <span>分类</span>
     <span>图证 / 评论</span>
     <span>点赞</span>
@@ -157,6 +182,9 @@ for (const key of categoryKeys) {
         const slug = corpusSlugFromId(entry.id);
         const linkedTopics = docToTopics.get(entry.data.doc_code) || [];
         const isUnassigned = linkedTopics.length === 0;
+        const docThemes = entry.data.tags.filter((t) =>
+          ARCHIVE_THEME_KEYS.includes(t)
+        );
         const likes = entry.data.metrics.like_count ?? 0;
         const mediaCount = entry.data.media_hashes.length;
         const commentCount = entry.data.metrics.archived_comments;
@@ -167,8 +195,9 @@ for (const key of categoryKeys) {
             href={withBase(`/corpus/${slug}`)}
             data-category={entry.data.category}
             data-unassigned={isUnassigned ? "1" : "0"}
+            data-themes={docThemes.join(",")}
             data-topics={linkedTopics.map((t) => t.id).join(",")}
-            data-search={`${entry.data.doc_code} ${entry.data.title} ${entry.data.tags.join(" ")}`.toLowerCase()}
+            data-search={`${entry.data.doc_code} ${entry.data.title} ${entry.data.summary || ""} ${entry.data.tags.join(" ")}`.toLowerCase()}
             data-published={entry.data.published_at}
             data-archived={entry.data.archived_at}
             data-likes={String(likes)}
@@ -178,16 +207,20 @@ for (const key of categoryKeys) {
 
             <div>
               <div class="ar-title">{entry.data.title}</div>
+              {entry.data.summary && (
+                <div class="ar-summary">{entry.data.summary}</div>
+              )}
               <div class="ar-chips">
-                {isUnassigned ? (
-                  <span class="ref-chip is-new">待编入新帖</span>
-                ) : (
-                  linkedTopics.map((t) => (
-                    <span class={`ref-chip v${t.volume}`}>
-                      第 {String(t.order).padStart(2, "0")} 课引用
-                    </span>
-                  ))
-                )}
+                {docThemes.map((th) => (
+                  <span class={`theme-chip v${themeVolumeMap.get(th) || 1}`}>
+                    {th}
+                  </span>
+                ))}
+                {linkedTopics.map((t) => (
+                  <span class={`ref-chip v${t.volume}`}>
+                    第 {String(t.order).padStart(2, "0")} 卷宗引证
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -214,7 +247,7 @@ for (const key of categoryKeys) {
     id="corpus-empty"
     style="display:none; padding: 42px 46px; color: var(--ink-muted); font-size: 14.5px;"
   >
-    没有符合当前筛选条件的归档案卷，请尝试放宽关键词或切换分类。
+    没有符合当前筛选条件的归档案卷，请尝试放宽关键词或切换议题与分类。
   </div>
 
   <nav class="arch-pager" id="corpus-pager" aria-label="档案列表分页">
@@ -229,6 +262,9 @@ for (const key of categoryKeys) {
       const emptyEl = document.getElementById("corpus-empty");
       const pagerSummary = document.getElementById("pager-summary");
       const pagerBtns = document.getElementById("pager-btns");
+      const themeBtns = Array.from(
+        document.querySelectorAll(".theme-btn[data-theme]")
+      );
       const filterBtns = Array.from(
         document.querySelectorAll(".f-btn[data-filter]")
       );
@@ -239,10 +275,24 @@ for (const key of categoryKeys) {
       if (!listEl) return;
       const allRows = Array.from(listEl.querySelectorAll(".arch-row"));
 
+      let activeTheme = "all";
       let activeFilter = "all";
       let currentPage = 1;
 
       const params = new URLSearchParams(window.location.search);
+      const urlTheme = params.get("theme");
+      if (urlTheme) {
+        const matchThemeBtn = themeBtns.find(
+          (b) => b.getAttribute("data-theme") === urlTheme
+        );
+        if (matchThemeBtn) {
+          activeTheme = urlTheme;
+          for (const b of themeBtns) {
+            b.classList.toggle("is-active", b === matchThemeBtn);
+          }
+        }
+      }
+
       const urlFilter = params.get("filter");
       if (urlFilter) {
         const matchBtn = filterBtns.find(
@@ -254,6 +304,16 @@ for (const key of categoryKeys) {
             b.classList.toggle("is-active", b === matchBtn);
           }
         }
+      }
+
+      const urlQuery = params.get("q");
+      if (urlQuery && input) {
+        input.value = urlQuery;
+      }
+
+      const urlTopic = params.get("topic");
+      if (urlTopic && topicSelect) {
+        topicSelect.value = urlTopic;
       }
 
       function sortRows(rows, mode) {
@@ -288,6 +348,12 @@ for (const key of categoryKeys) {
         const sortMode = sortSelect?.value || "published";
 
         const matched = allRows.filter((row) => {
+          if (activeTheme !== "all") {
+            const themeList = (row.getAttribute("data-themes") || "")
+              .split(",")
+              .filter(Boolean);
+            if (!themeList.includes(activeTheme)) return false;
+          }
           if (activeFilter === "unassigned") {
             if (row.getAttribute("data-unassigned") !== "1") return false;
           } else if (activeFilter.startsWith("cat:")) {
@@ -336,8 +402,8 @@ for (const key of categoryKeys) {
         if (pagerSummary) {
           pagerSummary.textContent =
             total === 0
-              ? "共 0 篇匹配档案"
-              : `显示第 ${startIdx + 1}–${endIdx} 篇 · 共 ${total} 篇匹配档案（第 ${currentPage}/${totalPages} 页）`;
+              ? "共 0 份匹配案卷"
+              : `显示第 ${startIdx + 1}–${endIdx} 份 · 共 ${total} 份匹配案卷（第 ${currentPage}/${totalPages} 页）`;
         }
 
         if (pagerBtns) {
@@ -368,6 +434,13 @@ for (const key of categoryKeys) {
         }
       }
 
+      for (const btn of themeBtns) {
+        btn.addEventListener("click", () => {
+          activeTheme = btn.getAttribute("data-theme") || "all";
+          for (const b of themeBtns) b.classList.toggle("is-active", b === btn);
+          render(true);
+        });
+      }
       for (const btn of filterBtns) {
         btn.addEventListener("click", () => {
           activeFilter = btn.getAttribute("data-filter") || "all";

@@ -2,6 +2,8 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
+  ARCHIVE_THEMES,
+  ARCHIVE_THEME_KEYS,
   CATEGORY_LABELS,
   corpusSlugFromId,
   formatIsoDateShort,
@@ -29,14 +31,20 @@ const { entry, citingTopics } = Astro.props;
 const { Content } = await render(entry);
 const mediaCount = entry.data.media_hashes.length;
 const commentCount = entry.data.metrics.archived_comments;
+
+const themeMap = new Map(ARCHIVE_THEMES.map((t) => [t.key, t]));
+const docThemes = entry.data.tags
+  .filter((t) => ARCHIVE_THEME_KEYS.includes(t))
+  .map((k) => themeMap.get(k))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
 ---
 
 <BaseLayout title={entry.data.title} activeNav="corpus" showProgress={true}>
   <header class="func-head is-single">
     <div class="fh-left">
       <div class="kicker-mono">
-        <a href={withBase("/corpus")}>← 返回档案库</a> · {entry.data.doc_code} ·{" "}
-        {CATEGORY_LABELS[entry.data.category] || entry.data.category} · A 级强脱敏
+        <a href={withBase("/corpus")}>← 返回证据检索库</a> · {entry.data.doc_code} ·{" "}
+        {CATEGORY_LABELS[entry.data.category] || entry.data.category} · A 级隐私脱敏
       </div>
       <h1
         class="fh-title"
@@ -44,9 +52,17 @@ const commentCount = entry.data.metrics.archived_comments;
       >
         {entry.data.title}
       </h1>
+      {
+        entry.data.summary && (
+          <div class="doc-summary-callout">
+            <strong>ABSTRACT · 档案摘要</strong>
+            {entry.data.summary}
+          </div>
+        )
+      }
       <div
         class="kicker-mono"
-        style="margin-bottom: 0; margin-top: 12px; display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600;"
+        style="margin-bottom: 0; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 14px; font-weight: 600;"
       >
         <span>豆瓣 · {entry.data.source_group.name}</span>
         <span>发布于 {formatIsoDateShort(entry.data.published_at)}</span>
@@ -69,8 +85,18 @@ const commentCount = entry.data.metrics.archived_comments;
     </div>
   </header>
 
-  <section class="cited-by-band" aria-label="教材引用去向">
-    <span class="cited-by-label">CITED BY · 教材引用去向</span>
+  <section class="cited-by-band" aria-label="议题归类与卷宗引用去向">
+    <span class="cited-by-label">INDEX &amp; CITATIONS · 议题与卷宗去向</span>
+    {
+      docThemes.map((th) => (
+        <a
+          class={`theme-chip v${th.volume}`}
+          href={withBase(`/corpus?theme=${encodeURIComponent(th.key)}`)}
+        >
+          {th.code} · {th.label} ↗
+        </a>
+      ))
+    }
     {
       citingTopics.length > 0 ? (
         citingTopics.map((topic) => (
@@ -78,17 +104,19 @@ const commentCount = entry.data.metrics.archived_comments;
             class={`cited-pill v${topic.data.volume}`}
             href={withBase(`/topics/${topic.data.id}`)}
           >
-            第 {String(topic.data.order).padStart(2, "0")} 课 · {topic.data.title}{" "}
-            →
+            第 {String(topic.data.order).padStart(2, "0")} 卷宗 ·{" "}
+            {topic.data.title} →
           </a>
         ))
       ) : (
-        <>
-          <span class="ref-chip is-new">待编入新帖</span>
-          <span style="font-size: 13px; color: var(--ink-secondary);">
-            尚未写入主教材，已完整离线留存正文、配图与精选评论。
-          </span>
-        </>
+        docThemes.length > 0 && (
+          <a
+            class={`cited-pill v${docThemes[0].volume}`}
+            href={withBase(`/topics/${docThemes[0].topicId}`)}
+          >
+            查阅所属专题卷宗 →
+          </a>
+        )
       )
     }
   </section>

@@ -1,7 +1,7 @@
 ---
 id: "hhyq-rhetoric-suppression"
-order: 4
-volume: 2
+order: 7
+volume: 4
 dimension: "rhetoric"
 status: "published"
 title: "危机免责术：悬崖小屋四连闪身步与「堡垒与庭院」"

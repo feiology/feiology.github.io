@@ -11,13 +11,13 @@ for (const k of kindKeys) {
 }
 ---
 
-<BaseLayout title="黑话词典" activeNav="glossary">
+<BaseLayout title="术语索引" activeNav="glossary">
   <header class="func-head is-single">
     <div class="fh-left">
-      <div class="kicker-mono">GLOSSARY · {entries.length} TERMS</div>
-      <h1 class="fh-title">飞学黑话词典</h1>
+      <div class="kicker-mono">TERMINOLOGY &amp; SLANG DECODER · {entries.length} ENTRIES</div>
+      <h1 class="fh-title">术语索引与社区代称解码</h1>
       <p class="fh-desc">
-        话术范式、高频学术概念与小组代称释义。每个词条都附有始见时间、常见别名及可溯源的一手档案编号。
+        为非社区读者整理的分析概念、话术范式与论坛缩写/代称对照表。每个词条均标注始见时间、常见别名及可溯源的一手原件编号，便于无障碍阅读原始归档。
       </p>
     </div>
   </header>
@@ -58,7 +58,7 @@ for (const k of kindKeys) {
             {entry.data.aliases.length > 0 && (
               <span>别名：{entry.data.aliases.join(" / ")} · </span>
             )}
-            <span>{entry.data.related_docs.length} 篇关联档案 →</span>
+            <span>{entry.data.related_docs.length} 份关联原件 →</span>
           </div>
         </a>
       ))

@@ -32,7 +32,7 @@ export const GET: APIRoute = async () => {
       .sort((a, b) => a.data.order - b.data.order)
       .map((entry) => ({
         type: "topic",
-        badge: `第 ${String(entry.data.order).padStart(2, "0")} 课 · ${TOPIC_DIMENSION_LABELS[entry.data.dimension] || entry.data.dimension}`,
+        badge: `第 ${String(entry.data.order).padStart(2, "0")} 卷宗 · ${TOPIC_DIMENSION_LABELS[entry.data.dimension] || entry.data.dimension}`,
         title: entry.data.title,
         url: withBase(`/topics/${entry.data.id}`),
         date: entry.data.updated_at,
@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
       })),
     ...glossary.map((entry) => ({
       type: "glossary",
-      badge: "黑话词典",
+      badge: "术语索引",
       title: `${entry.data.term}${entry.data.aliases.length ? `（${entry.data.aliases.join(" / ")}）` : ""}`,
       url: withBase(`/glossary/${entry.data.id}`),
       date: entry.data.first_seen || "",
@@ -48,7 +48,7 @@ export const GET: APIRoute = async () => {
     })),
     ...timeline.map((evt) => ({
       type: "timeline",
-      badge: `时间线 · ${evt.date}`,
+      badge: `纪年 · ${evt.date}`,
       title: evt.title,
       url: withBase("/timeline"),
       date: evt.date,
@@ -60,7 +60,7 @@ export const GET: APIRoute = async () => {
       title: entry.data.title,
       url: withBase(`/corpus/${corpusSlugFromId(entry.id)}`),
       date: entry.data.published_at.slice(0, 10),
-      text: `${entry.data.tags.join(" ")} ${cleanExcerpt(entry.body || "", 450)}`.trim(),
+      text: `${entry.data.summary || ""} ${entry.data.tags.join(" ")} ${cleanExcerpt(entry.body || "", 450)}`.trim(),
     })),
   ];
 

@@ -13,7 +13,7 @@ interface Props {
 
 const {
   title,
-  description = "飞学王道（feiology）— 公共文本观察与幽默反讽数字档案馆",
+  description = "FEIOLOGY 公共文献检索档案馆 — 基于脱敏一手公开记录、裁判文书与离线图证的结构化事实检索库",
   activeNav,
   volume,
   showProgress = false,
@@ -28,17 +28,17 @@ const buildDate = new Date().toISOString().slice(0, 10);
 const searchIndexUrl = withBase("/search-index.json");
 
 const navItems = [
-  { key: "home", label: "全书目录", href: withBase("/"), count: null },
-  { key: "timeline", label: "时间线", href: withBase("/timeline"), count: null },
+  { key: "home", label: "档案总览", href: withBase("/"), count: null },
   {
     key: "corpus",
-    label: "证据档案库",
+    label: "证据检索库",
     href: withBase("/corpus"),
     count: corpusEntries.length,
   },
+  { key: "timeline", label: "纪年时间线", href: withBase("/timeline"), count: null },
   {
     key: "glossary",
-    label: "黑话词典",
+    label: "术语索引",
     href: withBase("/glossary"),
     count: glossaryEntries.length,
   },
@@ -50,7 +50,7 @@ const navItems = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} · 飞学王道</title>
+    <title>{title} · FEIOLOGY 公共文献档案馆</title>
     <meta name="description" content={description} />
   </head>
   <body data-vol={volume ? String(volume) : undefined}>
@@ -91,9 +91,9 @@ const navItems = [
       </main>
 
       <footer class="site-footer">
-        <div>FEIOLOGY 飞学数字档案馆 · 公共文本观察研究 · A 级脱敏留存</div>
+        <div>FEIOLOGY 公共文献检索档案馆 · 公开记录交叉核验与离线归档 · A 级脱敏留存</div>
         <div class="footer-mono">
-          {corpusEntries.length} 篇案卷 · {mediaStats.totalCount} 张防炸图 · 更新于 {buildDate}
+          {corpusEntries.length} 份案卷 · {mediaStats.totalCount} 份离线图证 · 更新于 {buildDate}
         </div>
       </footer>
     </div>
@@ -113,7 +113,7 @@ const navItems = [
             id="cmdk-input"
             class="cmdk-input"
             type="search"
-            placeholder="搜索课程、黑话词条、档案编号或关键词（如：左位、牛肉面、507464478）..."
+            placeholder="检索议题、裁判文书案号、人物、术语或编号（如：邱晨、拉萨、1219、禁反言、飞瓜、507464478）..."
             autocomplete="off"
           />
           <button id="cmdk-close" class="kbd" type="button" style="cursor:pointer;">ESC</button>

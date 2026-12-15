@@ -1,7 +1,7 @@
 ---
 id: "male-gaze-power-play"
-order: 2
-volume: 1
+order: 9
+volume: 4
 dimension: "rhetoric"
 status: "published"
 title: "反内耗主体性：左位红利、程序民主与单向解释权"

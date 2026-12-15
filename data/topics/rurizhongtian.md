@@ -1,6 +1,6 @@
 ---
 id: "rurizhongtian"
-order: 6
+order: 5
 volume: 3
 dimension: "history"
 status: "published"

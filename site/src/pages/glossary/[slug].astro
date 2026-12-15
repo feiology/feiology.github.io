@@ -28,11 +28,11 @@ const { entry, linkedTopics } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<BaseLayout title={`${entry.data.term} · 黑话词典`} activeNav="glossary">
+<BaseLayout title={`${entry.data.term} · 术语索引`} activeNav="glossary">
   <header class="func-head is-single">
     <div class="fh-left">
       <div class="kicker-mono">
-        <a href={withBase("/glossary")}>← 返回词典</a> ·{" "}
+        <a href={withBase("/glossary")}>← 返回术语索引</a> ·{" "}
         {GLOSSARY_KIND_LABELS[entry.data.kind] || entry.data.kind}
         {entry.data.first_seen ? ` · 始见 ${entry.data.first_seen}` : ""}
       </div>
@@ -50,16 +50,16 @@ const { Content } = await render(entry);
 
   {
     (linkedTopics.length > 0 || entry.data.related_docs.length > 0) && (
-      <section class="cited-by-band" aria-label="关联课程与档案">
+      <section class="cited-by-band" aria-label="关联卷宗与原件">
         {linkedTopics.length > 0 && (
           <>
-            <span class="cited-by-label">RELATED LESSONS · 关联课程</span>
+            <span class="cited-by-label">RELATED DOSSIERS · 关联卷宗</span>
             {linkedTopics.map((topic) => (
               <a
                 class={`cited-pill v${topic.data.volume}`}
                 href={withBase(`/topics/${topic.data.id}`)}
               >
-                第 {String(topic.data.order).padStart(2, "0")} 课 ·{" "}
+                第 {String(topic.data.order).padStart(2, "0")} 卷宗 ·{" "}
                 {topic.data.title} →
               </a>
             ))}

@@ -1,7 +1,7 @@
 ---
 id: "upward-social-climbing"
-order: 3
-volume: 2
+order: 8
+volume: 4
 dimension: "rhetoric"
 status: "published"
 title: "向上社交术：人脉向上兼容，情绪绝不向下消耗"

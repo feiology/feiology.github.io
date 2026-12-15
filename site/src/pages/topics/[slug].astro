@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
+  TOPIC_AUTO_THEMES,
   TOPIC_DIMENSION_LABELS,
   VOLUME_META,
   corpusHrefFromDocCode,
@@ -40,6 +41,22 @@ const evidenceItems = topic.data.evidence_docs
   .map((code) => corpusByCode.get(code))
   .filter((x): x is NonNullable<typeof x> => Boolean(x));
 
+const citedCodeSet = new Set(topic.data.evidence_docs);
+const autoThemes = TOPIC_AUTO_THEMES[topic.data.id] || [];
+const extendedAll = corpus
+  .filter(
+    (entry) =>
+      !citedCodeSet.has(entry.data.doc_code) &&
+      entry.data.tags.some((tag) => autoThemes.includes(tag))
+  )
+  .sort((a, b) => {
+    const likesDiff = (b.data.metrics.like_count ?? 0) - (a.data.metrics.like_count ?? 0);
+    if (likesDiff !== 0) return likesDiff;
+    return b.data.published_at.localeCompare(a.data.published_at);
+  });
+const extendedItems = extendedAll.slice(0, 20);
+const primaryTheme = autoThemes[0] || "";
+
 const glossaryById = new Map(glossary.map((g) => [g.data.id, g]));
 const termItems = topic.data.related_terms
   .map((id) => glossaryById.get(id))
@@ -70,10 +87,10 @@ const imgCount = countEmbeddedImages(rawBody);
   <header class="lesson-hero">
     <div class="lh-main">
       <div class="lh-kicker">
-        <a href={withBase("/")}>← 全书目录</a>
+        <a href={withBase("/")}>← 档案总览</a>
         <span class="lh-pill">{volMeta.code} · {volMeta.cn}</span>
         <span>
-          第 {num} 课 ·{" "}
+          第 {num} 卷宗 ·{" "}
           {TOPIC_DIMENSION_LABELS[topic.data.dimension] || topic.data.dimension}
         </span>
       </div>
@@ -81,7 +98,7 @@ const imgCount = countEmbeddedImages(rawBody);
       <p class="lh-sub">{topic.data.subtitle || topic.data.thesis}</p>
     </div>
 
-    <aside class="lh-meta" aria-label="本课元数据">
+    <aside class="lh-meta" aria-label="本卷宗元数据">
       <div class="lh-meta-row">
         <span>预计阅读</span>
         <b>约 {readMinutes} 分钟</b>
@@ -91,8 +108,12 @@ const imgCount = countEmbeddedImages(rawBody);
         <b>{charCount.toLocaleString("zh-CN")} 字</b>
       </div>
       <div class="lh-meta-row">
-        <span>引证案卷</span>
-        <b>{evidenceItems.length} 篇档案</b>
+        <span>核心引证</span>
+        <b>{evidenceItems.length} 份原件</b>
+      </div>
+      <div class="lh-meta-row">
+        <span>同议题扩展库</span>
+        <b>+{extendedAll.length} 份关联原件</b>
       </div>
       <div class="lh-meta-row">
         <span>内嵌图证</span>
@@ -106,10 +127,10 @@ const imgCount = countEmbeddedImages(rawBody);
   </header>
 
   {
-    (tocHeadings.length > 0 || evidenceItems.length > 0) && (
+    (tocHeadings.length > 0 || evidenceItems.length > 0 || extendedAll.length > 0) && (
       <details class="mobile-toc">
         <summary>
-          <span>ON THIS PAGE · 展开本课章节目录</span>
+          <span>ON THIS PAGE · 展开本卷宗章节目录</span>
           <span>↓</span>
         </summary>
         <ul>
@@ -121,7 +142,14 @@ const imgCount = countEmbeddedImages(rawBody);
           {evidenceItems.length > 0 && (
             <li>
               <a href="#references">
-                References · 防炸一手原始档案 ({evidenceItems.length})
+                References · 核心引证原始档案 ({evidenceItems.length})
+              </a>
+            </li>
+          )}
+          {extendedAll.length > 0 && (
+            <li>
+              <a href="#extended-archive">
+                同议题扩展案卷库 ({extendedAll.length})
               </a>
             </li>
           )}
@@ -135,8 +163,8 @@ const imgCount = countEmbeddedImages(rawBody);
       <div class="reading-inner">
         {
           topic.data.story_timeline.length > 0 && (
-            <section class="case-timeline" aria-label="本课关键时间轴">
-              <div class="ct-head">CASE TIMELINE · 本课关键时间轴</div>
+            <section class="case-timeline" aria-label="本卷宗关键时间轴">
+              <div class="ct-head">CASE TIMELINE · 本卷宗关键时间轴</div>
               <ol class="ct-list">
                 {topic.data.story_timeline.map((step) => (
                   <li class="ct-row">
@@ -170,15 +198,15 @@ const imgCount = countEmbeddedImages(rawBody);
           evidenceItems.length > 0 && (
             <section class="refs-section" id="references">
               <div class="band-head">
-                <h2>References · 防炸一手原始档案</h2>
-                <a href={withBase("/corpus")}>
-                  共 {evidenceItems.length} 篇离线留存 · 档案库 →
+                <h2>References · 核心引证原始档案</h2>
+                <a href={withBase(`/corpus?topic=${encodeURIComponent(topic.data.id)}`)}>
+                  共 {evidenceItems.length} 份核心引证 · 检索库 →
                 </a>
               </div>
               <p
                 style="font-size: 13.5px; color: var(--ink-muted); margin: 0 0 12px;"
               >
-                以下豆瓣小组原始主帖正文、高赞评论与全部配图均已完成离线防炸留存与 A 级强脱敏，点击任意编号可核验完整原始语料：
+                以下公开一手原帖、高赞评论与全部配图均已完成离线固化与 A 级隐私脱敏，点击任意标题可核验完整原始语料：
               </p>
               <ol class="ref-list">
                 {evidenceItems.map((entry, idx) => (
@@ -193,6 +221,9 @@ const imgCount = countEmbeddedImages(rawBody);
                       >
                         {entry.data.title}
                       </a>
+                      {entry.data.summary && (
+                        <div class="ext-ref-summary">{entry.data.summary}</div>
+                      )}
                       <div class="ref-meta">
                         {entry.data.doc_code} ·{" "}
                         {entry.data.published_at.slice(0, 10)} ·{" "}
@@ -209,14 +240,74 @@ const imgCount = countEmbeddedImages(rawBody);
             </section>
           )
         }
+
+        {
+          extendedAll.length > 0 && (
+            <section class="ext-refs-section" id="extended-archive">
+              <div class="band-head">
+                <h2>同议题扩展案卷库 · 自动归集</h2>
+                {primaryTheme && (
+                  <a
+                    href={withBase(
+                      `/corpus?theme=${encodeURIComponent(primaryTheme)}`
+                    )}
+                  >
+                    在检索库查看全部 ({evidenceItems.length + extendedAll.length}) →
+                  </a>
+                )}
+              </div>
+              <p
+                style="font-size: 13.5px; color: var(--ink-muted); margin: 0 0 12px;"
+              >
+                系统按议题标签（{autoThemes.join(" / ")}）自动关联本卷宗之外的其余 {extendedAll.length} 份归档原件（按赞数与时间排序，默认展示前 {extendedItems.length} 份），后续新入库案卷将自动同步至此：
+              </p>
+              <ul class="ext-ref-list">
+                {extendedItems.map((entry) => (
+                  <li class="ext-ref-item">
+                    <span class="ext-ref-code">{entry.data.doc_code}</span>
+                    <div>
+                      <a
+                        class="ref-title"
+                        href={withBase(`/corpus/${corpusSlugFromId(entry.id)}`)}
+                      >
+                        {entry.data.title}
+                      </a>
+                      {entry.data.summary && (
+                        <div class="ext-ref-summary">{entry.data.summary}</div>
+                      )}
+                      <div class="ref-meta">
+                        {entry.data.published_at.slice(0, 10)} ·{" "}
+                        {entry.data.media_hashes.length} 图 ·{" "}
+                        {entry.data.metrics.archived_comments} 评
+                        {entry.data.metrics.like_count !== undefined
+                          ? ` · ${entry.data.metrics.like_count} 赞`
+                          : ""}
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div class="ext-ref-foot">
+                {autoThemes.map((th) => (
+                  <a
+                    class="btn-outline-ink"
+                    href={withBase(`/corpus?theme=${encodeURIComponent(th)}`)}
+                  >
+                    在证据检索库浏览「{th}」全部原件 →
+                  </a>
+                ))}
+              </div>
+            </section>
+          )
+        }
       </div>
     </div>
 
     <aside class="reading-margin" aria-label="章节目录与术语旁注">
       {
-        (tocHeadings.length > 0 || evidenceItems.length > 0) && (
-          <nav aria-label="本课目录">
-            <div class="margin-head">ON THIS PAGE · 本课目录</div>
+        (tocHeadings.length > 0 || evidenceItems.length > 0 || extendedAll.length > 0) && (
+          <nav aria-label="本卷宗目录">
+            <div class="margin-head">ON THIS PAGE · 本卷宗目录</div>
             <ul class="toc-list" id="desktop-toc">
               {tocHeadings.map((h, i) => (
                 <li>
@@ -236,7 +327,18 @@ const imgCount = countEmbeddedImages(rawBody);
                     href="#references"
                     data-toc-slug="references"
                   >
-                    防炸一手原始档案 ({evidenceItems.length})
+                    核心引证原始档案 ({evidenceItems.length})
+                  </a>
+                </li>
+              )}
+              {extendedAll.length > 0 && (
+                <li>
+                  <a
+                    class="toc-link"
+                    href="#extended-archive"
+                    data-toc-slug="extended-archive"
+                  >
+                    同议题扩展案卷库 (+{extendedAll.length})
                   </a>
                 </li>
               )}
@@ -248,7 +350,7 @@ const imgCount = countEmbeddedImages(rawBody);
       {
         termItems.length > 0 && (
           <div>
-            <div class="margin-head">MARGINALIA · 本课黑话旁注</div>
+            <div class="margin-head">MARGINALIA · 相关术语旁注</div>
             <div>
               {termItems.map((term) => (
                 <a
@@ -268,21 +370,21 @@ const imgCount = countEmbeddedImages(rawBody);
 
   {
     (prevTopic || nextTopic) && (
-      <nav class="lesson-pager" aria-label="课程连续阅读导航">
+      <nav class="lesson-pager" aria-label="卷宗连续阅读导航">
         {prevTopic ? (
           <a
             class="pager-slot"
             href={withBase(`/topics/${prevTopic.data.id}`)}
           >
             <span class="pager-kicker">
-              ← 上一课 · 第 {String(prevTopic.data.order).padStart(2, "0")} 课
+              ← 上一卷宗 · 第 {String(prevTopic.data.order).padStart(2, "0")} 卷宗
             </span>
             <span class="pager-title">{prevTopic.data.title}</span>
           </a>
         ) : (
           <a class="pager-slot" href={withBase("/")}>
             <span class="pager-kicker">← 返回</span>
-            <span class="pager-title">《飞学王道》全书目录</span>
+            <span class="pager-title">FEIOLOGY 公共文献检索档案馆总览</span>
           </a>
         )}
         {nextTopic ? (
@@ -291,14 +393,14 @@ const imgCount = countEmbeddedImages(rawBody);
             href={withBase(`/topics/${nextTopic.data.id}`)}
           >
             <span class="pager-kicker">
-              下一课 · 第 {String(nextTopic.data.order).padStart(2, "0")} 课 →
+              下一卷宗 · 第 {String(nextTopic.data.order).padStart(2, "0")} 卷宗 →
             </span>
             <span class="pager-title">{nextTopic.data.title}</span>
           </a>
         ) : (
           <a class="pager-slot is-next" href={withBase("/corpus")}>
-            <span class="pager-kicker">继续探索 →</span>
-            <span class="pager-title">浏览全部防炸证据档案库</span>
+            <span class="pager-kicker">继续检索 →</span>
+            <span class="pager-title">浏览全部证据检索库原件</span>
           </a>
         )}
       </nav>
