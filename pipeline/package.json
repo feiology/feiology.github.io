@@ -6,6 +6,7 @@
   "description": "Local collection receiver, Douban cleaner, validator, and media pipeline for feiology",
   "scripts": {
     "receiver": "tsx receiver/index.ts",
+    "ingest:bundle": "tsx ingest/cli-ingest-bundle.ts",
     "clean": "tsx cleaner/cli-clean.ts",
     "validate": "tsx cleaner/cli-validate.ts",
     "triage": "tsx triage/cli-triage.ts",

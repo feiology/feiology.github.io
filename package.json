@@ -10,6 +10,7 @@
   },
   "scripts": {
     "receiver": "pnpm --filter @feiology/pipeline run receiver",
+    "ingest:bundle": "pnpm --filter @feiology/pipeline run ingest:bundle",
     "clean": "pnpm --filter @feiology/pipeline run clean",
     "validate": "pnpm --filter @feiology/pipeline run validate",
     "triage": "pnpm --filter @feiology/pipeline run triage",
