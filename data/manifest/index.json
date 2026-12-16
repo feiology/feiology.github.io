@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-15T16:30:03+08:00",
+  "updated_at": "2026-12-16T10:10:48+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -2032,6 +2032,16 @@
       "last_archived_at": "2026-12-15T15:53:06+08:00",
       "capture_count": 1
     },
+    "douban_topic_508773743": {
+      "doc_code": "DOC-DB-508773743",
+      "file": "data/corpus/douban/2026-12/db-508773743.md",
+      "source_url": "https://www.douban.com/group/topic/508773743/",
+      "title": "不得不看｜“如日中天”课件论证材料梳理+补档",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:44+08:00",
+      "last_archived_at": "2026-12-16T10:10:44+08:00",
+      "capture_count": 1
+    },
     "douban_topic_508776168": {
       "doc_code": "DOC-DB-508776168",
       "file": "data/corpus/douban/2026-12/db-508776168.md",
@@ -2040,6 +2050,116 @@
       "status": "active",
       "first_archived_at": "2026-12-15T15:53:04+08:00",
       "last_archived_at": "2026-12-15T15:53:04+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508786265": {
+      "doc_code": "DOC-DB-508786265",
+      "file": "data/corpus/douban/2026-12/db-508786265.md",
+      "source_url": "https://www.douban.com/group/topic/508786265/",
+      "title": "不得不看｜位置能发出来吗？保存一下",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:44+08:00",
+      "last_archived_at": "2026-12-16T10:10:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508795645": {
+      "doc_code": "DOC-DB-508795645",
+      "file": "data/corpus/douban/2026-12/db-508795645.md",
+      "source_url": "https://www.douban.com/group/topic/508795645/",
+      "title": "碟言碟语｜16年红线问题",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:48+08:00",
+      "last_archived_at": "2026-12-16T10:10:48+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508796612": {
+      "doc_code": "DOC-DB-508796612",
+      "file": "data/corpus/douban/2026-12/db-508796612.md",
+      "source_url": "https://www.douban.com/group/topic/508796612/",
+      "title": "飞学王道｜关于qc事件💐总结",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:44+08:00",
+      "last_archived_at": "2026-12-16T10:10:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508800740": {
+      "doc_code": "DOC-DB-508800740",
+      "file": "data/corpus/douban/2026-12/db-508800740.md",
+      "source_url": "https://www.douban.com/group/topic/508800740/",
+      "title": "今天hrs秒被撤，加更，本质都是因为更大的那个事",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:47+08:00",
+      "last_archived_at": "2026-12-16T10:10:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508802041": {
+      "doc_code": "DOC-DB-508802041",
+      "file": "data/corpus/douban/2026-12/db-508802041.md",
+      "source_url": "https://www.douban.com/group/topic/508802041/",
+      "title": "我担为什么12～16年能出国啊？",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:42+08:00",
+      "last_archived_at": "2026-12-16T10:10:42+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508810496": {
+      "doc_code": "DOC-DB-508810496",
+      "file": "data/corpus/douban/2026-12/db-508810496.md",
+      "source_url": "https://www.douban.com/group/topic/508810496/",
+      "title": "飞学王道｜留档一下我担16年8月的几则IG贴文",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:42+08:00",
+      "last_archived_at": "2026-12-16T10:10:42+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508822278": {
+      "doc_code": "DOC-DB-508822278",
+      "file": "data/corpus/douban/2026-12/db-508822278.md",
+      "source_url": "https://www.douban.com/group/topic/508822278/",
+      "title": "飞飞年均演200多场？13年公开最多是209场",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:43+08:00",
+      "last_archived_at": "2026-12-16T10:10:43+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508826650": {
+      "doc_code": "DOC-DB-508826650",
+      "file": "data/corpus/douban/2026-12/db-508826650.md",
+      "source_url": "https://www.douban.com/group/topic/508826650/",
+      "title": "飞学王道｜入伍时间有人发吗？",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:43+08:00",
+      "last_archived_at": "2026-12-16T10:10:43+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508833992": {
+      "doc_code": "DOC-DB-508833992",
+      "file": "data/corpus/douban/2026-12/db-508833992.md",
+      "source_url": "https://www.douban.com/group/topic/508833992/",
+      "title": "飞学王道｜为什么推广飞学🥭会亲自下场",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:46+08:00",
+      "last_archived_at": "2026-12-16T10:10:46+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508844844": {
+      "doc_code": "DOC-DB-508844844",
+      "file": "data/corpus/douban/2026-12/db-508844844.md",
+      "source_url": "https://www.douban.com/group/topic/508844844/",
+      "title": "飞学王道｜总结一下我在后会有期小组的所有精品帖子，让飞碟全体拉黑我大破防",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:47+08:00",
+      "last_archived_at": "2026-12-16T10:10:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508854223": {
+      "doc_code": "DOC-DB-508854223",
+      "file": "data/corpus/douban/2026-12/db-508854223.md",
+      "source_url": "https://www.douban.com/group/topic/508854223/",
+      "title": "入5时间线有人存档吗",
+      "status": "active",
+      "first_archived_at": "2026-12-16T10:10:40+08:00",
+      "last_archived_at": "2026-12-16T10:10:40+08:00",
       "capture_count": 1
     }
   }

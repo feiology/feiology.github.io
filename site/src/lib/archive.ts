@@ -64,7 +64,7 @@ export const ARCHIVE_THEMES: ArchiveThemeMeta[] = [
     key: "履历与服役核查",
     label: "履历与服役核查",
     code: "TH-03",
-    summary: "2004 军校计划外委培生政策对照、北大非学历研修班简章、2011 入伍后高频商演、2015–2016 退役时间冲突与多版本家境/生日核验。",
+    summary: "2004 军校委培政策对照、北大非学历研修班、2011 入伍与退役口径冲突、2012–2017 海外出境记录、「209 场全团总场次」核验及多版本家境/生日。",
     topicId: "schrodinger-bio",
     volume: 1,
   },
