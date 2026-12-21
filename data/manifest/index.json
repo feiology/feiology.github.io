@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-16T10:10:48+08:00",
+  "updated_at": "2026-12-21T10:04:17+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -470,6 +470,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T15:21:47+08:00",
       "last_archived_at": "2026-12-03T15:21:47+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_506938427": {
+      "doc_code": "DOC-DB-506938427",
+      "file": "data/corpus/douban/2026-11/db-506938427.md",
+      "source_url": "https://www.douban.com/group/topic/506938427/",
+      "title": "其实老沸的“水军”“刷票”关键词横跨超女、歌手、日常发歌、王牌、浪姐，就能看出她是什么样的人了",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:13+08:00",
+      "last_archived_at": "2026-12-18T08:02:13+08:00",
       "capture_count": 1
     },
     "douban_topic_506940858": {
@@ -1322,6 +1332,16 @@
       "last_archived_at": "2026-12-07T10:00:41+08:00",
       "capture_count": 1
     },
+    "douban_topic_507449342": {
+      "doc_code": "DOC-DB-507449342",
+      "file": "data/corpus/douban/2026-12/db-507449342.md",
+      "source_url": "https://www.douban.com/group/topic/507449342/",
+      "title": "飞学王道｜沉默如海老师的另一篇长帖分析：表达权和解释权的不对等",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:03:14+08:00",
+      "last_archived_at": "2026-12-18T08:03:14+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507450745": {
       "doc_code": "DOC-DB-507450745",
       "file": "data/corpus/douban/2026-12/db-507450745.md",
@@ -1542,6 +1562,16 @@
       "last_archived_at": "2026-12-14T17:05:02+08:00",
       "capture_count": 1
     },
+    "douban_topic_507728344": {
+      "doc_code": "DOC-DB-507728344",
+      "file": "data/corpus/douban/2026-12/db-507728344.md",
+      "source_url": "https://www.douban.com/group/topic/507728344/",
+      "title": "对面已经在反驳时间线了，建议还是铺实锤",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:59+08:00",
+      "last_archived_at": "2026-12-18T08:02:59+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507811895": {
       "doc_code": "DOC-DB-507811895",
       "file": "data/corpus/douban/2026-12/db-507811895.md",
@@ -1690,6 +1720,16 @@
       "status": "active",
       "first_archived_at": "2026-12-14T17:04:53+08:00",
       "last_archived_at": "2026-12-14T17:04:53+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508305860": {
+      "doc_code": "DOC-DB-508305860",
+      "file": "data/corpus/douban/2026-12/db-508305860.md",
+      "source_url": "https://www.douban.com/group/topic/508305860/",
+      "title": "这一期关于“搞事情”的澄清课件",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:06+08:00",
+      "last_archived_at": "2026-12-18T08:02:06+08:00",
       "capture_count": 1
     },
     "douban_topic_508314751": {
@@ -2160,6 +2200,326 @@
       "status": "active",
       "first_archived_at": "2026-12-16T10:10:40+08:00",
       "last_archived_at": "2026-12-16T10:10:40+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508883702": {
+      "doc_code": "DOC-DB-508883702",
+      "file": "data/corpus/douban/2026-12/db-508883702.md",
+      "source_url": "https://www.douban.com/group/topic/508883702/",
+      "title": "法官认证违反禁止反言原则的含金量",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508897979": {
+      "doc_code": "DOC-DB-508897979",
+      "file": "data/corpus/douban/2026-12/db-508897979.md",
+      "source_url": "https://www.douban.com/group/topic/508897979/",
+      "title": "碟言碟语｜全国可飞是假课件，不要误学",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508903173": {
+      "doc_code": "DOC-DB-508903173",
+      "file": "data/corpus/douban/2026-12/db-508903173.md",
+      "source_url": "https://www.douban.com/group/topic/508903173/",
+      "title": "不得不看｜UFO来看，这非常严肃",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508907965": {
+      "doc_code": "DOC-DB-508907965",
+      "file": "data/corpus/douban/2026-12/db-508907965.md",
+      "source_url": "https://www.douban.com/group/topic/508907965/",
+      "title": "qc20年就已经被rmrb点名了，专注qc",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508908194": {
+      "doc_code": "DOC-DB-508908194",
+      "file": "data/corpus/douban/2026-12/db-508908194.md",
+      "source_url": "https://www.douban.com/group/topic/508908194/",
+      "title": "飞学王道｜飞飞参加节目收视率变差了",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508911754": {
+      "doc_code": "DOC-DB-508911754",
+      "file": "data/corpus/douban/2026-12/db-508911754.md",
+      "source_url": "https://www.douban.com/group/topic/508911754/",
+      "title": "飞学王道｜分享我担🧣加IG",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508915587": {
+      "doc_code": "DOC-DB-508915587",
+      "file": "data/corpus/douban/2026-12/db-508915587.md",
+      "source_url": "https://www.douban.com/group/topic/508915587/",
+      "title": "cz时间线贴子复活了，被册了17个小时",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508922530": {
+      "doc_code": "DOC-DB-508922530",
+      "file": "data/corpus/douban/2026-12/db-508922530.md",
+      "source_url": "https://www.douban.com/group/topic/508922530/",
+      "title": "飞学王道｜盘了一个月的狼人杀，终于摸清楚了",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508948289": {
+      "doc_code": "DOC-DB-508948289",
+      "file": "data/corpus/douban/2026-12/db-508948289.md",
+      "source_url": "https://www.douban.com/group/topic/508948289/",
+      "title": "飞学王道｜关于ins内容的新发现，内网也有",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:01+08:00",
+      "last_archived_at": "2026-12-18T08:02:01+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508949287": {
+      "doc_code": "DOC-DB-508949287",
+      "file": "data/corpus/douban/2026-12/db-508949287.md",
+      "source_url": "https://www.douban.com/group/topic/508949287/",
+      "title": "飞学王道｜飞飞这些年来的海外足迹",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508951357": {
+      "doc_code": "DOC-DB-508951357",
+      "file": "data/corpus/douban/2026-12/db-508951357.md",
+      "source_url": "https://www.douban.com/group/topic/508951357/",
+      "title": "飞学王道｜做了两张飞行地图✈️",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508952065": {
+      "doc_code": "DOC-DB-508952065",
+      "file": "data/corpus/douban/2026-12/db-508952065.md",
+      "source_url": "https://www.douban.com/group/topic/508952065/",
+      "title": "考古到我担此前的常规操作。🕸️暴另有其事？",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508956421": {
+      "doc_code": "DOC-DB-508956421",
+      "file": "data/corpus/douban/2026-12/db-508956421.md",
+      "source_url": "https://www.douban.com/group/topic/508956421/",
+      "title": "飞学王道｜🍑关于我担赴🍁身份及签证问题",
+      "status": "active",
+      "first_archived_at": "2026-12-17T10:01:15+08:00",
+      "last_archived_at": "2026-12-17T10:01:15+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508987696": {
+      "doc_code": "DOC-DB-508987696",
+      "file": "data/corpus/douban/2026-12/db-508987696.md",
+      "source_url": "https://www.douban.com/group/topic/508987696/",
+      "title": "飞学王道｜盘了一个月狼人杀，终于摸清楚了",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:28+08:00",
+      "last_archived_at": "2026-12-18T08:02:28+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508989736": {
+      "doc_code": "DOC-DB-508989736",
+      "file": "data/corpus/douban/2026-12/db-508989736.md",
+      "source_url": "https://www.douban.com/group/topic/508989736/",
+      "title": "飞学王道｜狼人杀逻辑贴补档",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:01:49+08:00",
+      "last_archived_at": "2026-12-18T08:01:49+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508991718": {
+      "doc_code": "DOC-DB-508991718",
+      "file": "data/corpus/douban/2026-12/db-508991718.md",
+      "source_url": "https://www.douban.com/group/topic/508991718/",
+      "title": "飞学王道｜wb资料分享 欢迎飞学家",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:01:57+08:00",
+      "last_archived_at": "2026-12-18T08:01:57+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509023397": {
+      "doc_code": "DOC-DB-509023397",
+      "file": "data/corpus/douban/2026-12/db-509023397.md",
+      "source_url": "https://www.douban.com/group/topic/509023397/",
+      "title": "碟言碟语｜刚刚，wb热搜说我担有雕的商务了？",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:52+08:00",
+      "last_archived_at": "2026-12-18T08:02:52+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509032149": {
+      "doc_code": "DOC-DB-509032149",
+      "file": "data/corpus/douban/2026-12/db-509032149.md",
+      "source_url": "https://www.douban.com/group/topic/509032149/",
+      "title": "hhyq场内场外 重演了一遍沸沸和上家过去发生的事",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:03:06+08:00",
+      "last_archived_at": "2026-12-18T08:03:06+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509032712": {
+      "doc_code": "DOC-DB-509032712",
+      "file": "data/corpus/douban/2026-12/db-509032712.md",
+      "source_url": "https://www.douban.com/group/topic/509032712/",
+      "title": "飞学王道｜我笑的不行了，飞学成果来了",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:44+08:00",
+      "last_archived_at": "2026-12-18T08:02:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509036005": {
+      "doc_code": "DOC-DB-509036005",
+      "file": "data/corpus/douban/2026-12/db-509036005.md",
+      "source_url": "https://www.douban.com/group/topic/509036005/",
+      "title": "飞学王道｜飞飞你放过猫吧（飞机上抱猫➕机场放猫➕新旧猫不隔离导致打架）。",
+      "status": "active",
+      "first_archived_at": "2026-12-18T08:02:19+08:00",
+      "last_archived_at": "2026-12-18T08:02:19+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509052677": {
+      "doc_code": "DOC-DB-509052677",
+      "file": "data/corpus/douban/2026-12/db-509052677.md",
+      "source_url": "https://www.douban.com/group/topic/509052677/",
+      "title": "飞飞相关传言辟谣帖汇总索引",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:54+08:00",
+      "last_archived_at": "2026-12-21T10:03:54+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509125476": {
+      "doc_code": "DOC-DB-509125476",
+      "file": "data/corpus/douban/2026-12/db-509125476.md",
+      "source_url": "https://www.douban.com/group/topic/509125476/",
+      "title": "飞学王道｜校长精神讲义",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:04:03+08:00",
+      "last_archived_at": "2026-12-21T10:04:03+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509154312": {
+      "doc_code": "DOC-DB-509154312",
+      "file": "data/corpus/douban/2026-12/db-509154312.md",
+      "source_url": "https://www.douban.com/group/topic/509154312/",
+      "title": "辟谣帖07｜从房思琪说开去，乐园的背面是什么？（组外搬运自广mo老师）",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:59+08:00",
+      "last_archived_at": "2026-12-21T10:03:59+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509233473": {
+      "doc_code": "DOC-DB-509233473",
+      "file": "data/corpus/douban/2026-12/db-509233473.md",
+      "source_url": "https://www.douban.com/group/topic/509233473/",
+      "title": "飞飞20年之后的偷偷藏不住汇总（共6张课件）",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:36+08:00",
+      "last_archived_at": "2026-12-21T10:03:36+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509234274": {
+      "doc_code": "DOC-DB-509234274",
+      "file": "data/corpus/douban/2026-12/db-509234274.md",
+      "source_url": "https://www.douban.com/group/topic/509234274/",
+      "title": "飞学王道｜我担和rcc在加被起诉了 今年9月22日 好新",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:10+08:00",
+      "last_archived_at": "2026-12-21T10:03:10+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509239020": {
+      "doc_code": "DOC-DB-509239020",
+      "file": "data/corpus/douban/2026-12/db-509239020.md",
+      "source_url": "https://www.douban.com/group/topic/509239020/",
+      "title": "房子诉讼立案后🧹又注册了另一家公司",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:20+08:00",
+      "last_archived_at": "2026-12-21T10:03:20+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509247631": {
+      "doc_code": "DOC-DB-509247631",
+      "file": "data/corpus/douban/2026-12/db-509247631.md",
+      "source_url": "https://www.douban.com/group/topic/509247631/",
+      "title": "润料太多了，存进来",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:30+08:00",
+      "last_archived_at": "2026-12-21T10:03:30+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509262611": {
+      "doc_code": "DOC-DB-509262611",
+      "file": "data/corpus/douban/2026-12/db-509262611.md",
+      "source_url": "https://www.douban.com/group/topic/509262611/",
+      "title": "补充时间线 点收藏发现帖子没了 赶紧把图存了",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:04+08:00",
+      "last_archived_at": "2026-12-21T10:03:04+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509271040": {
+      "doc_code": "DOC-DB-509271040",
+      "file": "data/corpus/douban/2026-12/db-509271040.md",
+      "source_url": "https://www.douban.com/group/topic/509271040/",
+      "title": "？（录屏来了）",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:03:42+08:00",
+      "last_archived_at": "2026-12-21T10:03:42+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509287340": {
+      "doc_code": "DOC-DB-509287340",
+      "file": "data/corpus/douban/2026-12/db-509287340.md",
+      "source_url": "https://www.douban.com/group/topic/509287340/",
+      "title": "碟言碟语｜星冷煞拿到尾款了吗？",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:04:13+08:00",
+      "last_archived_at": "2026-12-21T10:04:13+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509299620": {
+      "doc_code": "DOC-DB-509299620",
+      "file": "data/corpus/douban/2026-12/db-509299620.md",
+      "source_url": "https://www.douban.com/group/topic/509299620/",
+      "title": "飞学王道｜20-26年行程不完全统计",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:02:55+08:00",
+      "last_archived_at": "2026-12-21T10:02:55+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509313289": {
+      "doc_code": "DOC-DB-509313289",
+      "file": "data/corpus/douban/2026-12/db-509313289.md",
+      "source_url": "https://www.douban.com/group/topic/509313289/",
+      "title": "岁月史书 10.15-12.20rs拉表",
+      "status": "active",
+      "first_archived_at": "2026-12-21T10:04:08+08:00",
+      "last_archived_at": "2026-12-21T10:04:08+08:00",
       "capture_count": 1
     }
   }
