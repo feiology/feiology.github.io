@@ -16,6 +16,12 @@ importers:
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
+      jsdom:
+        specifier: ^31.0.1
+        version: 31.0.1
+      playwright-core:
+        specifier: ^1.66.0
+        version: 1.66.0
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.11)
@@ -32,9 +38,6 @@ importers:
       '@types/node':
         specifier: ^26.6.11
         version: 26.6.11
-      jsdom:
-        specifier: ^31.0.1
-        version: 31.0.1
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -2175,6 +2178,11 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  playwright-core@1.66.0:
+    resolution: {integrity: sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
@@ -4793,6 +4801,8 @@ snapshots:
   picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
+
+  playwright-core@1.66.0: {}
 
   postcss@8.5.34:
     dependencies:

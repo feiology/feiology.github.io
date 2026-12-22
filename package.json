@@ -11,6 +11,9 @@
   "scripts": {
     "receiver": "pnpm --filter @feiology/pipeline run receiver",
     "ingest:bundle": "pnpm --filter @feiology/pipeline run ingest:bundle",
+    "douban:login": "pnpm --filter @feiology/pipeline run douban:login",
+    "douban:scout": "pnpm --filter @feiology/pipeline run douban:scout",
+    "douban:capture": "pnpm --filter @feiology/pipeline run douban:capture",
     "clean": "pnpm --filter @feiology/pipeline run clean",
     "validate": "pnpm --filter @feiology/pipeline run validate",
     "triage": "pnpm --filter @feiology/pipeline run triage",

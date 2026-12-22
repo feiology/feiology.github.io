@@ -1,0 +1,4 @@
+interface:
+  display_name: "举报与反映材料"
+  short_description: "沿用统一的中文举报材料版式，整理核查事项、原始证据和出处"
+  default_prompt: "请用 $formal-report-zh 按我们的统一模板整理本次举报材料及证据附件。"

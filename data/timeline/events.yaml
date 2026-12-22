@@ -310,3 +310,35 @@ events:
     tags:
       - "履历核查"
       - "抢救归档"
+
+  - id: "evt-2022-06-canada-precon-aps"
+    date: "2022-06-25"
+    date_precision: "day"
+    track: "history"
+    title: "2022 年 6 月疫情期签约多伦多顶级学区两套期房（总价约 1,273 万人民币）"
+    summary: "安大略省高等法院两份起诉状记载：在加拿大联邦外国人禁购令获御准（2022-06-23）仅两天后、且早于公开自述 2022 年 12 月收到语言学校 offer 半年，Fei Xu（06-25）与同登记汉密尔顿同一单元地址的 Yi Kwan Wong（06-26）连续两天签下多伦多 91 Montclair Ave 两套期房，总价合计 245.2 万加元、已付定金 57.5 万加元，并于 2024 年 7 月相隔 11 天先后全部转让给 Chengcheng Ren。"
+    evidence_docs:
+      - "DOC-DB-509412820"
+      - "DOC-DB-509234274"
+      - "DOC-DB-509262611"
+    tags:
+      - "加拿大房产"
+      - "外汇合规核查"
+      - "时间线对照"
+
+  - id: "evt-2026-09-ontario-court-lawsuits"
+    date: "2026-09-22"
+    date_precision: "day"
+    track: "hhyq"
+    title: "多伦多两套期房违约弃房，开发商在安大略省高等法院连发两份民事起诉状"
+    summary: "2026 年 6 月两套期房接连逾期未完成入住交割并遭开发商解约没收定金；开发商于 8 月 21 日（CV-26-00016708）与 9 月 22 日（CV-26-00018829）先后起诉受让人 Chengcheng Ren 及原买受人 Yi Kwan Wong、Fei Xu 承担连带赔偿责任；9 月 29 日 Ren 关联新公司 HOST ABROAD INC. 注册成立。12 月 22 日两份起诉状原件公开并完成中加法规深度核查归档。"
+    evidence_docs:
+      - "DOC-DB-509234274"
+      - "DOC-DB-509239020"
+      - "DOC-DB-509412820"
+      - "DOC-DB-509342398"
+      - "DOC-DB-509409948"
+    tags:
+      - "司法与契约"
+      - "飞法学"
+      - "抢救归档"

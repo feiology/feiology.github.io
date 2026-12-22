@@ -33,3 +33,4 @@ site/.astro/
 pipeline/dist/
 coverage/
 *.log
+.gstack/
