@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T08:02:54+08:00",
+  "updated_at": "2026-12-25T16:01:03+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -612,6 +612,16 @@
       "last_archived_at": "2026-12-03T15:18:47+08:00",
       "capture_count": 1
     },
+    "douban_topic_507014267": {
+      "doc_code": "DOC-DB-507014267",
+      "file": "data/corpus/douban/2026-11/db-507014267.md",
+      "source_url": "https://www.douban.com/group/topic/507014267/",
+      "title": "不得不看｜关于许飞支持好友追wcn的新闻来源",
+      "status": "active",
+      "first_archived_at": "2026-12-25T15:59:52+08:00",
+      "last_archived_at": "2026-12-25T15:59:52+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507021794": {
       "doc_code": "DOC-DB-507021794",
       "file": "data/corpus/douban/2026-11/db-507021794.md",
@@ -742,6 +752,16 @@
       "last_archived_at": "2026-12-03T15:17:40+08:00",
       "capture_count": 1
     },
+    "douban_topic_507045331": {
+      "doc_code": "DOC-DB-507045331",
+      "file": "data/corpus/douban/2026-11/db-507045331.md",
+      "source_url": "https://www.douban.com/group/topic/507045331/",
+      "title": "不得不看｜飞飞の百变人生：一个演员，两副面孔，三笔烂账，爹妈有四种人设，搭子有一支队伍",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:51+08:00",
+      "last_archived_at": "2026-12-25T16:00:51+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507057683": {
       "doc_code": "DOC-DB-507057683",
       "file": "data/corpus/douban/2026-11/db-507057683.md",
@@ -800,6 +820,16 @@
       "status": "active",
       "first_archived_at": "2026-12-07T10:00:43+08:00",
       "last_archived_at": "2026-12-07T10:00:43+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507078242": {
+      "doc_code": "DOC-DB-507078242",
+      "file": "data/corpus/douban/2026-11/db-507078242.md",
+      "source_url": "https://www.douban.com/group/topic/507078242/",
+      "title": "不得不看｜分享一个踩组对告密事件比较好的逻辑分析。",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:45+08:00",
+      "last_archived_at": "2026-12-25T16:00:45+08:00",
       "capture_count": 1
     },
     "douban_topic_507085786": {
@@ -920,6 +950,16 @@
       "status": "active",
       "first_archived_at": "2026-12-14T17:44:19+08:00",
       "last_archived_at": "2026-12-14T17:44:19+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507145290": {
+      "doc_code": "DOC-DB-507145290",
+      "file": "data/corpus/douban/2026-11/db-507145290.md",
+      "source_url": "https://www.douban.com/group/topic/507145290/",
+      "title": "飞学王道｜走进互联网和真相——究竟是谁网暴飞飞(附网友过万赞评论)",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:31+08:00",
+      "last_archived_at": "2026-12-25T16:00:31+08:00",
       "capture_count": 1
     },
     "douban_topic_507153890": {
@@ -1652,6 +1692,16 @@
       "last_archived_at": "2026-12-07T10:00:42+08:00",
       "capture_count": 1
     },
+    "douban_topic_507977092": {
+      "doc_code": "DOC-DB-507977092",
+      "file": "data/corpus/douban/2026-12/db-507977092.md",
+      "source_url": "https://www.douban.com/group/topic/507977092/",
+      "title": "飞学王道｜速看飞飞耍大牌实锤装傻",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:23+08:00",
+      "last_archived_at": "2026-12-25T16:00:23+08:00",
+      "capture_count": 1
+    },
     "douban_topic_507993952": {
       "doc_code": "DOC-DB-507993952",
       "file": "data/corpus/douban/2026-12/db-507993952.md",
@@ -1802,6 +1852,16 @@
       "last_archived_at": "2026-12-14T16:58:16+08:00",
       "capture_count": 1
     },
+    "douban_topic_508403937": {
+      "doc_code": "DOC-DB-508403937",
+      "file": "data/corpus/douban/2026-12/db-508403937.md",
+      "source_url": "https://www.douban.com/group/topic/508403937/",
+      "title": "飞学王道｜飞飞从12岁开始部分经历时间线，梳理了一下",
+      "status": "active",
+      "first_archived_at": "2026-12-25T15:59:59+08:00",
+      "last_archived_at": "2026-12-25T15:59:59+08:00",
+      "capture_count": 1
+    },
     "douban_topic_508410030": {
       "doc_code": "DOC-DB-508410030",
       "file": "data/corpus/douban/2026-12/db-508410030.md",
@@ -1810,6 +1870,16 @@
       "status": "active",
       "first_archived_at": "2026-12-22T08:03:10+08:00",
       "last_archived_at": "2026-12-22T08:03:10+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508416136": {
+      "doc_code": "DOC-DB-508416136",
+      "file": "data/corpus/douban/2026-12/db-508416136.md",
+      "source_url": "https://www.douban.com/group/topic/508416136/",
+      "title": "飞学王道｜禁反言案件解读",
+      "status": "active",
+      "first_archived_at": "2026-12-25T15:59:45+08:00",
+      "last_archived_at": "2026-12-25T15:59:45+08:00",
       "capture_count": 1
     },
     "douban_topic_508442213": {
@@ -1870,6 +1940,16 @@
       "status": "active",
       "first_archived_at": "2026-12-15T10:32:21+08:00",
       "last_archived_at": "2026-12-15T10:32:21+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_508585801": {
+      "doc_code": "DOC-DB-508585801",
+      "file": "data/corpus/douban/2026-12/db-508585801.md",
+      "source_url": "https://www.douban.com/group/topic/508585801/",
+      "title": "飞学王道｜报批歌单里有我担八首歌",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:13+08:00",
+      "last_archived_at": "2026-12-25T16:00:13+08:00",
       "capture_count": 1
     },
     "douban_topic_508589341": {
@@ -2442,6 +2522,16 @@
       "last_archived_at": "2026-12-21T10:03:54+08:00",
       "capture_count": 1
     },
+    "douban_topic_509053007": {
+      "doc_code": "DOC-DB-509053007",
+      "file": "data/corpus/douban/2026-12/db-509053007.md",
+      "source_url": "https://www.douban.com/group/topic/509053007/",
+      "title": "许飞辟谣帖 02｜🫨还有人嘲创作？许飞曾和杰伦同台领奖！",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:06+08:00",
+      "last_archived_at": "2026-12-25T16:00:06+08:00",
+      "capture_count": 1
+    },
     "douban_topic_509125476": {
       "doc_code": "DOC-DB-509125476",
       "file": "data/corpus/douban/2026-12/db-509125476.md",
@@ -2930,6 +3020,36 @@
       "status": "active",
       "first_archived_at": "2026-12-24T08:01:34+08:00",
       "last_archived_at": "2026-12-24T08:01:34+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509726219": {
+      "doc_code": "DOC-DB-509726219",
+      "file": "data/corpus/douban/2026-12/db-509726219.md",
+      "source_url": "https://www.douban.com/group/topic/509726219/",
+      "title": "碟言碟语｜隔壁飞飞坤已破防维稳中",
+      "status": "active",
+      "first_archived_at": "2026-12-25T16:00:57+08:00",
+      "last_archived_at": "2026-12-25T16:00:57+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509733368": {
+      "doc_code": "DOC-DB-509733368",
+      "file": "data/corpus/douban/2026-12/db-509733368.md",
+      "source_url": "https://www.douban.com/group/topic/509733368/",
+      "title": "秒🔒两次",
+      "status": "active",
+      "first_archived_at": "2026-12-25T15:59:38+08:00",
+      "last_archived_at": "2026-12-25T15:59:38+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509734434": {
+      "doc_code": "DOC-DB-509734434",
+      "file": "data/corpus/douban/2026-12/db-509734434.md",
+      "source_url": "https://www.douban.com/group/topic/509734434/",
+      "title": "校短发言了 ufo接下来不要辜负我担的期待好吗",
+      "status": "active",
+      "first_archived_at": "2026-12-25T15:59:33+08:00",
+      "last_archived_at": "2026-12-25T15:59:33+08:00",
       "capture_count": 1
     }
   }
