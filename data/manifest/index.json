@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-25T16:01:03+08:00",
+  "updated_at": "2026-12-26T08:02:41+08:00",
   "items": {
     "douban_topic_506524439": {
       "doc_code": "DOC-DB-506524439",
@@ -910,6 +910,16 @@
       "status": "active",
       "first_archived_at": "2026-12-03T15:15:22+08:00",
       "last_archived_at": "2026-12-03T15:15:22+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_507122400": {
+      "doc_code": "DOC-DB-507122400",
+      "file": "data/corpus/douban/2026-11/db-507122400.md",
+      "source_url": "https://www.douban.com/group/topic/507122400/",
+      "title": "建设b站理性的投稿/up汇总楼",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:38+08:00",
+      "last_archived_at": "2026-12-26T08:02:38+08:00",
       "capture_count": 1
     },
     "douban_topic_507127991": {
@@ -3022,6 +3032,16 @@
       "last_archived_at": "2026-12-24T08:01:34+08:00",
       "capture_count": 1
     },
+    "douban_topic_509696535": {
+      "doc_code": "DOC-DB-509696535",
+      "file": "data/corpus/douban/2026-12/db-509696535.md",
+      "source_url": "https://www.douban.com/group/topic/509696535/",
+      "title": "最恐怖的是：所有站上家的都被网暴了。",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:27+08:00",
+      "last_archived_at": "2026-12-26T08:02:27+08:00",
+      "capture_count": 1
+    },
     "douban_topic_509726219": {
       "doc_code": "DOC-DB-509726219",
       "file": "data/corpus/douban/2026-12/db-509726219.md",
@@ -3050,6 +3070,106 @@
       "status": "active",
       "first_archived_at": "2026-12-25T15:59:33+08:00",
       "last_archived_at": "2026-12-25T15:59:33+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509747591": {
+      "doc_code": "DOC-DB-509747591",
+      "file": "data/corpus/douban/2026-12/db-509747591.md",
+      "source_url": "https://www.douban.com/group/topic/509747591/",
+      "title": "关于喵m音乐汇总（补充枫叶房 再补充）",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:01:35+08:00",
+      "last_archived_at": "2026-12-26T08:01:35+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509754107": {
+      "doc_code": "DOC-DB-509754107",
+      "file": "data/corpus/douban/2026-12/db-509754107.md",
+      "source_url": "https://www.douban.com/group/topic/509754107/",
+      "title": "不得不看｜搬一个校董的发言哈哈哈哈哈哈哈哈哈哈哈",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:12+08:00",
+      "last_archived_at": "2026-12-26T08:02:12+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509765687": {
+      "doc_code": "DOC-DB-509765687",
+      "file": "data/corpus/douban/2026-12/db-509765687.md",
+      "source_url": "https://www.douban.com/group/topic/509765687/",
+      "title": "一下午就刷到这个老同学到处蹿",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:32+08:00",
+      "last_archived_at": "2026-12-26T08:02:32+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509782217": {
+      "doc_code": "DOC-DB-509782217",
+      "file": "data/corpus/douban/2026-12/db-509782217.md",
+      "source_url": "https://www.douban.com/group/topic/509782217/",
+      "title": "同担天天飒36，这下真显化了🤣",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:20+08:00",
+      "last_archived_at": "2026-12-26T08:02:20+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509797050": {
+      "doc_code": "DOC-DB-509797050",
+      "file": "data/corpus/douban/2026-12/db-509797050.md",
+      "source_url": "https://www.douban.com/group/topic/509797050/",
+      "title": "感谢同担送来的证据",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:01:53+08:00",
+      "last_archived_at": "2026-12-26T08:01:53+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509797983": {
+      "doc_code": "DOC-DB-509797983",
+      "file": "data/corpus/douban/2026-12/db-509797983.md",
+      "source_url": "https://www.douban.com/group/topic/509797983/",
+      "title": "碟言碟语｜改编文游之如何逃离我飞",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:08+08:00",
+      "last_archived_at": "2026-12-26T08:02:08+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509798960": {
+      "doc_code": "DOC-DB-509798960",
+      "file": "data/corpus/douban/2026-12/db-509798960.md",
+      "source_url": "https://www.douban.com/group/topic/509798960/",
+      "title": "飞学王道｜资源逆天佐证：群星演唱会",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:02:03+08:00",
+      "last_archived_at": "2026-12-26T08:02:03+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509801918": {
+      "doc_code": "DOC-DB-509801918",
+      "file": "data/corpus/douban/2026-12/db-509801918.md",
+      "source_url": "https://www.douban.com/group/topic/509801918/",
+      "title": "🥭08-09跨年主题曲 不知道沸沸当年有多👑的可以看看",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:01:58+08:00",
+      "last_archived_at": "2026-12-26T08:01:58+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509802372": {
+      "doc_code": "DOC-DB-509802372",
+      "file": "data/corpus/douban/2026-12/db-509802372.md",
+      "source_url": "https://www.douban.com/group/topic/509802372/",
+      "title": "不得不看｜来学习🍁🏠！",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:01:44+08:00",
+      "last_archived_at": "2026-12-26T08:01:44+08:00",
+      "capture_count": 1
+    },
+    "douban_topic_509807451": {
+      "doc_code": "DOC-DB-509807451",
+      "file": "data/corpus/douban/2026-12/db-509807451.md",
+      "source_url": "https://www.douban.com/group/topic/509807451/",
+      "title": "飞学王道｜考古直通车汇总",
+      "status": "active",
+      "first_archived_at": "2026-12-26T08:01:31+08:00",
+      "last_archived_at": "2026-12-26T08:01:31+08:00",
       "capture_count": 1
     }
   }
